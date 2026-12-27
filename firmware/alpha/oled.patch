@@ -1,0 +1,277 @@
+--- a/examples/simple_repeater/main.cpp
++++ b/examples/simple_repeater/main.cpp
+@@ -50,9 +50,14 @@
+     Serial.println("Nodus alpha: USB console buffers unavailable");
+   }
+ #endif
++#if !NODUS_ALPHA_OLED
+   delay(1000);
++#endif
+ 
+   board.begin();
++#if NODUS_ALPHA_OLED && defined(DISPLAY_CLASS) && defined(PIN_USER_BTN)
++  ui_task.beginDisplay();
++#endif
+ #if NODUS_RX_ONLY
+   // The OLED responds on I2C with active-low Vext.
+   digitalWrite(PIN_VEXT_EN, LOW);
+@@ -73,7 +78,7 @@
+   delay(5000);
+ #endif
+ 
+-#ifdef DISPLAY_CLASS
++#if defined(DISPLAY_CLASS) && !NODUS_ALPHA_OLED
+   if (display.begin()) {
+     display.startFrame();
+     display.setCursor(0, 0);
+@@ -146,7 +151,9 @@
+   the_mesh.begin(fs);
+ #endif
+ 
+-#ifdef DISPLAY_CLASS
++#if defined(DISPLAY_CLASS) && NODUS_ALPHA_OLED
++  ui_task.begin(the_mesh.getNodePrefs(), alphaRadio);
++#elif defined(DISPLAY_CLASS)
+   ui_task.begin(the_mesh.getNodePrefs(), FIRMWARE_BUILD_DATE, FIRMWARE_VERSION, "< Repeater >");
+ #endif
+ 
+@@ -297,7 +304,7 @@
+ #ifdef HAS_EXTERNAL_WATCHDOG
+   external_watchdog.loop();
+ #endif
+-#if !NODUS_RX_ONLY
++#if !NODUS_RX_ONLY && !NODUS_ALPHA_OLED
+   if (the_mesh.getNodePrefs()->powersaving_enabled && !the_mesh.hasPendingWork()) {
+ #if defined(NRF52_PLATFORM)
+     board.sleep(0); // nrf ignores seconds param, sleeps whenever possible
+--- a/src/helpers/CommonCLI.cpp
++++ b/src/helpers/CommonCLI.cpp
+@@ -248,7 +248,7 @@
+ 
+ void CommonCLI::handleCommand(uint32_t sender_timestamp, char* command, char* reply) {
+ #if NODUS_ALPHA
+-    if (nodus::alpha::blocksLegacyCommand(command)) {
++    if (nodus::alpha::blocksLegacyCommand(command, true)) {
+       strcpy(reply, "Error: command disabled in Nodus alpha");
+       return;
+     }
+--- a/src/helpers/ui/server/UITask.cpp
++++ b/src/helpers/ui/server/UITask.cpp
+@@ -9,6 +9,87 @@
+ #ifndef USER_BTN_PRESSED
+ #define USER_BTN_PRESSED LOW
+ #endif
++
++#if NODUS_ALPHA_OLED
++
++#if defined(DISPLAY_CLASS) && defined(PIN_USER_BTN)
++#include <alpha/alpha.h>
++#include <alpha/oled_pages.h>
++
++void UITask::beginDisplay() {
++  using namespace nodus::alpha;
++  _ready = _display->width() == 128 && _display->height() == 64 && display.begin();
++  if (!_ready) return;
++  pinMode(PIN_USER_BTN, INPUT_PULLUP);
++  const auto now = millis();
++  _navigation.begin(now, true, digitalRead(PIN_USER_BTN) == USER_BTN_PRESSED);
++  renderOled(*_display, _navigation, {}, now, OledSleepDisplay::None);
++  recordFirstOledFrame();
++}
++
++void UITask::loop() {
++  using namespace nodus::alpha;
++  if (!_ready) return;
++  const auto saved = oledPreferences();
++  if (saved && saved != _preferences) {
++    _preferences = saved;
++    _navigation.configure(saved & 8, saved & 4, saved & 3, saved >> 5);
++    display.setContrastStep(_navigation.contrast());
++  }
++
++  const uint32_t now = millis();
++  const bool pressed = digitalRead(PIN_USER_BTN) == USER_BTN_PRESSED;
++  const auto actions = _navigation.update(now, pressed);
++  if (actions.contrastChanged) display.setContrastStep(_navigation.contrast());
++  if (actions.saveContrast) storeOledContrast(_preferences & 3, _navigation.contrast());
++  if (actions.requestSleep && oledSleepState() == OledSleepState::Idle) {
++    _sleepRequestedAt = now;
++    requestOledSleep(); // The network owner quiesces services, not this loop.
++  }
++
++  auto sleep = oledSleepState();
++  if (sleep == OledSleepState::Requested && now - _sleepRequestedAt >= 10000) {
++    expireOledSleep(); // A late SDK return cannot authorize sleep after this.
++    sleep = oledSleepState();
++  }
++  if (sleep == OledSleepState::Ready && !pressed && radio_driver.canRetune()) {
++    _board->powerOff();  // Heltec enters Deep Sleep without any wake source.
++  }
++
++  if (actions.blank) { _display->turnOff(); recordOledPower(false); }
++  if (actions.wake) {
++    _display->turnOn();
++    recordOledPower(true);
++    display.setContrastStep(_navigation.contrast());
++  }
++  if (actions.redraw) renderCurrScreen();
++}
++
++long UITask::renderCurrScreen() {
++  using namespace nodus::alpha;
++  const uint32_t now = millis();
++  const auto sleep = oledSleepState();
++  OledSnapshot snapshot{};
++  if (_node_prefs && _navigation.page() != OledPage::Classic) {
++    const auto& prefs = *_node_prefs;
++    readOledSnapshot(snapshot);
++    snapshot.pathHashBytes = prefs.path_hash_mode <= 2 ? prefs.path_hash_mode + 1 : 0;
++    snprintf(snapshot.name, sizeof(snapshot.name), "%.31s", prefs.node_name);
++  }
++  if (_navigation.page() == OledPage::Radio && _radio_running) {
++    snapshot.rxErrorsKnown = true;
++    snapshot.rxErrors = radio_driver.getPacketsRecvErrors();
++    snapshot.profileKnown = radio_driver.readAppliedModulation(snapshot.frequencyMhz,
++        snapshot.bandwidthKhz, snapshot.sf, snapshot.cr);
++  }
++  const auto sleepDisplay = sleep == OledSleepState::Blocked ? OledSleepDisplay::Blocked
++      : sleep == OledSleepState::Idle ? OledSleepDisplay::None : OledSleepDisplay::Stopping;
++  renderOled(*_display, _navigation, snapshot, now, sleepDisplay);
++  return 1000;
++}
++#endif
++
++#else
+ 
+ #define AUTO_OFF_MILLIS      20000  // 20 seconds
+ #define BOOT_SCREEN_MILLIS   4000   // 4 seconds
+@@ -151,3 +232,5 @@
+     }
+   }
+ }
++
++#endif // NODUS_ALPHA_OLED
+--- a/src/helpers/ui/server/UITask.h
++++ b/src/helpers/ui/server/UITask.h
+@@ -3,21 +3,39 @@
+ #include <helpers/ui/BaseUITask.h>
+ #include <helpers/CommonCLI.h>
+ 
++#if NODUS_ALPHA_OLED
++#include <alpha/oled_navigation.h>
++#endif
++
+ class UITask : public BaseUITask {
+-  unsigned long _next_read;
++#if NODUS_ALPHA_OLED
++  nodus::alpha::OledNavigation _navigation;
++  const NodePrefs* _node_prefs = nullptr;
++  uint32_t _preferences = 0;
++  bool _ready = false;
++  bool _radio_running = false;
++  uint32_t _sleepRequestedAt = 0;
++#else
++  unsigned long _next_read = 0;
+   int _prevBtnState;
+   NodePrefs* _node_prefs;
+   char _version_info[32];
+   const char* _role_label;
+   unsigned long _powering_off_at = 0;
+   unsigned long _started_at = 0;
++#endif
+ 
+ protected:
+   long renderCurrScreen() override;
+ 
+ public:
+-  UITask(mesh::MainBoard* board, DisplayDriver* display) : BaseUITask(board, display) { _next_read = 0; }
++  UITask(mesh::MainBoard* board, DisplayDriver* display) : BaseUITask(board, display) {}
++#if NODUS_ALPHA_OLED
++  void beginDisplay();
++  void begin(const NodePrefs* prefs, bool radioRunning) { _node_prefs = prefs; _radio_running = radioRunning; }
++#else
+   void begin(NodePrefs* node_prefs, const char* build_date, const char* firmware_version, const char* role_lbl);
++#endif
+ 
+   void loop() override;
+ };
+--- a/src/helpers/ui/SSD1306Display.cpp
++++ b/src/helpers/ui/SSD1306Display.cpp
+@@ -1,8 +1,14 @@
+ #include "SSD1306Display.h"
++#if NODUS_ALPHA_OLED
++#include <alpha/alpha.h>
++#endif
+ 
+ bool SSD1306Display::i2c_probe(TwoWire& wire, uint8_t addr) {
+   wire.beginTransmission(addr);
+   uint8_t error = wire.endTransmission();
++#if NODUS_ALPHA_OLED
++  if (addr == DISPLAY_ADDRESS) nodus::alpha::recordOledProbe(error);
++#endif
+   return (error == 0);
+ }
+ 
+@@ -18,6 +24,19 @@
+ ColorVal UIColor::corp_blue = SSD1306_WHITE;
+ 
+ bool SSD1306Display::begin() {
++  bool driverReset = true;
++#if defined(HELTEC_LORA_V4_OLED) && PIN_OLED_RESET >= 0
++  if (!_peripher_power) {
++    // Release board-owned OLED reset before its first I2C probe.
++    pinMode(PIN_OLED_RESET, OUTPUT);
++    digitalWrite(PIN_OLED_RESET, LOW);
++    delay(10);
++    digitalWrite(PIN_OLED_RESET, HIGH);
++    delay(10);
++    driverReset = false;
++  }
++  if (!_peripher_power && !i2c_probe(Wire, DISPLAY_ADDRESS)) return false;
++#endif
+   if (!_isOn) {
+     if (_peripher_power) _peripher_power->claim();
+     _isOn = true;
+@@ -25,12 +44,15 @@
+   #ifdef DISPLAY_ROTATION
+   display.setRotation(DISPLAY_ROTATION);
+   #endif
+-  bool success = display.begin(SSD1306_SWITCHCAPVCC, DISPLAY_ADDRESS, true, false);
+-  #if defined(PIN_OLED_CS) && defined(PIN_OLED_DC)
+-  return success;
+-  #else
+-  return success && i2c_probe(Wire, DISPLAY_ADDRESS);
+-  #endif
++  if (!display.begin(SSD1306_SWITCHCAPVCC, DISPLAY_ADDRESS, driverReset, false)) return false;
++#if !defined(PIN_OLED_CS) || !defined(PIN_OLED_DC)
++  if (!i2c_probe(Wire, DISPLAY_ADDRESS)) return false;
++#endif
++#if NODUS_ALPHA_OLED_ALWAYS_ON
++  display.ssd1306_command(SSD1306_SETCONTRAST);
++  display.ssd1306_command(0x60);
++#endif
++  return true;
+ }
+ 
+ void SSD1306Display::turnOn() {
+--- a/src/helpers/ui/SSD1306Display.h
++++ b/src/helpers/ui/SSD1306Display.h
+@@ -38,6 +38,18 @@
+     _isOn = false; 
+   }
+   bool begin();
++#if NODUS_ALPHA_OLED
++  void setContrastStep(uint8_t step) {
++    static constexpr uint8_t contrast[] = {0x01, 0x01, 0x38, 0xFF};
++    // Upper levels use the Adafruit internal-charge-pump precharge setting.
++    static constexpr uint8_t precharge[] = {0x11, 0x21, 0xF1, 0xF1};
++    step &= 3;
++    display.ssd1306_command(SSD1306_SETPRECHARGE);
++    display.ssd1306_command(precharge[step]);
++    display.ssd1306_command(SSD1306_SETCONTRAST);
++    display.ssd1306_command(contrast[step]);
++  }
++#endif
+ 
+   bool isOn() override { return _isOn; }
+   void turnOn() override;

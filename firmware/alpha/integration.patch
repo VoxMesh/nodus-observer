@@ -1,0 +1,871 @@
+--- a/examples/simple_repeater/main.cpp
++++ b/examples/simple_repeater/main.cpp
+@@ -2,6 +2,13 @@
+ #include <Mesh.h>
+ 
+ #include "MyMesh.h"
++#if NODUS_ALPHA
++#include <alpha/alpha.h>
++static bool alphaRadio = false;
++#endif
++#if NODUS_P03
++#include <nodus/diagnostics.h>
++#endif
+ 
+ #ifdef ETHERNET_ENABLED
+   #define ETHERNET_CLI_BANNER "MeshCore Repeater CLI"
+@@ -17,7 +24,9 @@
+   while (1) ;
+ }
+ 
++#if !NODUS_ALPHA
+ static char command[160];
++#endif
+ #ifdef ETHERNET_ENABLED
+ static char ethernet_command[160];
+ #endif
+@@ -31,10 +40,28 @@
+ #endif
+ 
+ void setup() {
++#if NODUS_ALPHA && ARDUINO_USB_CDC_ON_BOOT && ARDUINO_USB_MODE
++  const auto rxCapacity = Serial.setRxBufferSize(nodus::alpha::kUsbCommandBufferBytes);
++  const auto txCapacity = Serial.setTxBufferSize(nodus::alpha::kUsbStatusBufferBytes);
++#endif
+   Serial.begin(115200);
++#if NODUS_ALPHA && ARDUINO_USB_CDC_ON_BOOT && ARDUINO_USB_MODE
++  if (rxCapacity != nodus::alpha::kUsbCommandBufferBytes || txCapacity != nodus::alpha::kUsbStatusBufferBytes) {
++    Serial.println("Nodus alpha: USB console buffers unavailable");
++  }
++#endif
+   delay(1000);
+ 
+   board.begin();
++#if NODUS_RX_ONLY
++  // The OLED responds on I2C with active-low Vext.
++  digitalWrite(PIN_VEXT_EN, LOW);
++  pinMode(PIN_OLED_RESET, OUTPUT);
++  digitalWrite(PIN_OLED_RESET, LOW);
++  delay(10);
++  digitalWrite(PIN_OLED_RESET, HIGH);
++  delay(10);
++#endif
+ 
+ #ifdef HAS_EXTERNAL_WATCHDOG
+   external_watchdog.begin();
+@@ -57,9 +84,26 @@
+ 
+   if (!radio_init()) {
+     MESH_DEBUG_PRINTLN("Radio init failed!");
++#if NODUS_P03
++    Serial.println("Nodus radio_init=failed");
++#endif
+     halt();
+   }
+ 
++#if NODUS_RX_ONLY
++  // Use the checked radio_init parameters and the Dispatcher without network services or stored prefs.
++  the_mesh.getNodePrefs()->disable_fwd = true;
++  the_mesh.mesh::Mesh::begin();
++#elif NODUS_ALPHA
++  fast_rng.begin(radio_driver.getRngSeed());
++  const bool filesystem = SPIFFS.begin(false) && nodus::alpha::recoverMeshFiles(SPIFFS);
++  alphaRadio = nodus::alpha::start(Serial, the_mesh.self_id, filesystem);
++  if (alphaRadio) {
++    sensors.begin();
++    the_mesh.begin(&SPIFFS);
++  }
++  the_mesh.getNodePrefs()->disable_fwd = true;
++#else
+   fast_rng.begin(radio_driver.getRngSeed());
+ 
+   FILESYSTEM* fs;
+@@ -100,6 +144,7 @@
+   sensors.begin();
+ 
+   the_mesh.begin(fs);
++#endif
+ 
+ #ifdef DISPLAY_CLASS
+   ui_task.begin(the_mesh.getNodePrefs(), FIRMWARE_BUILD_DATE, FIRMWARE_VERSION, "< Repeater >");
+@@ -110,14 +155,20 @@
+ #endif
+ 
+   // send out initial zero hop Advertisement to the mesh
+-#if ENABLE_ADVERT_ON_BOOT == 1
++#if ENABLE_ADVERT_ON_BOOT == 1 && !NODUS_RX_ONLY && !NODUS_ALPHA
+   the_mesh.sendSelfAdvertisement(16000, false);
+ #endif
+ 
+   board.onBootComplete();
++#if NODUS_ALPHA
++  Serial.println(alphaRadio ? "Nodus alpha: radio ready" : "Nodus alpha: identity or filesystem unavailable");
++#elif NODUS_P03
++  nodus::printIdentity(Serial, *the_mesh.getNodePrefs());
++#endif
+ }
+ 
+ void loop() {
++#if !NODUS_ALPHA
+   // Handle Serial CLI
+   int len = strlen(command);
+   // `command` must stay NUL-terminated within its bounds. If it ever isn't,
+@@ -151,7 +202,17 @@
+       the_mesh.handleCommand(0, command, reply);
+     }
+ #else
++#if NODUS_P03
++    if (!nodus::handleLocalCommand(Serial, command, *the_mesh.getNodePrefs(), radio_driver)) {
++#if NODUS_RX_ONLY
++      strcpy(reply, "RX ONLY: use nodus info, radio, stats, memory, pause or resume");
++#else
++      the_mesh.handleCommand(0, command, reply);
++#endif
++    }
++#else
+     the_mesh.handleCommand(0, command, reply);  // NOTE: there is no sender_timestamp via serial!
++#endif
+ #endif
+     if (reply[0]) {
+       Serial.print("  -> "); Serial.println(reply);
+@@ -159,6 +220,8 @@
+ 
+     command[0] = 0;  // reset command buffer
+   }
++
++#endif
+ 
+   board.loop();   // let the board feed its watchdog, run periodic housekeeping
+ 
+@@ -190,8 +253,43 @@
+   }
+ #endif
+ 
++#if NODUS_RX_ONLY
++  the_mesh.mesh::Mesh::loop();
++#elif NODUS_ALPHA
++  nodus::alpha::pollRadio(*the_mesh.getNodePrefs(), alphaRadio, [](nodus::alpha::TxRequest request) {
++    if (request != nodus::alpha::TxRequest::None) {
++      const bool arm = request == nodus::alpha::TxRequest::Arm;
++      if (arm != radio_driver.nodusTxArmed()) the_mesh.discardPendingTransmissions();
++      radio_driver.setNodusTxArmed(arm);
++    }
++    return radio_driver.nodusTxArmed();
++  }, [] { the_mesh.discardPendingForwards(); }, {
++    static_cast<uint8_t>(board.loRaFEMControl.getFEMType() == GC1109_PA ? 1 :
++                         board.loRaFEMControl.getFEMType() == KCT8103L_PA ? 2 : 0),
++    [] {
++      auto* prefs = the_mesh.getNodePrefs();
++      return prefs->owner_radio_profile == 1
++          ? radio_driver.prepareOperatingTx(prefs->freq, prefs->bw, prefs->sf, prefs->cr, prefs->tx_power_dbm)
++          : radio_driver.prepareOperatingTx();
++    },
++    [](bool flood) { the_mesh.sendSelfAdvertisement(0, flood); },
++    radio_driver.getNoiseFloor(),
++    [](nodus::mqtt::RadioTelemetry& stats) { the_mesh.readRadioTelemetry(stats); },
++    [] { the_mesh.sendOtaNotice(); }
++  }, [](const nodus::alpha::MeshRequest& req, nodus::alpha::MeshView& view) {
++    return the_mesh.meshSettings(req, view);
++  });
++  if (alphaRadio) {
++    the_mesh.loop();
++    sensors.loop();
++  }
++#else
+   the_mesh.loop();
+   sensors.loop();
++#endif
++#if NODUS_P03 && !NODUS_ALPHA
++  nodus::pollObserver();
++#endif
+ #ifdef DISPLAY_CLASS
+   ui_task.loop();
+ #endif
+@@ -200,6 +297,7 @@
+ #ifdef HAS_EXTERNAL_WATCHDOG
+   external_watchdog.loop();
+ #endif
++#if !NODUS_RX_ONLY
+   if (the_mesh.getNodePrefs()->powersaving_enabled && !the_mesh.hasPendingWork()) {
+ #if defined(NRF52_PLATFORM)
+     board.sleep(0); // nrf ignores seconds param, sleeps whenever possible
+@@ -209,4 +307,5 @@
+     }
+ #endif
+   }
++#endif
+ }
+--- a/examples/simple_repeater/MyMesh.h
++++ b/examples/simple_repeater/MyMesh.h
+@@ -2,6 +2,11 @@
+ 
+ #include <Arduino.h>
+ #include <Mesh.h>
++#if NODUS_ALPHA
++#include <alpha/mesh_settings.h>
++#include <alpha/radio_queue.h>
++#include <network/observer_mqtt.h>
++#endif
+ #include <RTClib.h>
+ #include <target.h>
+ 
+@@ -261,6 +266,34 @@
+ 
+   // To check if there is pending work
+   bool hasPendingWork() const;
++#if NODUS_ALPHA
++  nodus::storage::Status meshSettings(const nodus::alpha::MeshRequest&, nodus::alpha::MeshView&);
++  void sendOtaNotice();
++  void readRadioTelemetry(nodus::mqtt::RadioTelemetry& stats) const {
++    const auto fem = board.loRaFEMControl.getFEMType();
++    if (fem == KCT8103L_PA || fem == GC1109_PA)
++      stats.model = board.getManufacturerName();
++    stats.profileKnown = radio_driver.readAppliedModulation(stats.frequencyMhz, stats.bandwidthKhz, stats.sf, stats.cr);
++    stats.powerKnown = radio_driver.txPowerReady();
++    stats.powerDbm = radio_driver.appliedTxPower();
++    stats.queueLength = _mgr->getOutboundTotal();
++    stats.errors = _err_flags;
++    stats.txAirMs = getTotalAirTime();
++    stats.rxAirMs = getReceiveAirTime();
++    stats.txAirSeconds = stats.txAirMs / 1000;
++    stats.rxAirSeconds = stats.rxAirMs / 1000;
++    stats.txBudgetMs = getRemainingTxBudget();
++    stats.txWindowMs = getDutyCycleWindowMs();
++    stats.receiveErrors = radio_driver.getPacketsRecvErrors();
++  }
++
++  void discardPendingTransmissions() {
++    while (_mgr->getOutboundTotal() > 0) _mgr->free(_mgr->removeOutboundByIdx(0));
++  }
++  void discardPendingForwards() {
++    nodus::alpha::discardQueuedForwards(*_mgr);
++  }
++#endif
+ 
+   bool setRxBoostedGain(bool enable) override;
+ 
+--- a/examples/simple_repeater/MyMesh.cpp
++++ b/examples/simple_repeater/MyMesh.cpp
+@@ -1,3 +1,6 @@
+ #include "MyMesh.h"
++#if NODUS_ALPHA
++#include <alpha/manual_ota.h>
++#endif
+ #include <algorithm>
+ #include <helpers/sensors/LPPDataHelpers.h>
+@@ -870,5 +873,10 @@
+       char *reply = (char *)&temp[5];
++#if NODUS_ALPHA
++      if (!region_load_active && nodus::ota::command(command, client->id.pub_key, sender_timestamp, reply, 160, is_retry)) {
++        // The reply follows the authenticated client's existing MeshCore route.
++      } else
++#endif
+       if (is_retry) {
+         *reply = 0;
+       } else {
+         handleCommand(sender_timestamp, command, reply);
+--- a/src/Dispatcher.cpp
++++ b/src/Dispatcher.cpp
+@@ -5,6 +5,9 @@
+ #endif
+ 
+ #include <math.h>
++#if NODUS_P03
++#include <nodus/clock.h>
++#endif
+ 
+ namespace mesh {
+ 
+@@ -107,6 +110,9 @@
+ 
+       _radio->onSendFinished();
+       logTx(outbound, 2 + outbound->getPathByteLen() + outbound->payload_len);
++#if NODUS_P03
++      nodus::observer.txFinished(nodus::nowMs(), outbound->nodus_context, false);
++#endif
+       if (outbound->isRouteFlood()) {
+         n_sent_flood++;
+       } else {
+@@ -119,6 +125,9 @@
+ 
+       _radio->onSendFinished();
+       logTxFail(outbound, 2 + outbound->getPathByteLen() + outbound->payload_len);
++#if NODUS_P03
++      nodus::observer.txFinished(nodus::nowMs(), outbound->nodus_context, true);
++#endif
+ 
+       releasePacket(outbound);  // return to pool
+       outbound = NULL;
+@@ -143,10 +152,15 @@
+     }
+   }
+   checkRecv();
++#if !NODUS_RX_ONLY
+   checkSend();
++#endif
+ }
+ 
+ bool Dispatcher::tryParsePacket(Packet* pkt, const uint8_t* raw, int len) {
++  constexpr int fixed_header_len = 2;  // Header byte and encoded path length.
++  if (raw == nullptr || len < fixed_header_len || len > MAX_TRANS_UNIT) return false;
++
+   int i = 0;
+ 
+   pkt->header = raw[i++];
+@@ -156,8 +170,10 @@
+   }
+ 
+   if (pkt->hasTransportCodes()) {
+-    memcpy(&pkt->transport_codes[0], &raw[i], 2); i += 2;
+-    memcpy(&pkt->transport_codes[1], &raw[i], 2); i += 2;
++    constexpr int transport_len = sizeof(pkt->transport_codes);
++    if (len < fixed_header_len + transport_len) return false;
++    memcpy(pkt->transport_codes, raw + i, transport_len);
++    i += transport_len;
+   } else {
+     pkt->transport_codes[0] = pkt->transport_codes[1] = 0;
+   }
+@@ -195,19 +211,43 @@
+   {
+     uint8_t raw[MAX_TRANS_UNIT+1];
+     int len = _radio->recvRaw(raw, MAX_TRANS_UNIT);
+-    if (len > 0) {
++    if (len > 0 && len <= MAX_TRANS_UNIT) {
++#if NODUS_P03
++      nodus::SignalReading snr, rssi;
++      logRxRaw((snr = _radio->readLastSNR()).value, (rssi = _radio->readLastRSSI()).value, raw, len);
++      // RAW and PACKET describe the same reception, even when parsing crosses a clock tick.
++      const auto receivedAt = nodus::nowMs();
++      const auto reception = nodus::observer.rxRaw(receivedAt, raw, len, rssi, snr);
++#else
+       logRxRaw(_radio->getLastSNR(), _radio->getLastRSSI(), raw, len);
++#endif
+ 
+       pkt = _mgr->allocNew();
+       if (pkt == NULL) {
+         MESH_DEBUG_PRINTLN("%s Dispatcher::checkRecv(): WARNING: received data, no unused packets available!", getLogDateTime());
++#if NODUS_P03
++        nodus::observer.rxFailure(nodus::nowMs(), nodus::Kind::RxPoolEmpty, reception);
++#endif
+       } else {
+         if (tryParsePacket(pkt, raw, len)) {
+           pkt->_snr = _radio->getLastSNR() * 4.0f;
+           score = _radio->packetScore(_radio->getLastSNR(), len);
+           air_time = _radio->getEstAirtimeFor(len);
+           rx_air_time += air_time;
++#if NODUS_P03
++          pkt->nodus_context.reception_id = reception;
++#if NODUS_ALPHA
++          nodus::observer.rxParsed(receivedAt, reception, len,
++                                   pkt->getRouteType(), pkt->getPayloadType(), rssi, snr, raw, len);
++#else
++          nodus::observer.rxParsed(nodus::nowMs(), reception, len,
++                                   pkt->getRouteType(), pkt->getPayloadType(), rssi, snr);
++#endif
++#endif
+         } else {
++#if NODUS_P03
++          nodus::observer.rxFailure(nodus::nowMs(), nodus::Kind::RxParseRejected, reception);
++#endif
+           _mgr->free(pkt);  // put back into pool
+           pkt = NULL;
+         }
+@@ -259,6 +299,9 @@
+ }
+ 
+ void Dispatcher::processRecvPacket(Packet* pkt) {
++#if NODUS_RX_ONLY
++  _mgr->free(pkt);
++#else
+   DispatcherAction action = onRecvPacket(pkt);
+   if (action == ACTION_RELEASE) {
+     _mgr->free(pkt);
+@@ -268,8 +311,12 @@
+     uint8_t priority = (action >> 24) - 1;
+     uint32_t _delay = action & 0xFFFFFF;
+ 
++#if NODUS_P03
++    pkt->nodus_context.origin = nodus::Origin::Forwarded;
++#endif
+     _mgr->queueOutbound(pkt, priority, futureMillis(_delay));
+   }
++#endif
+ }
+ 
+ void Dispatcher::checkSend() {
+@@ -319,6 +366,9 @@
+ 
+     if (len + outbound->payload_len > MAX_TRANS_UNIT) {
+       MESH_DEBUG_PRINTLN("%s Dispatcher::checkSend(): FATAL: Invalid packet queued... too long, len=%d", getLogDateTime(), len + outbound->payload_len);
++#if NODUS_P03
++      nodus::observer.txInvalid(nodus::nowMs(), outbound->nodus_context);
++#endif
+       _mgr->free(outbound);
+       outbound = NULL;
+     } else {
+@@ -327,6 +377,13 @@
+       uint32_t max_airtime = _radio->getEstAirtimeFor(len)*3/2;
+       outbound_start = _ms->getMillis();
+       bool success = _radio->startSendRaw(raw, len);
++#if NODUS_P03
++#if NODUS_ALPHA
++      nodus::observer.txStarted(nodus::nowMs(), outbound->nodus_context, success, len, raw);
++#else
++      nodus::observer.txStarted(nodus::nowMs(), outbound->nodus_context, success, len);
++#endif
++#endif
+       if (!success) {
+         MESH_DEBUG_PRINTLN("%s Dispatcher::loop(): ERROR: send start failed!", getLogDateTime());
+ 
+@@ -357,6 +414,9 @@
+   auto pkt = _mgr->allocNew();  // TODO: zero out all fields
+   if (pkt == NULL) {
+     _err_flags |= ERR_EVENT_FULL;
++#if NODUS_P03
++    nodus::observer.txPoolEmpty(nodus::nowMs());
++#endif
+   } else {
+     pkt->payload_len = pkt->path_len = 0;
+     pkt->_snr = 0;
+@@ -369,12 +429,25 @@
+ }
+ 
+ void Dispatcher::sendPacket(Packet* packet, uint8_t priority, uint32_t delay_millis) {
++#if NODUS_P03
++  if (packet->nodus_context.origin == nodus::Origin::Unknown) {
++    packet->nodus_context.origin = nodus::Origin::Own;
++  }
++#endif
++#if NODUS_RX_ONLY
++  nodus::observer.txBlocked(nodus::nowMs(), packet->nodus_context);
++  _mgr->free(packet);
++#else
+   if (!Packet::isValidPathLen(packet->path_len) || packet->payload_len > MAX_PACKET_PAYLOAD) {
+     MESH_DEBUG_PRINTLN("%s Dispatcher::sendPacket(): ERROR: invalid packet... path_len=%d, payload_len=%d", getLogDateTime(), (uint32_t) packet->path_len, (uint32_t) packet->payload_len);
++#if NODUS_P03
++    nodus::observer.txInvalid(nodus::nowMs(), packet->nodus_context);
++#endif
+     _mgr->free(packet);
+   } else {
+     _mgr->queueOutbound(packet, priority, futureMillis(delay_millis));
+   }
++#endif
+ }
+ 
+ // Utility function -- handles the case where millis() wraps around back to zero
+--- a/src/Dispatcher.h
++++ b/src/Dispatcher.h
+@@ -78,6 +78,15 @@
+ 
+   virtual float getLastRSSI() const { return 0; }
+   virtual float getLastSNR() const { return 0; }
++#if NODUS_P03
++  // Legacy getters supply the raw log but cannot confirm a measurement.
++  virtual nodus::SignalReading readLastRSSI() const {
++    return {getLastRSSI(), nodus::SignalState::Unavailable};
++  }
++  virtual nodus::SignalReading readLastSNR() const {
++    return {getLastSNR(), nodus::SignalState::Unavailable};
++  }
++#endif
+ };
+ 
+ /**
+--- a/src/helpers/CommonCLI.cpp
++++ b/src/helpers/CommonCLI.cpp
+@@ -1,5 +1,8 @@
+ #include <Arduino.h>
+ #include "CommonCLI.h"
++#if NODUS_ALPHA
++#include <alpha/owner_commands.h>
++#endif
+ #include "TxtDataHelpers.h"
+ #include "AdvertDataHelpers.h"
+ #include "TxtDataHelpers.h"
+@@ -181,6 +184,12 @@
+ }
+ 
+ void CommonCLI::handleCommand(uint32_t sender_timestamp, char* command, char* reply) {
++#if NODUS_ALPHA
++    if (nodus::alpha::blocksLegacyCommand(command)) {
++      strcpy(reply, "Error: command disabled in Nodus alpha");
++      return;
++    }
++#endif
+     if (_prefs->getRadioPrefs()->handleCommand(command, sender_timestamp, reply)) {   // is a radio CLI command?
+       if (_prefs->getRadioPrefs()->isDirty()) { savePrefs(); }
+       return;
+--- a/src/helpers/radiolib/CustomSX1262.h
++++ b/src/helpers/radiolib/CustomSX1262.h
+@@ -2,6 +2,9 @@
+ 
+ #include <RadioLib.h>
+ #include "MeshCore.h"
++#if NODUS_P03
++#include <nodus/sx1262_signal.h>
++#endif
+ 
+ class CustomSX1262 : public SX1262 {
+   uint32_t _preambleMillis = 66;
+@@ -11,6 +14,11 @@
+ 
+   public:
+     CustomSX1262(Module *mod) : SX1262(mod) { }
++
++  #if NODUS_P03
++    nodus::SignalReading readLastRSSI() { return nodus::readSx1262Rssi(*getMod()); }
++    nodus::SignalReading readLastSNR() { return nodus::readSx1262Snr(*getMod()); }
++  #endif
+ 
+   #ifdef RP2040_PLATFORM
+     bool std_init(SPIClassRP2040* spi = NULL)
+--- a/src/helpers/radiolib/CustomSX1262Wrapper.h
++++ b/src/helpers/radiolib/CustomSX1262Wrapper.h
+@@ -36,6 +36,14 @@
+   }
+   float getLastRSSI() const override { return ((CustomSX1262 *)_radio)->getRSSI(); }
+   float getLastSNR() const override { return ((CustomSX1262 *)_radio)->getSNR(); }
++#if NODUS_P03
++  nodus::SignalReading readLastRSSI() const override {
++    return static_cast<CustomSX1262*>(_radio)->readLastRSSI();
++  }
++  nodus::SignalReading readLastSNR() const override {
++    return static_cast<CustomSX1262*>(_radio)->readLastSNR();
++  }
++#endif
+ 
+   float packetScore(float snr, int packet_len) override {
+     int sf = ((CustomSX1262 *)_radio)->spreadingFactor;
+--- a/src/helpers/radiolib/RadioLibWrappers.cpp
++++ b/src/helpers/radiolib/RadioLibWrappers.cpp
+@@ -1,6 +1,9 @@
+ 
+ #define RADIOLIB_STATIC_ONLY 1
+ #include "RadioLibWrappers.h"
++#if NODUS_P03
++#include <nodus/clock.h>
++#endif
+ 
+ #define STATE_IDLE       0
+ #define STATE_RX         1
+@@ -118,6 +121,9 @@
+     state = STATE_RX;
+   } else {
+     MESH_DEBUG_PRINTLN("RadioLibWrapper: error: startReceive(%d)", err);
++#if NODUS_P03
++    nodus::observer.driverFailure(nodus::nowMs(), nodus::Kind::RxStartFailed, err);
++#endif
+   }
+ }
+ 
+@@ -139,6 +145,9 @@
+         MESH_DEBUG_PRINTLN("RadioLibWrapper: error: readData(%d)", err);
+         len = 0;
+         n_recv_errors++;
++#if NODUS_P03
++        nodus::observer.driverFailure(nodus::nowMs(), nodus::Kind::RxDriverError, err);
++#endif
+       } else {
+       //  Serial.print("  readData() -> "); Serial.println(len);
+         n_recv++;
+@@ -157,6 +166,9 @@
+       state = STATE_RX;
+     } else {
+       MESH_DEBUG_PRINTLN("RadioLibWrapper: error: startReceive(%d)", err);
++#if NODUS_P03
++    nodus::observer.driverFailure(nodus::nowMs(), nodus::Kind::RxStartFailed, err);
++#endif
+     }
+   }
+   return len;
+@@ -167,6 +179,9 @@
+ }
+ 
+ bool RadioLibWrapper::startSendRaw(const uint8_t* bytes, int len) {
++#if NODUS_RX_ONLY
++  return false;
++#else
+   _board->onBeforeTransmit();
+   int err = _radio->startTransmit((uint8_t *) bytes, len);
+   if (err == RADIOLIB_ERR_NONE) {
+@@ -177,6 +192,7 @@
+   idle();   // trigger another startRecv()
+   _board->onAfterTransmit();
+   return false;
++#endif
+ }
+ 
+ bool RadioLibWrapper::isSendComplete() {
+--- a/src/helpers/StaticPoolPacketManager.cpp
++++ b/src/helpers/StaticPoolPacketManager.cpp
+@@ -1,4 +1,7 @@
+ #include "StaticPoolPacketManager.h"
++#if NODUS_P03
++#include <nodus/clock.h>
++#endif
+ 
+ PacketQueue::PacketQueue(int max_entries) {
+   _table = new mesh::Packet*[max_entries];
+@@ -76,11 +79,18 @@
+ }
+ 
+ mesh::Packet* StaticPoolPacketManager::allocNew() {
+-  return unused.removeByIdx(0);  // just get first one (returns NULL if empty)
++  auto packet = unused.removeByIdx(0);  // NULL when empty
++#if NODUS_P03
++  if (packet) packet->nodus_context = {};
++#endif
++  return packet;
+ }
+ 
+ void StaticPoolPacketManager::free(mesh::Packet* packet) {
+   if (packet == NULL) return;
++#if NODUS_P03
++  packet->nodus_context = {};
++#endif
+   if (!unused.add(packet, 0, 0)) {
+     MESH_DEBUG_PRINTLN("free: unused queue full, possible double-free detected");
+   }
+@@ -88,7 +98,11 @@
+ 
+ void StaticPoolPacketManager::queueOutbound(mesh::Packet* packet, uint8_t priority, uint32_t scheduled_for) {
+   if (packet == NULL) return;
+-  if (!send_queue.add(packet, priority, scheduled_for)) {
++  const bool accepted = send_queue.add(packet, priority, scheduled_for);
++#if NODUS_P03
++  nodus::observer.txQueued(nodus::nowMs(), packet->nodus_context, accepted, priority, scheduled_for);
++#endif
++  if (!accepted) {
+     MESH_DEBUG_PRINTLN("queueOutbound: send queue full, dropping packet");
+     free(packet);
+   }
+@@ -121,6 +135,10 @@
+ void StaticPoolPacketManager::queueInbound(mesh::Packet* packet, uint32_t scheduled_for) {
+   if (packet == NULL) return;
+   if (!rx_queue.add(packet, 0, scheduled_for)) {
++#if NODUS_P03
++    nodus::observer.rxFailure(nodus::nowMs(), nodus::Kind::RxQueueFull,
++                              packet->nodus_context.reception_id);
++#endif
+     MESH_DEBUG_PRINTLN("queueInbound: rx queue full, dropping packet");
+     free(packet);
+   }
+--- a/src/helpers/ui/server/UITask.cpp
++++ b/src/helpers/ui/server/UITask.cpp
+@@ -2,6 +2,9 @@
+ #include "target.h"
+ #include <Arduino.h>
+ #include <helpers/CommonCLI.h>
++#if NODUS_P03
++#include <nodus/diagnostics.h>
++#endif
+ 
+ #ifndef USER_BTN_PRESSED
+ #define USER_BTN_PRESSED LOW
+@@ -13,6 +16,7 @@
+ #define POWEROFF_DELAY 3000
+ 
+ // 'meshcore', 128x13px
++#if !NODUS_P03
+ static const uint8_t meshcore_logo [] PROGMEM = {
+     0x3c, 0x01, 0xe3, 0xff, 0xc7, 0xff, 0x8f, 0x03, 0x87, 0xfe, 0x1f, 0xfe, 0x1f, 0xfe, 0x1f, 0xfe, 
+     0x3c, 0x03, 0xe3, 0xff, 0xc7, 0xff, 0x8e, 0x03, 0x8f, 0xfe, 0x3f, 0xfe, 0x1f, 0xff, 0x1f, 0xfe, 
+@@ -28,6 +32,7 @@
+     0xe3, 0xe3, 0x8f, 0xff, 0x1f, 0xfe, 0x3c, 0x0e, 0x3f, 0xf8, 0xff, 0xfc, 0x70, 0x3c, 0x7f, 0xf8, 
+     0xe3, 0xe3, 0x8f, 0xff, 0x1f, 0xfc, 0x3c, 0x0e, 0x1f, 0xf8, 0xff, 0xf8, 0x70, 0x3c, 0x7f, 0xf8, 
+ };
++#endif
+ 
+ void UITask::begin(NodePrefs* node_prefs, const char* build_date, const char* firmware_version, const char* role_lbl) {
+   _prevBtnState = HIGH;
+@@ -40,6 +45,7 @@
+   user_btn.begin();
+ #endif
+ 
++#if !NODUS_P03
+   // strip off dash and commit hash by changing dash to null terminator
+   // e.g: v1.2.3-abcdef -> v1.2.3
+   char *version = strdup(firmware_version);
+@@ -51,11 +57,14 @@
+   // v1.2.3 (1 Jan 2025)
+   snprintf(_version_info, sizeof(_version_info), "%s (%s)", version, build_date);
+   free(version);
+-
++#endif
+   _role_label = role_lbl;
+ }
+ 
+ long UITask::renderCurrScreen() {
++#if NODUS_P03
++  nodus::renderIdentity(*_display, *_node_prefs, _powering_off_at != 0);
++#else
+   char tmp[80];
+   if (millis() < _started_at + BOOT_SCREEN_MILLIS) { // boot screen
+     // meshcore logo
+@@ -108,7 +117,8 @@
+     sprintf(tmp, "BW: %03.2f CR: %d", _node_prefs->bw, _node_prefs->cr);
+     _display->print(tmp);
+   }
+-  return 1000;   // 1 sec interval
++#endif
++  return 1000;
+ }
+ 
+ void UITask::loop() {
+--- a/src/Mesh.cpp
++++ b/src/Mesh.cpp
+@@ -40,6 +40,8 @@
+ 
+ DispatcherAction Mesh::onRecvPacket(Packet* pkt) {
+   if (pkt->isRouteDirect() && pkt->getPayloadType() == PAYLOAD_TYPE_TRACE) {
++    constexpr size_t header_len = 2 * sizeof(uint32_t) + sizeof(uint8_t);
++    if (pkt->payload_len < header_len || pkt->payload_len > sizeof(pkt->payload)) return ACTION_RELEASE;
+     if (pkt->path_len < MAX_PATH_SIZE) {
+       uint8_t i = 0;
+       uint32_t trace_tag;
+@@ -49,13 +51,13 @@
+       uint8_t flags = pkt->payload[i++];
+       uint8_t path_sz = flags & 0x03;  // NEW v1.11+: lower 2 bits is path hash size
+ 
+-      uint8_t len = pkt->payload_len - i;
+-      // path_len*entry_size can exceed 255 (path_len up to 63, entry_size up to 8);
+-      // a uint8_t offset would wrap and steer the isHashMatch() read to the wrong place.
+-      uint16_t offset = (uint16_t)pkt->path_len << path_sz;
++      const size_t len = pkt->payload_len - i;
++      const uint8_t hash_size = 1u << path_sz;
++      const size_t offset = static_cast<size_t>(pkt->path_len) * hash_size;
+       if (offset >= len) {   // TRACE has reached end of given path
+-        onTraceRecv(pkt, trace_tag, auth_code, flags, pkt->path, &pkt->payload[i], len);
+-      } else if (self_id.isHashMatch(&pkt->payload[i + offset], 1 << path_sz) && allowPacketForward(pkt) && !_tables->wasSeen(pkt)) {
++        onTraceRecv(pkt, trace_tag, auth_code, flags, pkt->path, &pkt->payload[i], static_cast<uint8_t>(len));
++      } else if (hash_size <= len - offset && self_id.isHashMatch(&pkt->payload[i + offset], hash_size)
++          && allowPacketForward(pkt) && !_tables->wasSeen(pkt)) {
+         _tables->markSeen(pkt);
+         // append SNR (Not hash!)
+         pkt->path[pkt->path_len++] = (int8_t) (pkt->getSNR()*4);
+@@ -363,6 +365,9 @@
+   if (type == PAYLOAD_TYPE_ACK && pkt->payload_len >= 5) {    // a multipart ACK
+     Packet tmp;
+     tmp.header = pkt->header;
++#if NODUS_P03
++    tmp.nodus_context.reception_id = pkt->nodus_context.reception_id;
++#endif
+     tmp.path_len = Packet::copyPath(tmp.path, pkt->path, pkt->path_len);
+     tmp.payload_len = pkt->payload_len - 1;
+     memcpy(tmp.payload, &pkt->payload[1], tmp.payload_len);
+@@ -385,6 +390,10 @@
+         a1->path_len = Packet::copyPath(a1->path, packet->path, packet->path_len);
+         a1->header &= ~PH_ROUTE_MASK;
+         a1->header |= ROUTE_TYPE_DIRECT;
++#if NODUS_P03
++        a1->nodus_context.origin = nodus::Origin::Forwarded;
++        a1->nodus_context.reception_id = packet->nodus_context.reception_id;
++#endif
+         sendPacket(a1, 0, delay_millis);
+         delay_millis += 300;
+       }
+@@ -396,6 +405,10 @@
+       a2->path_len = Packet::copyPath(a2->path, packet->path, packet->path_len);
+       a2->header &= ~PH_ROUTE_MASK;
+       a2->header |= ROUTE_TYPE_DIRECT;
++#if NODUS_P03
++      a2->nodus_context.origin = nodus::Origin::Forwarded;
++      a2->nodus_context.reception_id = packet->nodus_context.reception_id;
++#endif
+       sendPacket(a2, 0, delay_millis);
+     }
+   }
+--- a/src/Packet.h
++++ b/src/Packet.h
+@@ -1,6 +1,9 @@
+ #pragma once
+ 
+ #include <MeshCore.h>
++#if NODUS_P03
++#include <nodus/observer.h>
++#endif
+ 
+ namespace mesh {
+ 
+@@ -49,6 +52,9 @@
+   uint8_t path[MAX_PATH_SIZE];
+   uint8_t payload[MAX_PACKET_PAYLOAD];
+   int8_t _snr;
++#if NODUS_P03
++  nodus::PacketContext nodus_context{};
++#endif
+ 
+   /**
+    * \brief calculate the hash of payload + type
+--- a/variants/heltec_v4/target.cpp
++++ b/variants/heltec_v4/target.cpp
+@@ -1,12 +1,23 @@
+ #include <Arduino.h>
+ #include "target.h"
++#if NODUS_RX_ONLY
++#include <nodus/rx_only_hal.h>
++#endif
+ 
+ HeltecV4Board board;
+ 
+ #if defined(P_LORA_SCLK)
+   static SPIClass spi;
++#if NODUS_RX_ONLY
++  static nodus::RxOnlyHal rx_only_hal(spi);
++  RADIO_CLASS radio = new Module(&rx_only_hal, P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY);
++#else
+   RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, spi);
++#endif
+ #else
++#if NODUS_RX_ONLY
++  #error "RX_ONLY requires the guarded Heltec V4 SPI instance"
++#endif
+   RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY);
+ #endif
+ 
+--- a/variants/heltec_v4/HeltecV4Board.h
++++ b/variants/heltec_v4/HeltecV4Board.h
+@@ -4,6 +4,9 @@
+ #include <helpers/RefCountedDigitalPin.h>
+ #include <helpers/ESP32Board.h>
+ #include "LoRaFEMControl.h"
++#if NODUS_ALPHA
++#include <alpha/alpha.h>
++#endif
+ 
+ #ifndef ADC_MULTIPLIER
+   #define ADC_MULTIPLIER 5.42
+@@ -31,6 +34,10 @@
+   void onAfterTransmit(void) override;
+   void powerOff() override;
+   uint16_t getBattMilliVolts() override;
++#if NODUS_ALPHA
++  // Read the latest bounded network-task sample from the radio loop.
++  float getMCUTemperature() override { return nodus::alpha::cachedMcuTemperature(); }
++#endif
+   bool setAdcMultiplier(float multiplier) override {
+     if (multiplier == 0.0f) {
+       adc_mult = ADC_MULTIPLIER;
+--- a/variants/heltec_v4/HeltecV4Board.cpp
++++ b/variants/heltec_v4/HeltecV4Board.cpp
+@@ -1,4 +1,7 @@
+ #include "HeltecV4Board.h"
++#if NODUS_ALPHA_OLED
++#include <alpha/alpha.h>
++#endif
+ 
+ void HeltecV4Board::begin() {
+     ESP32Board::begin();
+@@ -59,6 +62,12 @@
+ #ifdef HELTEC_LORA_V4_TFT
+     return loRaFEMControl.getFEMType() == KCT8103L_PA ? "Heltec V4.3 TFT" : "Heltec V4 TFT";
+ #else
++#if NODUS_ALPHA
++#if NODUS_ALPHA_OLED
++    if (!nodus::alpha::hasOledFrame())
++#endif
++      return loRaFEMControl.getFEMType() == KCT8103L_PA ? "Heltec V4.3" : "Heltec V4";
++#endif
+     return loRaFEMControl.getFEMType() == KCT8103L_PA ? "Heltec V4.3 OLED" : "Heltec V4 OLED";
+ #endif
+   }

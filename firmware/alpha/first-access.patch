@@ -1,0 +1,660 @@
+--- a/src/helpers/CommonCLI.h
++++ b/src/helpers/CommonCLI.h
+@@ -23,9 +23,7 @@
+ #define LOOP_DETECT_MODERATE  2
+ #define LOOP_DETECT_STRICT    3
+ 
+-class NodePrefs : public ConfigSerializer {
+-public:
+-  // in-memory backing data
++struct NodeFields {
+   float airtime_factor = 0;
+   char node_name[32];
+   double node_lat = 0, node_lon = 0;
+@@ -82,6 +80,9 @@
+   uint8_t cad_enabled = 0;      // hardware Channel Activity Detection before TX (boolean)
+   uint8_t extra_sf[4];
+ 
++};
++
++class NodePrefs : public ConfigSerializer, public NodeFields {
+ private:
+   class RadioPrefs : public CommonRadioPrefs {
+     NodePrefs* _parent;
+@@ -272,7 +273,7 @@
+   }
+ 
+ public:
+-  NodePrefs() : ConfigSerializer(), bridge(this), gps(this), radio(this), power(this), repeat(this), room(this), custom(&radio) {
++  NodePrefs() : ConfigSerializer(), NodeFields(), radio(this), bridge(this), gps(this), power(this), repeat(this), room(this), custom(&radio) {
+     node_name[0] = 0;
+     password[0] = 0;
+     guest_password[0] = 0;
+@@ -377,5 +378,11 @@
+ #endif
+   bool savePrefs(FILESYSTEM* _fs);
+   void handleCommand(uint32_t sender_timestamp, char* command, char* reply);
++  void withDraft(NodePrefs& draft, uint32_t timestamp, char* command, char* reply) {
++    auto* active = _prefs;
++    _prefs = &draft;
++    handleCommand(timestamp,command,reply);
++    _prefs = active;
++  }
+   uint8_t buildAdvertData(uint8_t node_type, uint8_t* app_data);
+ };
+--- a/src/helpers/ConfigSerializer.h
++++ b/src/helpers/ConfigSerializer.h
+@@ -34,6 +34,10 @@
+   public:
+     bool success = true;
+     Context(Stream* f, OP op) : _f(f), _op(op) { rd_buf[rd_len = 0] = 0; rd_mode = 0; pending = 0; }
++    ~Context() {
++      volatile char* p = rd_buf;
++      for (size_t i = 0; i < sizeof(rd_buf); ++i) p[i] = 0;
++    }
+     OP op() const { return _op; }
+     Stream* file() const { return _f; }
+     int readNext();
+--- a/src/helpers/CommonRadioPrefs.cpp
++++ b/src/helpers/CommonRadioPrefs.cpp
+@@ -83,6 +83,7 @@
+   }
+   if (strncmp(command, "set radio ", 10) == 0) {
+     char tmp[132];
++    if (strlen(command+10) >= sizeof(tmp)) { strcpy(reply,"Error: radio params too long"); return true; }
+     strcpy(tmp, &command[10]);
+     const char *parts[4];
+     int num = mesh::Utils::parseTextParts(tmp, parts, 4);
+@@ -171,11 +172,7 @@
+   if (strncmp(command, "set radio.rxgain ", 17) == 0) {
+     bool enabled = strncmp(&command[17], "on", 2) == 0;
+     setRxGain(enabled);
+-    if (radio_driver.setRxBoostedGainMode(enabled)) {
+-      strcpy(reply, "OK");
+-    } else {
+-      strcpy(reply, "Error: unsupported");
+-    }
++    strcpy(reply, "OK");  // Apply on the mesh task after readback.
+     return true;
+   }
+ 
+@@ -190,11 +187,6 @@
+       snprintf(reply, 48, "Error: TX range -9..%d", int(MAX_LORA_TX_POWER));
+       return true;
+     }
+-    const int16_t result = radio_driver.trySetTxPower(dbm);
+-    if (result != 0) {
+-      snprintf(reply, 48, "Error: radio %d", int(result));
+-      return true;
+-    }
+     setTxPower(dbm);
+ #else
+     setTxPower(atoi(&command[7]));
+--- a/src/helpers/ConfigSerializer.cpp
++++ b/src/helpers/ConfigSerializer.cpp
+@@ -185,6 +185,7 @@
+     _context->file()->print("\"");
+   } else {
+     if (_context->keyMatch(_depth, key)) {
++      if (strlen(_context->getToken()) >= max_len) { _context->success = false; return; }
+       strncpy(value, _context->getToken(), max_len - 1);
+       value[max_len - 1] = 0;
+     }
+--- a/src/helpers/CommonCLI.cpp
++++ b/src/helpers/CommonCLI.cpp
+@@ -3,3 +3,4 @@
+ #if NODUS_ALPHA
+ #include <alpha/owner_commands.h>
++#include <alpha/access_rules.h>
+ #endif
+@@ -341,8 +342,11 @@
+     } else if (memcmp(command, "password ", 9) == 0) {
+       // change admin password
+       char pw[sizeof(_prefs->password)];
++      nodus::access::Scrub wipePassword{pw,sizeof(pw)};
+       StrHelper::strncpy(pw, &command[9], sizeof(pw));
+       if (strcmp(pw, _prefs->guest_password) == 0 || (_prefs->ro_password[0] && strcmp(pw, _prefs->ro_password) == 0)) {
+         strcpy(reply, "Error, must differ from guest and ro passwords");
+       } else {
++        // Login compares the entire fixed-width field, including the NUL tail.
++        memset(_prefs->password, 0, sizeof(_prefs->password));
+         strcpy(_prefs->password, pw);
+@@ -531,7 +535,6 @@
+       strcpy(reply, "Error: interval range is 3-168 hours");
+     } else {
+       _prefs->flood_advert_interval = (uint8_t)(hours);
+-      _callbacks->updateFloodAdvertTimer();
+       savePrefs();
+       strcpy(reply, "OK");
+     }
+@@ -541,7 +544,6 @@
+       sprintf(reply, "Error: interval range is %d-240 minutes", MIN_LOCAL_ADVERT_INTERVAL);
+     } else {
+       _prefs->advert_interval = (uint8_t)(mins / 2);
+-      _callbacks->updateAdvertTimer();
+       savePrefs();
+       strcpy(reply, "OK");
+     }
+@@ -561,26 +563,8 @@
+     } else {
+       strcpy(reply, "Error, invalid policy");
+     }    
+-  } else if (memcmp(config, "guest.password ", 15) == 0) {
+-    char pw[sizeof(_prefs->guest_password)];
+-    StrHelper::strncpy(pw, &config[15], sizeof(pw));
+-    if (pw[0] && (strcmp(pw, _prefs->password) == 0 || strcmp(pw, _prefs->ro_password) == 0)) {
+-      strcpy(reply, "Error, must differ from admin and ro passwords");
+-    } else {
+-      strcpy(_prefs->guest_password, pw);
+-      savePrefs();
+-      strcpy(reply, "OK");
+-    }
+-  } else if (memcmp(config, "ro.password", 11) == 0 && (config[11] == 0 || config[11] == ' ')) {
+-    char pw[sizeof(_prefs->ro_password)];
+-    StrHelper::strncpy(pw, config[11] ? &config[12] : "", sizeof(pw));   // no value clears it
+-    if (pw[0] && (strcmp(pw, _prefs->password) == 0 || strcmp(pw, _prefs->guest_password) == 0)) {
+-      strcpy(reply, "Error, must differ from admin and guest passwords");
+-    } else {
+-      strcpy(_prefs->ro_password, pw);   // blank disables read-only logins
+-      savePrefs();
+-      strcpy(reply, "OK");
+-    }
++  } else if (!strncmp(config, "guest.password", 14) || !strncmp(config, "ro.password", 11)) {
++    strcpy(reply, "Error: password changes disabled");
+   } else if (memcmp(config, "prv.key ", 8) == 0) {
+     uint8_t prv_key[PRV_KEY_SIZE];
+     bool success = mesh::Utils::fromHex(prv_key, PRV_KEY_SIZE, &config[8]);
+@@ -789,10 +773,8 @@
+       default:
+         strcpy(reply, "Error, invalid policy");
+     }    
+-  } else if (memcmp(config, "guest.password", 14) == 0) {
+-    sprintf(reply, "> %s", _prefs->guest_password);
+-  } else if (memcmp(config, "ro.password", 11) == 0) {
+-    sprintf(reply, "> %s", _prefs->ro_password);
++  } else if (!strncmp(config, "guest.password", 14) || !strncmp(config, "ro.password", 11)) {
++    strcpy(reply, "Error: not available");
+   } else if (sender_timestamp == 0 && memcmp(config, "prv.key", 7) == 0) {  // from serial command line only
+     uint8_t prv_key[PRV_KEY_SIZE];
+     int len = _callbacks->getSelfId().writeTo(prv_key, PRV_KEY_SIZE);
+@@ -915,7 +897,7 @@
+       sprintf(reply, "No extra SF configured");
+     }
+   } else {
+-    sprintf(reply, "??: %s", config);
++    strcpy(reply, "Unknown setting");
+   }
+ }
+ 
+--- a/src/helpers/ClientACL.cpp
++++ b/src/helpers/ClientACL.cpp
+@@ -95,8 +95,7 @@
+ }
+ 
+ ClientInfo* ClientACL::putClient(const mesh::Identity& id, uint8_t init_perms, bool shared_login) {
+-  uint32_t min_time = 0xFFFFFFFF, min_unsaved_time = 0xFFFFFFFF;
+-  ClientInfo* oldest = NULL;
++  uint32_t min_unsaved_time = 0xFFFFFFFF;
+   ClientInfo* oldest_unsaved = NULL;
+   for (int i = 0; i < num_clients; i++) {
+     if (id.matches(clients[i].id)) return &clients[i];  // already known
+@@ -105,17 +104,13 @@
+       oldest_unsaved = &clients[i];
+       min_unsaved_time = oldest_unsaved->last_activity;
+     }
+-    if (clients[i].last_activity < min_time) {
+-      oldest = &clients[i];
+-      min_time = oldest->last_activity;
+-    }
+   }
+ 
+   ClientInfo* c;
+   if (num_clients < MAX_CLIENTS) {
+     c = &clients[num_clients++];
+   } else {
+-    c = oldest_unsaved ? oldest_unsaved : (shared_login ? NULL : oldest);  // evict unsaved entries first, shared logins never evict saved ones
++    c = oldest_unsaved;  // A full ACL never evicts a permanent entry.
+     if (c == NULL) return NULL; // every entry is an admin (or saved), so don't evict
+   }
+   memset(c, 0, sizeof(*c));
+--- a/examples/simple_repeater/MyMesh.h
++++ b/examples/simple_repeater/MyMesh.h
+@@ -123,7 +123,14 @@
+ #endif
+ 
+   void putNeighbour(const mesh::Identity& id, uint32_t timestamp, float snr);
+-  uint8_t handleLoginReq(const mesh::Identity& sender, const uint8_t* secret, uint32_t sender_timestamp, const uint8_t* data, bool is_flood);
++  uint8_t handleLoginReq(const mesh::Identity&, const uint8_t*, uint32_t, uint8_t*, size_t, mesh::Packet*);
++  uint8_t loginResponse(ClientInfo*, bool);
++  void sendLoginResponse(ClientInfo*, bool, uint8_t*, uint8_t, uint8_t);
++  void sendAccessReply(ClientInfo*, const char*, uint8_t);
++  void finishCommand(ClientInfo*, char*, uint8_t);
++  bool queuePermissions(const char*);
++  void pollAccess();
++  bool applySavedTune(const NodeFields& next, bool cli);
+   uint8_t handleAnonRegionsReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data);
+   uint8_t handleAnonOwnerReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data);
+   uint8_t handleAnonClockReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data);
+@@ -206,9 +213,7 @@
+     return _prefs.advert_interval == 0 && _prefs.flood_advert_interval == 0;
+   }
+ 
+-  void savePrefs() override {
+-    _cli.savePrefs(_fs);
+-  }
++  void savePrefs() override;
+ 
+   void sendFloodScoped(const TransportKey& scope, mesh::Packet* pkt, uint32_t delay_millis, uint8_t path_hash_size);
+ 
+--- a/examples/simple_repeater/MyMesh.cpp
++++ b/examples/simple_repeater/MyMesh.cpp
+@@ -1,3 +1,5 @@
++#include <alpha/first_access.h>
++#include <alpha/owner_commands.h>
+ #include "MyMesh.h"
+ #if NODUS_ALPHA
+ #include <alpha/manual_ota.h>
+@@ -74,7 +76,6 @@
+ 
+ #define CLI_REPLY_DELAY_MILLIS      600
+ 
+-#define LAZY_CONTACTS_WRITE_DELAY    5000
+ 
+ void MyMesh::putNeighbour(const mesh::Identity &id, uint32_t timestamp, float snr) {
+ #if MAX_NEIGHBOURS // check if neighbours enabled
+@@ -103,52 +104,39 @@
+ #endif
+ }
+ 
+-uint8_t MyMesh::handleLoginReq(const mesh::Identity& sender, const uint8_t* secret, uint32_t sender_timestamp, const uint8_t* data, bool is_flood) {
+-  ClientInfo* client = NULL;
+-  if (data[0] == 0) {   // blank password, just check if sender is in ACL
+-    client = acl.getClient(sender.pub_key, PUB_KEY_SIZE);
+-    if (client == NULL) {
+-    #if MESH_DEBUG
+-      MESH_DEBUG_PRINTLN("Login, sender not in ACL");
+-    #endif
+-    }
+-  }
+-  if (client == NULL) {
+-    uint8_t perms;
+-    if (strcmp((char *)data, _prefs.password) == 0) { // check for valid admin password
+-      perms = PERM_ACL_ADMIN;
+-    } else if (_prefs.ro_password[0] && strcmp((char *)data, _prefs.ro_password) == 0) { // check read-only password
+-      perms = PERM_ACL_READ_ONLY;
+-    } else if (strcmp((char *)data, _prefs.guest_password) == 0) { // check guest password
+-      perms = PERM_ACL_GUEST;
+-    } else {
+-#if MESH_DEBUG
+-      MESH_DEBUG_PRINTLN("Invalid password: %s", data);
+-#endif
+-      return 0;
+-    }
+-
+-    bool shared_pw = perms != PERM_ACL_ADMIN;
+-    client = acl.putClient(sender, 0, shared_pw);  // add to contacts (if not already known)
+-    if (client == NULL) return 0;
+-    if (sender_timestamp <= client->last_timestamp) {
+-      MESH_DEBUG_PRINTLN("Possible login replay attack!");
+-      return 0;  // FATAL: client table is full -OR- replay attack
+-    }
+-
+-    MESH_DEBUG_PRINTLN("Login success!");
+-    client->last_timestamp = sender_timestamp;
+-    if (!shared_pw || client->permissions == 0 || client->shared_login) {  // shared passwords don't change saved entries
+-      client->permissions &= ~PERM_ACL_ROLE_MASK;
+-      client->permissions |= perms;
+-      client->shared_login = shared_pw;
+-    }
+-    memcpy(client->shared_secret, secret, PUB_KEY_SIZE);
+-
+-    if (!shared_pw) {   // keep number of FS writes to a minimum
+-      dirty_contacts_expiry = futureMillis(LAZY_CONTACTS_WRITE_DELAY);
+-    }
+-  }
++void MyMesh::savePrefs() {
++  nodus::access::captureSave();
++}
++
++void MyMesh::sendLoginResponse(ClientInfo* c, bool flood, uint8_t* path, uint8_t pathLen, uint8_t hashSize) {
++  const size_t n = loginResponse(c,flood);
++  if (flood) {
++    auto* response = createPathReturn(c->id,c->shared_secret,path,pathLen,PAYLOAD_TYPE_RESPONSE,reply_data,n);
++    if (response) sendFloodReply(response,SERVER_RESPONSE_DELAY,hashSize);
++  } else {
++    auto* response = createDatagram(PAYLOAD_TYPE_RESPONSE,c->id,c->shared_secret,reply_data,n);
++    if (!response) return;
++    if (c->out_path_len == OUT_PATH_UNKNOWN) sendFloodReply(response,SERVER_RESPONSE_DELAY,hashSize);
++    else sendDirect(response,c->out_path,c->out_path_len,SERVER_RESPONSE_DELAY);
++  }
++}
++
++void MyMesh::sendAccessReply(ClientInfo* c, const char* text, uint8_t hashSize) {
++  uint8_t data[165]{};
++  nodus::access::Scrub clearReply{data,sizeof(data)};
++  const uint32_t now = getRTCClock()->getCurrentTimeUnique();
++  memcpy(data,&now,4);
++  data[4] = TXT_TYPE_CLI_DATA << 2;
++  size_t count = strlcpy((char*)data+5,text,sizeof(data)-5);
++  if (count >= sizeof(data)-5) return;
++  _reply_echo.note(data,count+5);
++  auto* reply = createDatagram(PAYLOAD_TYPE_TXT_MSG,c->id,c->shared_secret,data,count+5);
++  if (!reply) return;
++  if (c->out_path_len == OUT_PATH_UNKNOWN) sendFloodReply(reply,CLI_REPLY_DELAY_MILLIS,hashSize);
++  else sendDirect(reply,c->out_path,c->out_path_len,CLI_REPLY_DELAY_MILLIS);
++}
++
++uint8_t MyMesh::loginResponse(ClientInfo* client, bool is_flood) {
+   client->last_activity = getRTCClock()->getCurrentTime();
+ 
+   if (is_flood) {
+@@ -703,15 +691,15 @@
+                             uint8_t *data, size_t len) {
+   if (packet->getPayloadType() == PAYLOAD_TYPE_ANON_REQ) { // received an initial request by a possible admin
+                                                            // client (unknown at this stage)
++    if (len < 5 || len >= MAX_PACKET_PAYLOAD || (len & 15)) return;
+     uint32_t timestamp;
+     memcpy(&timestamp, data, 4);
+ 
+-    data[len] = 0;  // ensure null terminator
+     uint8_t reply_len;
+ 
+     reply_path_len = 0xFF;
+     if (data[4] == 0 || data[4] >= ' ') {   // is password, ie. a login request
+-      reply_len = handleLoginReq(sender, secret, timestamp, &data[4], packet->isRouteFlood());
++      reply_len = handleLoginReq(sender,secret,timestamp,data,len,packet);
+     } else if (data[4] == ANON_REQ_TYPE_REGIONS && packet->isRouteDirect()) {
+       reply_len = handleAnonRegionsReq(sender, timestamp, &data[5]);
+     } else if (data[4] == ANON_REQ_TYPE_OWNER && packet->isRouteDirect()) {
+@@ -752,6 +740,7 @@
+ }
+ 
+ int MyMesh::searchPeersByHash(const uint8_t *hash) {
++  if (!nodus::access::configured()) return 0;
+   int n = 0;
+   for (int i = 0; i < acl.getNumClients(); i++) {
+     if (acl.getClientByIdx(i)->id.isHashMatch(hash)) {
+@@ -800,7 +789,8 @@
+   }
+   ClientInfo* client = acl.getClientByIdx(i);
+ 
+-  if (type == PAYLOAD_TYPE_REQ) { // request (from a Known admin client!)
++  if (len < 5 || len >= MAX_PACKET_PAYLOAD || !nodus::access::configured()) return;
++  if (type == PAYLOAD_TYPE_REQ) {
+     uint32_t timestamp;
+     memcpy(&timestamp, data, 4);
+ 
+@@ -831,6 +821,9 @@
+       MESH_DEBUG_PRINTLN("onPeerDataRecv: possible replay attack detected");
+     }
+   } else if (type == PAYLOAD_TYPE_TXT_MSG && len > 5 && client->isAdmin()) { // a CLI command
++    size_t textLength;
++    if (client->shared_login || nodus::access::busy() ||
++        !nodus::access::unpad(data,len,5,textLength) || textLength > 159) return;
+     uint32_t sender_timestamp;
+     memcpy(&sender_timestamp, data, 4); // timestamp (by sender's RTC clock - which could be wrong)
+     uint8_t flags = (data[4] >> 2);        // message attempt number, and other flags
+@@ -848,12 +841,14 @@
+       client->last_activity = getRTCClock()->getCurrentTime();
+ 
+       // len can be > original length, but 'text' will be padded with zeroes
+-      data[len] = 0; // need to make a C string again, with null terminator
++      char text[172]{};
++      nodus::access::Scrub wipeText{text,sizeof(text)};
++      memcpy(text,data+5,textLength);
+ 
+       if (flags == TXT_TYPE_PLAIN) { // for legacy CLI, send Acks
+         uint32_t ack_hash; // calc truncated hash of the message timestamp + text + sender pub_key, to prove
+                            // to sender that we got it
+-        mesh::Utils::sha256((uint8_t *)&ack_hash, 4, data, 5 + strlen((char *)&data[5]), client->id.pub_key,
++        mesh::Utils::sha256((uint8_t *)&ack_hash, 4, data, 5 + textLength, client->id.pub_key,
+                             PUB_KEY_SIZE);
+ 
+         mesh::Packet *ack = createAck(ack_hash);
+@@ -867,8 +862,9 @@
+       }
+ 
+       // 5-byte datagram header + 3-byte reflected CLI prefix + 160-byte reply text + NUL
+-      uint8_t temp[169];
+-      char *command = (char *)&data[5];
++      uint8_t temp[169]{};
++      nodus::access::Scrub clearReply{temp,sizeof(temp)};
++      char *command = text;
+       char *reply = (char *)&temp[5];
+ #if NODUS_ALPHA
+       if (!region_load_active && nodus::ota::command(command, client->id.pub_key, sender_timestamp, reply, 160, is_retry)) {
+@@ -879,6 +875,7 @@
+         *reply = 0;
+       } else {
+         handleCommand(sender_timestamp, command, reply);
++        finishCommand(client,reply,packet->getPathHashSize());
+       }
+       int text_len = strlen(reply);
+       if (text_len > 0) {
+@@ -916,7 +913,12 @@
+     auto client = acl.getClientByIdx(i);
+ 
+     // store a copy of path, for sendDirect()
+-    client->out_path_len = mesh::Packet::copyPath(client->out_path, path, path_len);
++    const size_t pathBytes = size_t(path_len & 63) * (1 + (path_len >> 6));
++    if (pathBytes > sizeof(client->out_path)) return false;
++    if (client->out_path_len != path_len || memcmp(client->out_path,path,pathBytes)) {
++      client->out_path_len = mesh::Packet::copyPath(client->out_path, path, path_len);
++      if (!client->shared_login && !dirty_contacts_expiry) dirty_contacts_expiry = futureMillis(nodus::access::routeDelayMs);
++    }
+     client->last_activity = getRTCClock()->getCurrentTime();
+   } else {
+     MESH_DEBUG_PRINTLN("onPeerPathRecv: invalid peer idx: %d", i);
+@@ -1039,7 +1041,7 @@
+   StrHelper::strncpy(_prefs.node_name, ADVERT_NAME, sizeof(_prefs.node_name));
+   _prefs.node_lat = ADVERT_LAT;
+   _prefs.node_lon = ADVERT_LON;
+-  StrHelper::strncpy(_prefs.password, ADMIN_PASSWORD, sizeof(_prefs.password));
++  memset(_prefs.password,0,sizeof(_prefs.password));
+   _prefs.freq = LORA_FREQ;
+   _prefs.sf = LORA_SF;
+   _prefs.bw = LORA_BW;
+@@ -1089,13 +1091,7 @@
+ void MyMesh::begin(FILESYSTEM *fs) {
+   mesh::Mesh::begin();
+   _fs = fs;
+-  // load persisted prefs
+-#if NODUS_ALPHA
+-  const bool prefsValid = _cli.loadPrefs(_fs);
+-#else
+-  _cli.loadPrefs(_fs);
+-#endif
+-  acl.load(_fs, self_id);
++  const bool prefsValid = nodus::access::load(_prefs,acl,self_id);
+   // TODO: key_store.begin();
+   region_map.load(_fs);
+ 
+@@ -1355,6 +1351,18 @@
+ }
+ 
+ void MyMesh::handleCommand(uint32_t sender_timestamp, char *command, char *reply) {
++  if (!nodus::access::configured() || nodus::access::busy() || !nodus::alpha::accessAvailable()) {
++    strcpy(reply, "Error: access not ready");
++    return;
++  }
++  const char* plain = command;
++  while (*plain == ' ') ++plain;
++  if (strlen(plain) >= 3 && plain[2] == '|') plain += 3;
++  while (*plain == ' ') ++plain;
++  if (region_load_active && nodus::alpha::blocksLegacyCommand(plain,true)) {
++    strcpy(reply,"Error: command disabled");
++    return;
++  }
+   if (region_load_active) {
+     if (StrHelper::isBlank(command)) {  // empty/blank line, signal to terminate 'load' operation
+       region_map = temp_map;  // copy over the temp instance as new current map
+@@ -1392,34 +1400,19 @@
+   while (*command == ' ') command++; // skip leading spaces
+ 
+   if (strlen(command) > 4 && command[2] == '|') { // optional prefix (for companion radio CLI)
+-    memcpy(reply, command, 3);                    // reflect the prefix back
++    if (!nodus::access::hexDigit(command[0]) || !nodus::access::hexDigit(command[1])) {
++      strcpy(reply,"Error: invalid prefix");
++      return;
++    }
++    memcpy(reply, command, 3);
+     reply += 3;
+     command += 3;
+   }
+ 
+   // handle ACL related commands
+   if (memcmp(command, "setperm ", 8) == 0) {   // format:  setperm {pubkey-hex} {permissions-int8}
+-    char* hex = &command[8];
+-    char* sp = strchr(hex, ' ');   // look for separator char
+-    if (sp == NULL) {
+-      strcpy(reply, "Err - bad params");
+-    } else {
+-      *sp++ = 0;   // replace space with null terminator
+-
+-      uint8_t pubkey[PUB_KEY_SIZE];
+-      int hex_len = min(sp - hex, PUB_KEY_SIZE*2);
+-      if (mesh::Utils::fromHex(pubkey, hex_len / 2, hex)) {
+-        uint8_t perms = atoi(sp);
+-        if (acl.applyPermissions(self_id, pubkey, hex_len / 2, perms)) {
+-          dirty_contacts_expiry = futureMillis(LAZY_CONTACTS_WRITE_DELAY);   // trigger acl.save()
+-          strcpy(reply, "OK");
+-        } else {
+-          strcpy(reply, "Err - invalid params");
+-        }
+-      } else {
+-        strcpy(reply, "Err - bad pubkey");
+-      }
+-    }
++    const bool queued = sender_timestamp && queuePermissions(command+8);
++    strcpy(reply,queued ? "OK" : "Error: invalid permissions");
+   } else if (sender_timestamp == 0 && strcmp(command, "get acl") == 0) {
+     Serial.println("ACL:");
+     for (int i = 0; i < acl.getNumClients(); i++) {
+@@ -1441,7 +1434,13 @@
+       strcpy(reply, "OK - Discover sent");
+     }
+   } else{
+-    _cli.handleCommand(sender_timestamp, command, reply);  // common CLI commands
++    NodePrefs draft;
++    nodus::access::Scrub clearDraft{static_cast<NodeFields*>(&draft),sizeof(NodeFields)};
++    static_cast<NodeFields&>(draft) = _prefs;
++    nodus::access::resetSave(sender_timestamp != 0);
++    _cli.withDraft(draft,sender_timestamp,command,reply);
++    if (nodus::access::savedByCli() && !nodus::access::changePrefs(draft,!sender_timestamp))
++      strcpy(reply,"Error: not saved");
+   }
+ }
+ 
+@@ -1532,11 +1531,7 @@
+     last_read_time = curr;
+   }
+ 
+-  // is pending dirty contacts write needed?
+-  if (dirty_contacts_expiry && millisHasNowPassed(dirty_contacts_expiry)) {
+-    acl.save(_fs);
+-    dirty_contacts_expiry = 0;
+-  }
++  pollAccess();
+ 
+   // update uptime
+   uint32_t now = millis();
+--- a/src/Mesh.cpp
++++ b/src/Mesh.cpp
+@@ -1,4 +1,5 @@
+ #include "Mesh.h"
++#include <alpha/access_rules.h>
+ //#include <Arduino.h>
+ 
+ namespace mesh {
+@@ -133,12 +134,13 @@
+     case PAYLOAD_TYPE_REQ:
+     case PAYLOAD_TYPE_RESPONSE:
+     case PAYLOAD_TYPE_TXT_MSG: {
++      if (pkt->payload_len < 2) break;
+       int i = 0;
+       uint8_t dest_hash = pkt->payload[i++];
+       uint8_t src_hash = pkt->payload[i++];
+ 
+       uint8_t* macAndData = &pkt->payload[i];   // MAC + encrypted data 
+-      if (i + CIPHER_MAC_SIZE >= pkt->payload_len) {
++      if (i + CIPHER_MAC_SIZE >= pkt->payload_len || ((pkt->payload_len-i-CIPHER_MAC_SIZE) & 15)) {
+         MESH_DEBUG_PRINTLN("%s Mesh::onRecvPacket(): incomplete data packet", getLogDateTime());
+       } else if (!_tables->wasSeen(pkt)) {
+         _tables->markSeen(pkt);
+@@ -149,20 +151,32 @@
+         if (self_id.isHashMatch(&dest_hash)) {
+           // scan contacts DB, for all matching hashes of 'src_hash' (max 4 matches supported ATM)
+           int num = searchPeersByHash(&src_hash);
+-          // for each matching contact, try to decrypt data
++          // Resolve collisions before dispatch, including multiple matching MACs.
++          int match = -1;
++          int len = 0;
++          uint8_t secret[PUB_KEY_SIZE]{}, data[MAX_PACKET_PAYLOAD]{};
++          nodus::access::Scrub wipeData{data,sizeof(data)}, wipeSecret{secret,sizeof(secret)};
++          for (int j = 0; j < num; j++) {
++            getPeerSharedSecret(secret,j);
++            if (!nodus::access::nonzero(secret,sizeof(secret))) continue;
++            const int n = Utils::MACThenDecrypt(secret,data,macAndData,pkt->payload_len-i);
++            if (n <= 0) continue;
++            if (match >= 0) { match = -1; break; }
++            match = j;
++            len = n;
++          }
+           bool found = false;
+-          for (int j = 0; j < num; j++) {
+-            uint8_t secret[PUB_KEY_SIZE];
+-            getPeerSharedSecret(secret, j);
+-
+-            // decrypt, checking MAC is valid
+-            uint8_t data[MAX_PACKET_PAYLOAD];
+-            int len = Utils::MACThenDecrypt(secret, data, macAndData, pkt->payload_len - i);
+-            if (len > 0) {  // success!
++          if (match >= 0) {
++            const int j = match;
++            if (num > 1) {
++              getPeerSharedSecret(secret,j);
++              len = Utils::MACThenDecrypt(secret,data,macAndData,pkt->payload_len-i);
++            }
++            if (len > 0) {
+               if (pkt->getPayloadType() == PAYLOAD_TYPE_PATH) {
+                 int k = 0;
+                 uint8_t path_len = data[k++];
+-                if (!Packet::isValidPathLen(path_len)) {
++                if (!Packet::isValidPathLen(path_len) || 2 + (path_len & 63) * (1 + (path_len >> 6)) > len) {
+                   MESH_DEBUG_PRINTLN("%s PAYLOAD_TYPE_PATH, bad path_len: %u", getLogDateTime(), (uint32_t)path_len);
+                   break;   // reject bad encoding
+                 }
+@@ -183,7 +197,6 @@
+                 onPeerDataRecv(pkt, pkt->getPayloadType(), j, secret, data, len);
+               }
+               found = true;
+-              break;
+             }
+           }
+           if (found) {
+@@ -197,12 +210,13 @@
+       break;
+     }
+     case PAYLOAD_TYPE_ANON_REQ: {
++      if (pkt->payload_len < 1 + PUB_KEY_SIZE) break;
+       int i = 0;
+       uint8_t dest_hash = pkt->payload[i++];
+       uint8_t* sender_pub_key = &pkt->payload[i]; i += PUB_KEY_SIZE;
+ 
+       uint8_t* macAndData = &pkt->payload[i];   // MAC + encrypted data 
+-      if (i + 2 >= pkt->payload_len) {
++      if (i + CIPHER_MAC_SIZE >= pkt->payload_len || ((pkt->payload_len-i-CIPHER_MAC_SIZE) & 15)) {
+         MESH_DEBUG_PRINTLN("%s Mesh::onRecvPacket(): incomplete data packet", getLogDateTime());
+       } else if (!_tables->wasSeen(pkt)) {
+         _tables->markSeen(pkt);
+@@ -214,7 +228,9 @@
+ 
+           // decrypt, checking MAC is valid
+           uint8_t data[MAX_PACKET_PAYLOAD];
+-          int len = Utils::MACThenDecrypt(secret, data, macAndData, pkt->payload_len - i);
++          nodus::access::Scrub wipeData{data,sizeof(data)}, wipeSecret{secret,sizeof(secret)};
++          int len = nodus::access::nonzero(secret,sizeof(secret))
++              ? Utils::MACThenDecrypt(secret, data, macAndData, pkt->payload_len - i) : 0;
+           if (len > 0) {  // success!
+             onAnonDataRecv(pkt, secret, sender, data, len);
+             pkt->markDoNotRetransmit();

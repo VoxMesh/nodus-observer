@@ -1,0 +1,580 @@
+{
+  "adafruit/Adafruit AHTX0": {
+    "version": "2.0.6",
+    "registryId": 7142,
+    "files": {
+      "Adafruit_AHTX0.cpp": "3abf48b16ae6803d88349f9614596f2f2edae690879f780d0f616bd11b9470b5",
+      "Adafruit_AHTX0.h": "16298a102b2d6f0028c0dba6b97fcf3e91dde2007c49114287df060254d8702e"
+    }
+  },
+  "adafruit/Adafruit BME280 Library": {
+    "version": "2.3.0",
+    "registryId": 166,
+    "files": {
+      "Adafruit_BME280.cpp": "7298a9c56b33f4a47f3575c5fc5f69813fc6ebfd353c225a6e0ef74bb3ad9ea4",
+      "Adafruit_BME280.h": "f729ff2105b1a1b45f6076db15738799532910b8027949e682e59e60a38f239a"
+    }
+  },
+  "adafruit/Adafruit BME680 Library": {
+    "version": "2.0.6",
+    "registryId": 1922,
+    "files": {
+      "Adafruit_BME680.cpp": "fee5787b0cf37cb9ea1d689a968417840c556b41cb7f6cec4acfbaa27bb745e2",
+      "Adafruit_BME680.h": "62627cdf8e7068c96be9595d740c41d9a0a7110038540d8f29b4440b0a7bf423",
+      "bme68x.c": "92525e1a54b0085aed4327d8ea905e0c33a35d94dd2e37fd4d5e6a6983b4befb",
+      "bme68x.h": "9db66148cccc3879ed423bccf96ca62d0a893dfb318afb8e4f69ce97bce23fbd",
+      "bme68x_defs.h": "a753be61fbd0d2b0a6bc6ce9ab7d64902b25368c68554393807faab232976972"
+    }
+  },
+  "adafruit/Adafruit BMP085 Library": {
+    "version": "1.2.4",
+    "registryId": 525,
+    "files": {
+      "Adafruit_BMP085.cpp": "1b3485610f32ddfbd004d8a1aa259414f586c9f1d3426489850422ced8d4f318",
+      "Adafruit_BMP085.h": "93abb4157fdb1e88b2eca3a17502b17bbad17428a69848370f1575fe8fbfa6d0"
+    }
+  },
+  "adafruit/Adafruit BMP280 Library": {
+    "version": "2.6.8",
+    "registryId": 528,
+    "files": {
+      "Adafruit_BMP280.cpp": "edb457cb932e93150c519ebb40244fb076072f6787c4bb92833e9d6d431a28dd",
+      "Adafruit_BMP280.h": "fde36d4b0510f3676dcc9c2996cd0e44b4ca0eb8d84fb79f488c432fa2dfd88d"
+    }
+  },
+  "adafruit/Adafruit BusIO": {
+    "version": "1.17.4",
+    "registryId": 6214,
+    "files": {
+      "Adafruit_BusIO_Register.cpp": "9a0af578ea07956296834f4505e5b134ad7e1cc22ac9c9d84a640a07a94f870b",
+      "Adafruit_BusIO_Register.h": "91560f9fc1b8cda42ab039ccdfe0abf92bf09c425a6142ff54af099809b9d47a",
+      "Adafruit_GenericDevice.cpp": "c26d9c1207c3626fb95884f01cc1f8179fcd7c2c6b0583fff25187c4f2c814d2",
+      "Adafruit_GenericDevice.h": "b12c364e359a0aba6aabc440bc64e375b825214a2835fa1bf38ac709f9e25546",
+      "Adafruit_I2CDevice.cpp": "317c342821f1df676a0e034f65685b4d6bf240d2ab8dcea91d18f1e063326d37",
+      "Adafruit_I2CDevice.h": "88b843d7a44e3f974950d883649e5682f21d9f8ce135daff3a42d015f7cd27e7",
+      "Adafruit_I2CRegister.h": "8318d1f65d5468742c0aa48bd50a7e3bd4ddf02e3eba11bc01ad50cf9c20bc67",
+      "Adafruit_SPIDevice.cpp": "f846ee438eee41bef174c6dbe1f689f7ccbbd732ca4261c7b9e9337b1e5d08b5",
+      "Adafruit_SPIDevice.h": "58ff1433718cef7317638403160d5dd918d92c0f7b4204fb08ad401751d74508"
+    }
+  },
+  "adafruit/Adafruit GFX Library": {
+    "version": "1.13.0",
+    "registryId": 13,
+    "files": {
+      "Adafruit_GFX.cpp": "5047f01e8e6dd3029c73cb9447a915fc06675d2e1cc9ebf6a6c1126f556fcecd",
+      "Adafruit_GFX.h": "701a87030def292d6da042496db21a8b689daf2ae46c315c362b8ac7476d4259",
+      "Adafruit_GrayOLED.cpp": "03ea5c79bf86d8c7a7118dee264341fac0ecc0c5ecdc57eee47dea1981f9edd6",
+      "Adafruit_GrayOLED.h": "27c451c21b6d16bef0fb6b94527dfe1d738a9445de4b351f75f24cc360c4e0ad",
+      "Adafruit_SPITFT.cpp": "7bd0deccfa0517d75135bae4eac331c690d0700ef6deabb873115183ba0de597",
+      "Adafruit_SPITFT.h": "57df2cf92aa21ce8df21a4d34eaa83882a52082ec2cda121a1134c8a456e9a6a",
+      "Adafruit_SPITFT_Macros.h": "c6f1e4e0cc97b98e85bb0c863954d41f72d3bd31874b03a57faa9ae4f8984f6d",
+      "Fonts/FreeMono12pt7b.h": "21f369cca12e929a6cc26c740b64d2e9bb40ebf8f20c5b878f064d4ebb3d36de",
+      "Fonts/FreeMono18pt7b.h": "f09df516cb487de3d2e0f36d9c45ffe4ea4bfc938735d10b47ff641842618688",
+      "Fonts/FreeMono24pt7b.h": "c9a03fb1fad357e68f7487da819b083711d7c3d11201635da5ed12a6a83821a2",
+      "Fonts/FreeMono9pt7b.h": "6bef1a38a049113ee9f4c7874ba3a164631e74d608df117491bcfb60fec56ec3",
+      "Fonts/FreeMonoBold12pt7b.h": "0739083a428d8120ac0818e0585717f46b2183f08530f9b83813f1447febc611",
+      "Fonts/FreeMonoBold18pt7b.h": "0c89a48671074e834b9c00d2347cb4e433799b8bfcde9eade8979a07d5bedda4",
+      "Fonts/FreeMonoBold24pt7b.h": "660733c0f5bdf2afc72472af94404bc59dc2eebe7e9787f064ba7756a594ce38",
+      "Fonts/FreeMonoBold9pt7b.h": "8cfea064cff367cf3e6a89cd2400ffdb731271f88a5016fb619dcd79b7dad733",
+      "Fonts/FreeMonoBoldOblique12pt7b.h": "e7d8dc059aca726294f1dbc6eb4826e13261059434d426bc717cba629cd4b61a",
+      "Fonts/FreeMonoBoldOblique18pt7b.h": "97083aec2726a168deafb4766377187dceb8fe6e52382b242730c3ec34cc8f8f",
+      "Fonts/FreeMonoBoldOblique24pt7b.h": "b30c44c9aa6edc573c1b587ac0dc56388c62d05114cb76510a0f78e4ded86d18",
+      "Fonts/FreeMonoBoldOblique9pt7b.h": "77e4c898599042277d04d3004feffd39b18c89d1a93f5cba65ff7506e25dd6ea",
+      "Fonts/FreeMonoOblique12pt7b.h": "cd07c68d1dd9ecb2654a66fbb1aeb0117f779844cc079f99678cf9c3dabf04fe",
+      "Fonts/FreeMonoOblique18pt7b.h": "d80a751b9b2a60178699602ee042006b944263175494d53d1a404d2968a1a508",
+      "Fonts/FreeMonoOblique24pt7b.h": "f7f878d3b47231b43c9dd07d57100dd0364abfdb8953a25fd85b107da7ab0d1f",
+      "Fonts/FreeMonoOblique9pt7b.h": "8bbee06061722f180fe53e8813857dfd00cf404630c60283c4407f6f7700ac89",
+      "Fonts/FreeSans12pt7b.h": "0e15e376ec314ac1399613e2466288d795501a467d4e7860e852976997cd7850",
+      "Fonts/FreeSans18pt7b.h": "b6cc5607b838fcb422ef5c5925439b54061ab63eda1e00767d0c0bf3ee0b429f",
+      "Fonts/FreeSans24pt7b.h": "e3cde750f607f1db3bd6c6d2d92e5cfd36a9a20d49df90d6a13b6eee7a490747",
+      "Fonts/FreeSans9pt7b.h": "feacaaf7df57be67d483ed35a7aeb59402ad8c9736e456e3f044e62eaf3a9314",
+      "Fonts/FreeSansBold12pt7b.h": "50b008dd06cf02fc3e46d872781f3bebb2009f09f80ca791e67138ef51d58630",
+      "Fonts/FreeSansBold18pt7b.h": "4b3a67ee0d2fd5bce431a256cc77c0acd53f8cce4e0d0619a7a2695a7fbee970",
+      "Fonts/FreeSansBold24pt7b.h": "ce00fb926f7d718b253dde1cbdd2f18c509c748ecec608c0ddc639ce188e9a54",
+      "Fonts/FreeSansBold9pt7b.h": "a833751a8153c442afaadc16de2699e9a0163264c1df2ef30f3b5bbdba2b93ed",
+      "Fonts/FreeSansBoldOblique12pt7b.h": "6cf7dc07ecc478acb2822e067b05be5834331f0751bd2aba030a3d38e001a6de",
+      "Fonts/FreeSansBoldOblique18pt7b.h": "b6cd1ab0683ca218a93b22c499e750300c1d4c101ac4566db84a6fa28d236f30",
+      "Fonts/FreeSansBoldOblique24pt7b.h": "4fed61aa9cd99eb0a492f10e8aa01287db136e24235fb195f75412ae2e1db0ab",
+      "Fonts/FreeSansBoldOblique9pt7b.h": "399a69c387df1a8cd84987f9d2b9a015443e18bf1d819b74b5bf66af6aed3ebc",
+      "Fonts/FreeSansOblique12pt7b.h": "c3ae703940f3f08bf4ccbcbb24cae7771720ab8b9b8ca74d390edd99a9659688",
+      "Fonts/FreeSansOblique18pt7b.h": "9d03873e93cc61fcbed21128c22c37e2d93a470165280a0822dbbf331eefa122",
+      "Fonts/FreeSansOblique24pt7b.h": "d41e526b2d677bc32edcc5e5b674a07be7a08048375ad69d3651717de3cb7753",
+      "Fonts/FreeSansOblique9pt7b.h": "1ddc19a4b495408ba0d0c7efb48904d9c3459c62ab722aa54b99d283fa5cd0d4",
+      "Fonts/FreeSerif12pt7b.h": "d9e664a614eeda7ea7942b0fd85e2715d28747a712f346377c47efcbab99aed9",
+      "Fonts/FreeSerif18pt7b.h": "498cd6591b04cc27c0306979016a059ed284f44338375143e99a0c6fa1000171",
+      "Fonts/FreeSerif24pt7b.h": "c6cbb427f51e1ffe1f4cfe89e1f2c2317edbe0a5a8c3b517eb02719721e27c57",
+      "Fonts/FreeSerif9pt7b.h": "330670dc6c05b39915dc47bd5b1e272a44f2bf18108eca799649d2ac7368839a",
+      "Fonts/FreeSerifBold12pt7b.h": "e1aa2959eb408b289cff144996efd7bf2d6b08e5eebde8dbb80792aaee8dbfeb",
+      "Fonts/FreeSerifBold18pt7b.h": "4fbfb1faa143e09b570e95c434c0821a07994529bec579fd22bfd9f9baad3780",
+      "Fonts/FreeSerifBold24pt7b.h": "e66cb62a26127b5776848167c9cb406ebc51c480123eb313e6fc9f2e38c62460",
+      "Fonts/FreeSerifBold9pt7b.h": "61ebd809fca54d93b4195289be5f4e837cfe41f7998cff66b5fa2c09c5916b3f",
+      "Fonts/FreeSerifBoldItalic12pt7b.h": "c4587d3d064b6ee43cdc27c4fbe1828cf0bf531dc19ff692d177f71b358d2277",
+      "Fonts/FreeSerifBoldItalic18pt7b.h": "ec0ca5a439493bded92a41534644c9db51298bcda976362880ae6ee933aea0a5",
+      "Fonts/FreeSerifBoldItalic24pt7b.h": "98cc662d98016e0e69125f4e0da5bce9a364490eccb008c73bf9ed313df9831a",
+      "Fonts/FreeSerifBoldItalic9pt7b.h": "96aec072db8f36a223d055521f1f04f6c9a1aa64395a974464d00e80e5ed67ea",
+      "Fonts/FreeSerifItalic12pt7b.h": "587bc04736886112a06d1bc4fbafc242c4a24de032acb42d9fda43596e2dcbcd",
+      "Fonts/FreeSerifItalic18pt7b.h": "86cdd8f59ca0b47508a6e858f84e796adf735c0a8355e2f52784ad526033cdff",
+      "Fonts/FreeSerifItalic24pt7b.h": "3af05ccf96780dc26b9154b7871528e3c8c7e09f82b6b00e17d9dfb5020478f8",
+      "Fonts/FreeSerifItalic9pt7b.h": "ee4f79365a5ec0dcac844c497cbb484cc6d46d6c2391b3ebad58eec8e4ea0620",
+      "Fonts/Org_01.h": "6366cd58da1ab53f7b27d68f85463d3db207c88b7a01f97132f8c6a8c3be4451",
+      "Fonts/Picopixel.h": "035c01e6d48efdfef1e4de6152d0d03910210e449236506ec7c8f71799073363",
+      "Fonts/Tiny3x3a2pt7b.h": "96fe2267efcd0f9086c735ad594fe9798b868b9198720af9bf18cc929d96f474",
+      "Fonts/TomThumb.h": "a2b89525189e738feb2eba5288f9f6c7ece0b171d603468c4c585372a3342723",
+      "gfxfont.h": "4e1b06371217d63102bac242d4a3ec8dcaff93cd34b4241bbc39eda521a1be11",
+      "glcdfont.c": "bd6d60ecb9cc350a83f209d7c62de2fe5f6ce3402d5598cde2988b5b44e83e02"
+    }
+  },
+  "adafruit/Adafruit INA219": {
+    "version": "1.2.3",
+    "registryId": 160,
+    "files": {
+      "Adafruit_INA219.cpp": "45125fb5243b2df74500137956507ddc96e2601f66df4ac6b37e55de135ffce6",
+      "Adafruit_INA219.h": "32323413baf62fba1cf718ee91430a9eb6a7948307aa13958b0562a071fc77ac"
+    }
+  },
+  "adafruit/Adafruit INA260 Library": {
+    "version": "1.5.4",
+    "registryId": 6239,
+    "files": {
+      "Adafruit_INA260.cpp": "dd3c49c7299f6e0991f22b8b8f853170edad28d692892a39c6d6d988a26724fc",
+      "Adafruit_INA260.h": "7bd204175f7328593244641e3b056d0a91e187167df8c796d56f21401f5d00fc"
+    }
+  },
+  "adafruit/Adafruit INA3221 Library": {
+    "version": "1.0.1",
+    "registryId": 17880,
+    "files": {
+      "Adafruit_INA3221.cpp": "e1f53014a544f439700688bc20b301f056ae6cc228a00d430c2385f44c7cb1af",
+      "Adafruit_INA3221.h": "78627fe16e4543af0e33f08d32c9b60b70445d414d42638b755cfc8233c6253d"
+    }
+  },
+  "adafruit/Adafruit MLX90614 Library": {
+    "version": "2.1.7",
+    "registryId": 782,
+    "files": {
+      "Adafruit_MLX90614.cpp": "339ad18c2f36322c5ecfd198ea4038eb05357aebd3568fd2ae9e43f4cad51aec",
+      "Adafruit_MLX90614.h": "aadd8a8550be97811e06f02c346c8893bb86e5de6371f1c8b22094b13c674f37"
+    }
+  },
+  "adafruit/Adafruit SHTC3 Library": {
+    "version": "1.0.2",
+    "registryId": 7407,
+    "files": {
+      "Adafruit_SHTC3.cpp": "22252f00749cfb2d81fd12d823fbb0411c7012aec1496203b4a96967ef74e483",
+      "Adafruit_SHTC3.h": "0908f65128c74fdb57e6dd24568f46b6b8b51c424bcaaa145c553c2b4d4ae2b9"
+    }
+  },
+  "adafruit/Adafruit SSD1306": {
+    "version": "2.5.17",
+    "registryId": 135,
+    "files": {
+      "Adafruit_SSD1306.cpp": "ddbd788bfaf97dd3b5ba5ee67eb62ab51652cbe86e34c2e7d24d5e074bb34bdd",
+      "Adafruit_SSD1306.h": "89c5e18cc19a41bd47130e1a4dc344733ad2bb6b6ef6c4c43eeddaf9854db6a2",
+      "splash.h": "01d79e7b12ba9e2f29f967803bb85b037ad8981b2b2f7d3997db51811d47177d"
+    }
+  },
+  "adafruit/Adafruit Unified Sensor": {
+    "version": "1.1.15",
+    "registryId": 31,
+    "files": {
+      "Adafruit_Sensor.cpp": "e6cc18df0ce4dd1894b224b232d3b589536cac8ed201025f6e900facd40e7bcb",
+      "Adafruit_Sensor.h": "7f3a6d8889e9d852aecf1c64cdab9d66d801101ae03a9af28e86021245b04c64"
+    }
+  },
+  "adafruit/Adafruit_VL53L0X": {
+    "version": "1.2.5",
+    "registryId": 1494,
+    "files": {
+      "src/Adafruit_VL53L0X.cpp": "3ef62e9c0d85a91f8d36722e42633adc55fab409ef99c9f1dd879005ec4e3c26",
+      "src/Adafruit_VL53L0X.h": "ce794579bb4c8c0ff0657fdcd22c65b6aeab14b0c632763a87ff190505b059e9",
+      "src/core/src/vl53l0x_api.cpp": "6cfa0784600bd797e372b511761f4be10e97264b55d5c7269dd41ba607b8edb7",
+      "src/core/src/vl53l0x_api_calibration.cpp": "decc93ba17e9a25b5eb9bc5349f4fcbd4e010c1452f11c40b7cc1a5e4abfcbf2",
+      "src/core/src/vl53l0x_api_core.cpp": "d31da82edbad0f7fd89106340f7a006b61cd2e5b7c353460fb394978ce55953b",
+      "src/core/src/vl53l0x_api_ranging.cpp": "523232cec2bf6d630491f6b1747881085c9ed740a2a4d076ae5c12530c174845",
+      "src/core/src/vl53l0x_api_strings.cpp": "a3461daa0529ae9933a5d7ea1121262e6faa5a39f3b807bf334ff3e267002545",
+      "src/platform/src/vl53l0x_i2c_comms.cpp": "7c871ff81fa632a2fff526125bf0a6126b19eeed9b584d8521113e718f6fd304",
+      "src/platform/src/vl53l0x_platform.cpp": "dd3c35cd35c47e683679e3e3685291e1e58d9cbedb759973046eed71d1382df3",
+      "src/vl53l0x_api.h": "ef57b6e1eec7a43196889f2ab48e413a8f2e8a25b97792d33f670887ab1b6f44",
+      "src/vl53l0x_api_calibration.h": "505ac6bc7ff2efbf888a723c77d4dd222018a5afb28348a466778096cc12bef1",
+      "src/vl53l0x_api_core.h": "948de4a0363339facc58c4e1bc5781b954b99cca1c13a4a105eb3969aeba8653",
+      "src/vl53l0x_api_ranging.h": "eb01ffaf62c4cafd31a8ea49b892badab8704c67d8f3212b612f304c82531198",
+      "src/vl53l0x_api_strings.h": "7b4f0e5f9353a31a18dfc28d7f887321e019102792226f1a86e2d1f29380d1e0",
+      "src/vl53l0x_def.h": "df50a202551d8c53851976d0d989314f73bb448b9b5821cd996417e316b8a2ca",
+      "src/vl53l0x_device.h": "099bf61f7a8275b91f4582065f7423ac5654889b6c14aa349903b94e98923d03",
+      "src/vl53l0x_i2c_platform.h": "b2987ebf97db244e6e47846632209e2e867b6e318d554c4aded1124b8f042c64",
+      "src/vl53l0x_interrupt_threshold_settings.h": "9e5e6c00af66497d03d6c6a13a269521c12b33c90455efcd3b8494487e1780c2",
+      "src/vl53l0x_platform.h": "0b2b0276a06937671e4c6a53d3213cb52ca3ef268d14f4c178dfcb9ca818461e",
+      "src/vl53l0x_platform_log.h": "098560e3f178cdd592684b0fafd5746eb2d0e82f8f5e387bd798aa1ea6a41ec2",
+      "src/vl53l0x_tuning.h": "0e0331b7df1084d183248355f75d835b3446200b22f71765b5c63a470ff01c63",
+      "src/vl53l0x_types.h": "68d88fa822460ee1e43fae9f28308d16899535a0f79ae1292070f9032c59ecb4"
+    }
+  },
+  "adafruit/RTClib": {
+    "version": "2.1.4",
+    "registryId": 83,
+    "files": {
+      "src/RTC_DS1307.cpp": "e7b4ef4fc7b40c97b5a2a134b8ba3748d901c6bf8bcc4d1c34b9e97cb8f4c2c5",
+      "src/RTC_DS3231.cpp": "28d56d02233c4abc58fce75ddd9b4da027f687108a0023e88212df54a8b80c13",
+      "src/RTC_Micros.cpp": "cf44f7e63710a302415912a792b859c06bd30cd73c08d763be21e102de9b1fa8",
+      "src/RTC_Millis.cpp": "0dd484f1d190ed84395e7e46beaf2ab4377455fac56d9c01e3e7aaec0d1d273e",
+      "src/RTC_PCF8523.cpp": "3ed969c649e1ddeb5ed99b0e7b88e2149fc8d7a8f9e440bbd4b23452771ab90e",
+      "src/RTC_PCF8563.cpp": "a1d9d480ef1e848162d409f04be0338f26d65e3af0b7f321efa1b33bac504425",
+      "src/RTClib.cpp": "7807c4054b24e6d1ce9aa5e568023423fac344aa8c53ec8bf3bf766070fcb5bc",
+      "src/RTClib.h": "1400c1ed99f337657a0900c39efca7a9dd612465bb960e28991cf2622be8cbb6"
+    }
+  },
+  "arduino-libraries/Arduino_LPS22HB": {
+    "version": "1.0.3",
+    "registryId": 6591,
+    "files": {
+      "src/Arduino_LPS22HB.h": "367ac8766a823ea715d751077e635074f640024982bbb5ba5a38445cb753c340",
+      "src/BARO.cpp": "cd8d5d217e938d6cbfa7173ce8e4200f52f531c667084dcc2bbd3edf2fdd3480",
+      "src/BARO.h": "1729aa6ec987151b3690b26d00786c047bd1f006a621adebfba13c6f19af07c4"
+    }
+  },
+  "bakercp/CRC32": {
+    "version": "2.0.1",
+    "registryId": 1202,
+    "files": {
+      "src/CRC32.cpp": "d225540b9cd5d167fac74a5ea5b615c5bcbb9609cd83d1cd26a067d153f31918",
+      "src/CRC32.h": "712027e87b9709c1aeb2b6094011c25455e6802fbf66010e8f6f780a92983b69"
+    }
+  },
+  "bblanchon/ArduinoJson": {
+    "version": "7.4.3",
+    "registryId": 64,
+    "files": {
+      "ArduinoJson.h": "36a2d008f2c3e5d6fff13777c89969af74a7382c6fd29a5110d2a5572d79bf49",
+      "src/ArduinoJson/Array/ArrayData.hpp": "ab5db7da0a9847300b838ee0dfe39a62a592136caaecb7563ff5aed16e35bd69",
+      "src/ArduinoJson/Array/ArrayImpl.hpp": "6128745fd4b65e089eba4b3f04d2a01500bc5818eff5b78518c8a82491ba0122",
+      "src/ArduinoJson/Array/ElementProxy.hpp": "ec709952b23f436cb90cc9af1ef668d5265c9968e82320ff76eec90db95a01c2",
+      "src/ArduinoJson/Array/JsonArray.hpp": "fced701178d1d1bec0db0620cfd1ea817caaf7a54ffe0dc478dd9d690a9aab60",
+      "src/ArduinoJson/Array/JsonArrayConst.hpp": "0647e218169b0bcc324112334b30e341b813cae639011914c423ce2e98638993",
+      "src/ArduinoJson/Array/JsonArrayIterator.hpp": "da97e903548f766df762cb17eb0768261ee28cb230d201b87aad0db484a6a681",
+      "src/ArduinoJson/Array/Utilities.hpp": "140533a30819db6f1f16d3f47dc1696993d13599514a8f27c6841b4b5492b994",
+      "src/ArduinoJson/Collection/CollectionData.hpp": "adbdfdd1630d40ac3909ea9be9c31276d56694a2eec19b2fbb04ca44a945f987",
+      "src/ArduinoJson/Collection/CollectionImpl.hpp": "2a9958f5e28404444e4fe435b223ca678e30b534bb3cd92439c0e616ad3a2aa4",
+      "src/ArduinoJson/compatibility.hpp": "31f42efc5b42b66193c7383443713c25dcb930fc3b10733d367d8208da2e3ab3",
+      "src/ArduinoJson/Configuration.hpp": "3b00b5d8b98f4922b60e2878bfc114bcdd958253f882af2620a4b85099953b62",
+      "src/ArduinoJson/Deserialization/DeserializationError.hpp": "7affe59d270bd53ef7dcd8e98ab896f93ac18c560938756e3ab88d5504cd642f",
+      "src/ArduinoJson/Deserialization/DeserializationOptions.hpp": "9d31393b6800b7d51e2eae13fee87b0786d238a3b4febc09b339a31956f1bd82",
+      "src/ArduinoJson/Deserialization/deserialize.hpp": "11412c33e7c0bd4756293535f0d23cdef1d236c28f08b2af67f36b08a6e6ff4b",
+      "src/ArduinoJson/Deserialization/Filter.hpp": "9227e1032216ebf1d26ce1bb869a1a7011e0d4281a28d7ab7162bd69bc74fc20",
+      "src/ArduinoJson/Deserialization/NestingLimit.hpp": "d83e6c9c9e2fcc02288fbc55ec43b1df9ebc8a89f0a7fa9f4c983d8276f8ae77",
+      "src/ArduinoJson/Deserialization/Reader.hpp": "1c848a5663957fcf57de4aadb302212122b5ba929b587788b88856864948239e",
+      "src/ArduinoJson/Deserialization/Readers/ArduinoStreamReader.hpp": "0576eddbdd043e17dfcd019abc40f636d27ecefa270c30412727bfe2ef60d32f",
+      "src/ArduinoJson/Deserialization/Readers/ArduinoStringReader.hpp": "e963cb2bce3c225a3e6c1e812f0de758f1718d8cace6e44f8cf5018336870a47",
+      "src/ArduinoJson/Deserialization/Readers/FlashReader.hpp": "e29fc2f09afa9e3e55a61dcabedbfccff7ad2044051c0dbd515552888bf7fc72",
+      "src/ArduinoJson/Deserialization/Readers/IteratorReader.hpp": "642c9450225ea013a2c47220de9e7bab73b52fd64a7c5559c7fa8599cfd5ffe9",
+      "src/ArduinoJson/Deserialization/Readers/RamReader.hpp": "1247e2a4b7f248cce689d357e5f7daee89ef48aa024bce57c9aa81f9afa2e004",
+      "src/ArduinoJson/Deserialization/Readers/StdStreamReader.hpp": "ad452bf0d25d9ee2cb9705b5958b4dd37cd03dbff26d180751c2a4342ef94590",
+      "src/ArduinoJson/Deserialization/Readers/VariantReader.hpp": "1369e805484e9cb79d33530eecffb7ee7bc3dc5b45994f4752947581d182e551",
+      "src/ArduinoJson/Document/JsonDocument.hpp": "6190235c97b03343acf8b57a1ea10c264d4dc4658e9a9ade0f991e3d8e652591",
+      "src/ArduinoJson/Json/EscapeSequence.hpp": "fc7ade664fe2bd1d324cf4859975d94c90bb58139dcaf3358a114f2bc95e6227",
+      "src/ArduinoJson/Json/JsonDeserializer.hpp": "367f74a2cba52e04ca913bb89aa6657bc843f72cd40e49f538dc7a719a882a39",
+      "src/ArduinoJson/Json/JsonSerializer.hpp": "9e174b87347e9715a57d6c4584997e17e4334643833d9cb4e55e3c6432bab832",
+      "src/ArduinoJson/Json/Latch.hpp": "9eca1390adb7270567ba3ae3c951b16c42ea16cde96fc01a756381277d43c263",
+      "src/ArduinoJson/Json/PrettyJsonSerializer.hpp": "6082def54101ca0ca60d9ae16a321293aa3ef2affa5f97c21cf1a043445a20ca",
+      "src/ArduinoJson/Json/TextFormatter.hpp": "cc5f029778692345ff9e1c82cdbd42c997dfd8a6ae1367c580baddcffcbafd89",
+      "src/ArduinoJson/Json/Utf16.hpp": "d502378eac3bfb31834d755e88ded3593182a77cc9a714ceaf5e941eb7255a0f",
+      "src/ArduinoJson/Json/Utf8.hpp": "a8a3493bfc445ea59447893941e76d871808db3933166c14a263f38ae1005d37",
+      "src/ArduinoJson/Memory/Alignment.hpp": "0bab46158a346e0b622814e73d0abc3fe9e9d03b7c3affbb115258fb2594b99d",
+      "src/ArduinoJson/Memory/Allocator.hpp": "c80328027cbe5e411316a60340e6aed0db568ca6b0ad5bd659dd60058c0a8cba",
+      "src/ArduinoJson/Memory/MemoryPool.hpp": "71318d9faed9f536ddf9711f58ff3f52df2fe09c114e44e5c052f3acf39ad20a",
+      "src/ArduinoJson/Memory/MemoryPoolList.hpp": "7f8688e0fc06db98ba97b55e66f51849227efda9bb622d7e35971ea3e927258d",
+      "src/ArduinoJson/Memory/ResourceManager.hpp": "c5581e7541ffaac03ecd1044ebc15cb96351dc25be9ccc537ac0efb2b0d57723",
+      "src/ArduinoJson/Memory/ResourceManagerImpl.hpp": "afe93bdffa7c8860dfb9e6359f814ece47897c6869882c9baf015bc7e397f159",
+      "src/ArduinoJson/Memory/StringBuffer.hpp": "05de6bf2b0a7e6a98bfcdcaff9e52e1d5dd76c87a9c01fac048de5776f43bd55",
+      "src/ArduinoJson/Memory/StringBuilder.hpp": "7084132558ffd8f42d56eeddc2a052d05cea99550aca1182a4aa500dbc14a93c",
+      "src/ArduinoJson/Memory/StringNode.hpp": "b4f5619373b8249c6db60c4b466ba0a6e6d24d26e11855dbb313d0f43cd1fd2c",
+      "src/ArduinoJson/Memory/StringPool.hpp": "f52e6d5f8da8b0fcf7db3a177b3e1ef9a242dc3fbd164de6cafaeefec565894f",
+      "src/ArduinoJson/Misc/SerializedValue.hpp": "401ada9eeff6a719718f56bfe775a111d3ff349f1bf0e276f9dd96331f3f6ead",
+      "src/ArduinoJson/MsgPack/endianness.hpp": "0dc8f94c61b9181e026c3c9fcb93614c2a478817954a8493be6bc1b006214def",
+      "src/ArduinoJson/MsgPack/ieee754.hpp": "f0bddd3629d4a6dcad2e23c962a82b8eb86764274e32519215c18d24da7b2dd2",
+      "src/ArduinoJson/MsgPack/MsgPackBinary.hpp": "ac66968129fa0d537f4bcbf085c5b5c6c2a9076b7943361b12bce97ef849a8e5",
+      "src/ArduinoJson/MsgPack/MsgPackDeserializer.hpp": "e0fe09ecd25a9aebb6dec6c98c72f53da8bf42a67ac4e21455f73b7b44cca212",
+      "src/ArduinoJson/MsgPack/MsgPackExtension.hpp": "763501aee1773a80de806ded6ede3620f480959bdc0d3fb1cca5f726997e7147",
+      "src/ArduinoJson/MsgPack/MsgPackSerializer.hpp": "b5cede3bae82787717172e088bb6d402f076db23265c10d242a42f8d7ed27543",
+      "src/ArduinoJson/Namespace.hpp": "0a52bedfe4f311c54a1e472b3c6bf94f754211e6fb9b327a65ebe1c6653c9e21",
+      "src/ArduinoJson/Numbers/arithmeticCompare.hpp": "372b7691d2fd359626942fc9af0eadd32bd651e6e1c37e0ceed895a453f42cc0",
+      "src/ArduinoJson/Numbers/convertNumber.hpp": "2fc49dbf05560b429028e35e007e7d299557ceacbb3f1b75a75b029514087e88",
+      "src/ArduinoJson/Numbers/FloatParts.hpp": "1ad6dc7d06e98ab32865fe72e7dcec73c36f000b5415a715d2371146baaf9a6b",
+      "src/ArduinoJson/Numbers/FloatTraits.hpp": "6dc2fd1b44468cb1ff57d176ca6d6e90682358726638d177a7d2c2f2e4e28110",
+      "src/ArduinoJson/Numbers/JsonFloat.hpp": "eec65c43615e41a1bea2e1b5c7f51219987ec474276998b407227ff53f5eaccb",
+      "src/ArduinoJson/Numbers/JsonInteger.hpp": "ac753f875ad50873e9ee33ec43edc7e4096da66158d5afde74eededb3f7e1930",
+      "src/ArduinoJson/Numbers/parseNumber.hpp": "529424d6ac10c08d36311cc7927c8970ca41ae7b8745d66412bb4fbc5b3b5eb2",
+      "src/ArduinoJson/Object/JsonObject.hpp": "a043e5a5afc65fdc1196dd1a377c7b2bfe361542434ec7b221151faa72615120",
+      "src/ArduinoJson/Object/JsonObjectConst.hpp": "793234ee43eb7c50a708a868a0d8adfbade976fe64be681e0eb098db6d94924c",
+      "src/ArduinoJson/Object/JsonObjectIterator.hpp": "79096b1e5f398531e680e68d720037c268490aba47012cfa59cb71d4df651ed0",
+      "src/ArduinoJson/Object/JsonPair.hpp": "a19ca975c897799efcacf174921edfb49f49d54493ff49291140995c3c076ece",
+      "src/ArduinoJson/Object/MemberProxy.hpp": "cfbaeb47a6100a2d3b222b3ca06fb8e416410d0a5b03216fc4f45598e84993d5",
+      "src/ArduinoJson/Object/ObjectData.hpp": "b5a799fe92962a479d7cd1898c790e01892caf3ddaf2425e94e43ac8c9b64db9",
+      "src/ArduinoJson/Object/ObjectImpl.hpp": "94d7c8316216bcc851d8adc585c7bf686461a01ab573a9d5fec7254035763657",
+      "src/ArduinoJson/Polyfills/alias_cast.hpp": "48e659066ce221b826ad8f4d60f688abfdca11304287b77ce32c378ec74335c0",
+      "src/ArduinoJson/Polyfills/assert.hpp": "82c12cb67aea60a1e94c62051df6a45205555bec6fafc183d7bbda7b8a4861db",
+      "src/ArduinoJson/Polyfills/attributes.hpp": "e0f328f65a6d52f932542293d48afdade2af7ec60326e2e37682c28bd302c89c",
+      "src/ArduinoJson/Polyfills/ctype.hpp": "88089fc159f63429953227cb35270a778df813d1eeacfa52b8c5e28e50dadd5b",
+      "src/ArduinoJson/Polyfills/integer.hpp": "f8fcb5caf0db8987451ace88613b8e634187c81a1d8e1a37dd2569db6eb997b9",
+      "src/ArduinoJson/Polyfills/limits.hpp": "760ba79159c45e9725a7201e4a708fd136c657a1910323b9f5e0b9f9d066b8bb",
+      "src/ArduinoJson/Polyfills/math.hpp": "0764608b41b47039a4a5f99fe0bff501aa0b63576f9c5cdb8fabe0c29956f36d",
+      "src/ArduinoJson/Polyfills/mpl/max.hpp": "203b21a6a14237a79e5452d272d6b0e3d4c3fa1ad7589c754cc37fbd064c4d3f",
+      "src/ArduinoJson/Polyfills/pgmspace.hpp": "4e13ffbae18dc1541c4c74d19f014e5d958812816088e1b4cd02040602f66d0d",
+      "src/ArduinoJson/Polyfills/pgmspace_generic.hpp": "a0550346560fb854952437b367a167247c072c6239d7217237112efbd100b8e3",
+      "src/ArduinoJson/Polyfills/preprocessor.hpp": "357dbf19f27b5e74e01dbd3ba43f0099f9474dd490cf8ec0727d972ba8b47036",
+      "src/ArduinoJson/Polyfills/type_traits/conditional.hpp": "8fbce271918b983f91f3e16a905c37a3839650a9a916baf8320ad1769e7358e0",
+      "src/ArduinoJson/Polyfills/type_traits/decay.hpp": "537707246db77ac7a29b632efa7fbf4dfe4ce3588ea986ce02e1763bb5409c1d",
+      "src/ArduinoJson/Polyfills/type_traits/declval.hpp": "cc94cbf0c11807a22157c59f9bb06712a0b778df69ec5d33a1bfa3690949d8bc",
+      "src/ArduinoJson/Polyfills/type_traits/enable_if.hpp": "bb9604f318c51f42cec716d91f5cdfb76bde7e3079e11c97fa21cc577f49d574",
+      "src/ArduinoJson/Polyfills/type_traits/function_traits.hpp": "f0fca73c42179672c1c0ad34464ee78c270c0904c1f0ae654218cfa8703dab79",
+      "src/ArduinoJson/Polyfills/type_traits/integral_constant.hpp": "830053075b2279e2a3e217490f0defef369d1558bdb1a0de50a873b952b96808",
+      "src/ArduinoJson/Polyfills/type_traits/is_array.hpp": "f49ea44e41018b97df24be6228d61d02425a04497e01409d83dc8977f4b6d9d0",
+      "src/ArduinoJson/Polyfills/type_traits/is_base_of.hpp": "5b7fad177aebd586c4d5fa07cdebfe207256e2ab7766183e86f3ce859381ebcc",
+      "src/ArduinoJson/Polyfills/type_traits/is_class.hpp": "4e6aaff49ffa19e95ca5eacf12dcd40b01f6aaa2e8435ed6e8d554ee45d42314",
+      "src/ArduinoJson/Polyfills/type_traits/is_const.hpp": "7aad6dfc02e3bf3149c30d6bdef714744b308cedfbbf4ece961eb3eac37624f3",
+      "src/ArduinoJson/Polyfills/type_traits/is_convertible.hpp": "0f0370648cd3b3d393d4877ddb13219720662db7659574b1c06698c96b1cf077",
+      "src/ArduinoJson/Polyfills/type_traits/is_enum.hpp": "656e5d6b3af19cee54fdb20748ff4279bb4a8c781dc5b65f9df4c91bf61d8c3d",
+      "src/ArduinoJson/Polyfills/type_traits/is_floating_point.hpp": "dd93ac08889cee9b7a1b629e7b9ea6c8d9738d5dfe127a0dcc7c303ae1f79f14",
+      "src/ArduinoJson/Polyfills/type_traits/is_integral.hpp": "59227b03d78a3182f7826e51d57ed26f28c50bb11766b2c5145406c65118e399",
+      "src/ArduinoJson/Polyfills/type_traits/is_pointer.hpp": "c63971002e6277011b5970652dc724ad09edbb4a22e56275f08ed549b723dcc4",
+      "src/ArduinoJson/Polyfills/type_traits/is_same.hpp": "d9e1a5b2910b4dd14dfc20df79bc430dcb9a60a438d0ed72eab291cef79c7dc5",
+      "src/ArduinoJson/Polyfills/type_traits/is_signed.hpp": "931cb2b4edd816ed90a2ef8883e6c46f3ee3f85db8c2380a20149d2ea8331052",
+      "src/ArduinoJson/Polyfills/type_traits/is_unsigned.hpp": "4f9caae84b9d1ce807b243e43151ac9365cb55c8dcc42a9964d349761bd69592",
+      "src/ArduinoJson/Polyfills/type_traits/make_unsigned.hpp": "80a30642eaa69548e13bc7a040314d5f8dd0c2892c1ca401e95d88409b51843f",
+      "src/ArduinoJson/Polyfills/type_traits/remove_const.hpp": "0d1a5204a3fbecb06b56fb4f53ae932e5f59aee68cebee3880a3ca5f79db8994",
+      "src/ArduinoJson/Polyfills/type_traits/remove_cv.hpp": "defbf20b80a3b51fe1b15d728d5ebc483609b2f1dde18f46e05570c32b2da8bc",
+      "src/ArduinoJson/Polyfills/type_traits/remove_reference.hpp": "c97f21e4b9afe67e7fea92e366edc2187dadd17a8924eb68a594bbfa9ecb596b",
+      "src/ArduinoJson/Polyfills/type_traits/type_identity.hpp": "7b4d74bcbda601451f05ce8967ab3f0fc7b4137869d3b569cfa0f54c688479e9",
+      "src/ArduinoJson/Polyfills/type_traits/void_t.hpp": "49403a7bd55ce92d3db01b82b1d51289aba75aa09e0b6393239e1b597d9a2942",
+      "src/ArduinoJson/Polyfills/type_traits.hpp": "78fe03f8bc78ab64cb5d768001fcc4e1b497ce7b4fd7560457905dbb27c7309c",
+      "src/ArduinoJson/Polyfills/utility.hpp": "b76771105073736cac0f9ce7c115166efddba66378c1f5b8eb22d5393b3f43ce",
+      "src/ArduinoJson/Serialization/CountingDecorator.hpp": "fb57d12c08303665972569a172f12827965a9a6931dcdeccd515e42f376ca1a9",
+      "src/ArduinoJson/Serialization/measure.hpp": "650cb52fd8f78e3321b8ec65265458cf2b2ce14dfff910f532b3e5c467a1365d",
+      "src/ArduinoJson/Serialization/serialize.hpp": "b5a76eed2ddf8bb6c29cd88ecc483cb6eb075e8aa1cc72f090ea0190dcfee5b8",
+      "src/ArduinoJson/Serialization/Writer.hpp": "49d5277e371a0368f2acf66b5764461ecef7a81db09e84a2e3d9ec936e992a88",
+      "src/ArduinoJson/Serialization/Writers/ArduinoStringWriter.hpp": "524568f4991a9bacd657a2c4799e3c7d24272bd8d2fae9197c2ca0a9f176a24f",
+      "src/ArduinoJson/Serialization/Writers/DummyWriter.hpp": "a1b2f4796361ea55a212b6d19fd76f9f72e476387c792d6ea2aaa35de5ea0606",
+      "src/ArduinoJson/Serialization/Writers/PrintWriter.hpp": "e4dc7a57d14db5d5125201e90ff656bb15e79a24319f13e4a020050729acbd8b",
+      "src/ArduinoJson/Serialization/Writers/StaticStringWriter.hpp": "eb4594bc5e3681a385261901ad2908f870c15d58b19691de4b5df0dab9b16484",
+      "src/ArduinoJson/Serialization/Writers/StdStreamWriter.hpp": "e8a0153d40382311d3b34cd307288b0314134ca3b2016025abd9c2faa89cd1b6",
+      "src/ArduinoJson/Serialization/Writers/StdStringWriter.hpp": "9662cbd541b6568b0577803ef5e6fe8856f473317a89ce4135d7066ff9103381",
+      "src/ArduinoJson/Strings/Adapters/FlashString.hpp": "8fdc27c40c09c388f5719aadacdab4a4c1a9b44817ef3ba0007653778e98d215",
+      "src/ArduinoJson/Strings/Adapters/RamString.hpp": "9221a0beccdb8a893894a7cd77b2a599c1231a7ef8b9e727cf47e1fb21c054b0",
+      "src/ArduinoJson/Strings/Adapters/StringObject.hpp": "ef1a1ba161c10b5a1d76795fc30730ab565ed0557b873d337cdd574b699921a4",
+      "src/ArduinoJson/Strings/IsString.hpp": "f4b3e2b84ac96e46d6a40415a5f114807342c7419a0b4b1c6a9db75db8fc083c",
+      "src/ArduinoJson/Strings/JsonString.hpp": "01eb27b3cf5738967cf0b843dbdede881709f2ce9ee25a648a32805a43d14200",
+      "src/ArduinoJson/Strings/StringAdapter.hpp": "c584ade5fd03a05d6afa49ccb03354219801bb9056885a0eb86e3773db88cadd",
+      "src/ArduinoJson/Strings/StringAdapters.hpp": "f1fae2b42cb50ff972d87942b78ada213612c8def5aa4d26749ae75671505a56",
+      "src/ArduinoJson/Strings/StringTraits.hpp": "110718eaf40a1669317244909e0c1290ec9a32dc776b223a5493370b3a3aed9c",
+      "src/ArduinoJson/Variant/Converter.hpp": "d28182d9861070ad5c90c037a7671d60d05f4bd50cb444c54b90815806166e1b",
+      "src/ArduinoJson/Variant/ConverterImpl.hpp": "15dd0f3089bce73dfa9fca501aa302c44456d7e5ca6d7e13b1377110f12ad0fc",
+      "src/ArduinoJson/Variant/JsonVariant.hpp": "da3eaad7e4b61b4f6987889a60c331b53c234f2516b0d59c646ac31c723bc97f",
+      "src/ArduinoJson/Variant/JsonVariantConst.hpp": "e43fcd92cd60e2c15fc925b05ffab4baf63ece0bc7ac5a67073e9606a96d7bc0",
+      "src/ArduinoJson/Variant/JsonVariantCopier.hpp": "3305d0edd420e33fde6e304352b33a73d838ac78b13ab00bfcdf28ad3090106a",
+      "src/ArduinoJson/Variant/JsonVariantVisitor.hpp": "d07f7dc4b46012c4cae3897900c998c8580e91e17cb4ded92555f0c46ef94ce3",
+      "src/ArduinoJson/Variant/VariantAttorney.hpp": "6490957d4c17774cfb649a7260c96c8733ec3e39d870cce5a9b158e65269c117",
+      "src/ArduinoJson/Variant/VariantCompare.hpp": "f251013915c684b731f6a09874d7142864376f964e79474a2f03560577ab7f86",
+      "src/ArduinoJson/Variant/VariantContent.hpp": "9f2e4a0e95a4d69c378f14a4c4039d2f19a3863ad26f601a478f380ed2e377fd",
+      "src/ArduinoJson/Variant/VariantData.hpp": "52a12e0ea94491ba037b5fd68fc20332a65d6db5b72890471cc2384c24908781",
+      "src/ArduinoJson/Variant/VariantDataVisitor.hpp": "238dcb5ceb908cc086502a6fcc34eb4f19a3a8b6fd58f71564dbd9ca25810c84",
+      "src/ArduinoJson/Variant/VariantImpl.hpp": "596843a57293f810038b298d636786d4faf67255f3abcc38f5c6987b20921a4c",
+      "src/ArduinoJson/Variant/VariantOperators.hpp": "5f2a6006efc686d8c00a4697ec6dc39fa9ea3d2269c78593855f14ed3536bff0",
+      "src/ArduinoJson/Variant/VariantRefBase.hpp": "6ab756b7f6bac962b6b29de776f67b69fc22f20e45ebf9661ae47a83c66cedf1",
+      "src/ArduinoJson/Variant/VariantRefBaseImpl.hpp": "6ae980490c8f39a6577c86c0bc9406c57eee5affdb0109e922fdf0ace849d003",
+      "src/ArduinoJson/Variant/VariantTag.hpp": "bccb43f82d11ab0e8c7b541af56cdb48ecc09148370cf391af5e068a97e1bfd7",
+      "src/ArduinoJson/Variant/VariantTo.hpp": "541ae2c148b6615a915bedd8eb5a0dfe2852d3649405b526e39d32d42474e1b3",
+      "src/ArduinoJson/version.hpp": "c22fe77402587c372bbe7487c1c937a74cacfa5d4e73f87891cba4fdbbc4f696",
+      "src/ArduinoJson.h": "15ee2506ec7b940d7f6e244d18bb8e78ea129fc330877bd08ff75c19cec98177",
+      "src/ArduinoJson.hpp": "c8018d51e397b96eb8ae772b05b663ea75303194ecca5c7d9070b0fb6c202b44"
+    }
+  },
+  "electroniccats/CayenneLPP": {
+    "version": "1.6.1",
+    "registryId": 1767,
+    "files": {
+      "src/CayenneLPP.cpp": "3dab5bca79280efaa0f286741c08e8e1bd3cd6de01a870154b17131e5322f002",
+      "src/CayenneLPP.h": "755af37a31662766f2a848cb70d0e2f879c4f21c671512b70d3da70374e086f7",
+      "src/CayenneLPPMessage.h": "7a25022faaf14a443b3cd072a3b79a651859f90e294216c2a67536763e43064e",
+      "src/CayenneLPPPolyline.cpp": "2ad72f8c7d0ecc0ee67c1fb84d7c8d21a3c607bb8ceb50e18150f1cc27aa5cb8",
+      "src/CayenneLPPPolyline.h": "641a62dde490ba209da2c30269914e2a8862aad46bf346ec4278870fb5f33b95"
+    }
+  },
+  "esp32async/AsyncTCP": {
+    "version": "3.5.0",
+    "registryId": 18273,
+    "files": {
+      "src/AsyncTCP.cpp": "27e3e22a6030cc5c9c9f32f28d0a3a36189b1ea6a5fa270777b2d2790a89c365",
+      "src/AsyncTCP.h": "2fdb5fab17644618bcef381a8d7c4f0330d6f9150d77b96ed5fa8d562ed0d434",
+      "src/AsyncTCPLogging.h": "55228b9fdd1625c18b61d183cb41eac9af6db45d3a09ba536f3f173d13860c1c",
+      "src/AsyncTCPSimpleIntrusiveList.h": "6d3f3ee38bcee1f10dcaa4a7f542f0c0ce87b7ce91def465e014ab5df673ad51",
+      "src/AsyncTCPVersion.h": "8b3f935251371d927ff15c9b814955e98991a5bc1cde3eed1ed816673512ae92"
+    }
+  },
+  "esp32async/ESPAsyncWebServer": {
+    "version": "3.10.3",
+    "registryId": 18274,
+    "files": {
+      "src/AsyncEventSource.cpp": "1313247d3204a8cb7bdbb66d28844c010b8b282c4946427009c7805ed83591ac",
+      "src/AsyncEventSource.h": "ddf0295f8abbf9ada25dba478cb8cbd3942831966467a0e710b861eb1abeac64",
+      "src/AsyncJson.cpp": "38173962141de488957b39d4cec8afc46498b70156050f37693ecd5b350e443f",
+      "src/AsyncJson.h": "5721c9af4169b9d636871a4d3416fa0e290660faf2a7aebc9e7b22767869d835",
+      "src/AsyncMessagePack.h": "a5b7193ed9375dfab9206147f029f65ebbdf3e0ae9203508f6a1ef72637a85ac",
+      "src/AsyncWebHeader.cpp": "633e78c3f8fb76b48fbddd926b02e570ee8d31941a1d26cc603b90949965a4bc",
+      "src/AsyncWebServerLogging.h": "d8c9da6d7dfd6a302691197bf2ba7e21c72ebfbc42637f1acac8b558df90471e",
+      "src/AsyncWebServerRequest.cpp": "1fd05f95ad72f42855654cc8b0f9c710c7e26dae6d519cdae054fda871f32d24",
+      "src/AsyncWebServerVersion.h": "dd239c72046d11384ffa76d73b994aaad4b2abae9cc1976c4b42f0e0027466f2",
+      "src/AsyncWebSocket.cpp": "ce6192141fe8d51c0579370a30cc9599c8d06ac598440b60349ca8f93fa05cdb",
+      "src/AsyncWebSocket.h": "f09b7602f6787343dceaf5a088bbb6b9d0fef82a09c11160c17df148fceb4929",
+      "src/BackPort_SHA1Builder.cpp": "6e1d591c4e0b80a1a63235ae1d4e520e8625a21e54fb23fadd45bb2001a2ce8a",
+      "src/BackPort_SHA1Builder.h": "9e6c332a48f29ee000dd2fd2c255bd50f118bb165a12788ad0f7b10e2fb0edd7",
+      "src/ChunkPrint.cpp": "3ee09f634f88690add6a2196a850c04cbe6265b85ad3eea04d76835067ab88f7",
+      "src/ChunkPrint.h": "399fb551e6f7d1202b4cedcd7f6934ddd418f3f95622b64c39f0d1e25d72ea14",
+      "src/ESPAsyncWebServer.h": "e618912ebaaa5433de7df0572ba7c6927445d6a438ede844ad619fcbe09260ab",
+      "src/literals.h": "fc9d7e0c8b716aed9dfb4a6cfe8dd197fc87c85bcb91428d52d406a4b27520e4",
+      "src/Middleware.cpp": "c59543b4cdf8f3ee5ff3e0d15a0e71eb62a02148000423083227519e98bd9d0c",
+      "src/WebAuthentication.cpp": "f40e7edb277063cf837bd34a402960c9f6cb9294b6346ff5a603b99f0d7b9776",
+      "src/WebAuthentication.h": "c57a43a3c15e418ed3fd0cda680b8d6b5552afa6f346e2305e4965f370e0603b",
+      "src/WebHandlerImpl.h": "e2ab3f7b6af3544934bea31a06c803240a3d8a6c3bbeda9669854cf5d840a006",
+      "src/WebHandlers.cpp": "1e44c4a0121ee17fa1620c266b8ad48901bb15883a671ff3b62d0363bcbbc150",
+      "src/WebRequest.cpp": "51c31e6aad615b02546f0e43944fe81c8044b41d80966d8f2aee051b832d0595",
+      "src/WebResponseImpl.h": "28546d05b84b3ee2df6cc4528ee56d697e4212e048937a3bb39f11f79e8f1575",
+      "src/WebResponses.cpp": "12055aa687cd0f6f719b65057c7a1d203baf6f0ef88e96b3fb4909ac68d0e6f8",
+      "src/WebServer.cpp": "caa1043ee1bcefa4554615f8abda70880e4752c3da8c0534c6a07d1a520be71e"
+    }
+  },
+  "melopero/Melopero RV3028": {
+    "version": "1.2.0",
+    "registryId": 11317,
+    "files": {
+      "src/Melopero_RV3028.cpp": "84ead55ce1f3119039a3f14227e827df97247ef65b0a3f03094700f89da2ee17",
+      "src/Melopero_RV3028.h": "86b59700b3f0fb50df4237881c396eb38f183f7cc785b8b3f38406d28de91226"
+    }
+  },
+  "robtillaart/INA226": {
+    "version": "0.6.6",
+    "registryId": 12232,
+    "files": {
+      "INA226.cpp": "9e48649eeeab15b07447252a75d66e0f188dee579ef1a9b9195aea1b13727348",
+      "INA226.h": "bfd11264f28ef936f96d9eb37d83b0a59fe311f759dccdb4165cf4979978d70b"
+    }
+  },
+  "rweather/Crypto": {
+    "version": "0.4.0",
+    "registryId": 1168,
+    "files": {
+      "AES.h": "dc8413ad0261cc58c19ae0b0e278a93ada9ce4b335b6984ede52d99c9866236b",
+      "AES128.cpp": "6b1460a7d2d781fa694bc78ce2ca4b93c7c85f2e1300920155cb6a11e9cda73f",
+      "AES192.cpp": "5bfcf9b86e61e16c95140b4b30f3a007bdbb4c8a8815f368ad5c914f3d23b88f",
+      "AES256.cpp": "f647a3128596792ac7d6e350427ab8fe39bff9634ddb6d14ae950d04558d1975",
+      "AESCommon.cpp": "1e8f689ed0cff81ceb8876ee23a15b1c8a2f0f01c8ff8f6bfb769850dddc2748",
+      "AESEsp32.cpp": "a24349a5aafb551edb30b2549371988993d169f2a790266ab0d6cf0f91e3338a",
+      "AuthenticatedCipher.cpp": "34967b5b62435253bdd37b92b6847f1201a311e45a1567ef2054125a9067875a",
+      "AuthenticatedCipher.h": "c9d3154e1f336e6eb7841a2580e3955d2ca09aebcedff1e266c591f82fd7c31c",
+      "BigNumberUtil.cpp": "fb832ff438d9f6eeee86b3be0496e1875cbdc3ddc371f053f5193f53e0e68c0c",
+      "BigNumberUtil.h": "f09ff6316582ed456018d44c972ef8b05536abb2cad3267daecd9ae41f9024e5",
+      "BLAKE2b.cpp": "6c05ad7f106b974b2426fb1c4f06479c0850723c785100caca88bb85b4234994",
+      "BLAKE2b.h": "5c455888fc618f50a3558c387f53039c8d7c2bdcff74fa88149cbbd56a582111",
+      "BLAKE2s.cpp": "85d883ddc375a0e8b39971ab1b85b78bec1158359a09e6652b8b1348e28040a0",
+      "BLAKE2s.h": "cedc790da20f4f2ff7d4b3bdff823f26edebfd2f3533045efed9a711af4bf91b",
+      "BlockCipher.cpp": "e5cbebfe2a4c02f0c96b2a114cfebe24b9c82d1d52bc5f27fc7478c0ea4e903e",
+      "BlockCipher.h": "2dcb6084e792b93374d526086f6a4e07b8acfc9025a7014eb30a0814c4f1a0c5",
+      "ChaCha.cpp": "8e8c8d0874c8ce2874a95f4f27d4f32eab820b1b06b6588cd2488682a8fcb379",
+      "ChaCha.h": "782597cb0b3ee504947ba2fb9ff7c9c726150d3c9bc3824bacb79fd31ebeaa07",
+      "ChaChaPoly.cpp": "0719f1ea6f392768701287f1d137d2013245befd2fa176213d1a5f7e69679dc4",
+      "ChaChaPoly.h": "61c7da2b03c36f823615b2131babd9ffab9feedc66eedbcbf9b14c3dbbbd0483",
+      "Cipher.cpp": "57bcf129e5a67442dba6b9242776431f778d3478bbc299f6f8137ba4bd9fd965",
+      "Cipher.h": "2cc91ba1037587068f6e729b96f0442b0d4e1c1dba09efed8ba64d086c8823e0",
+      "Crypto.cpp": "ee661a18648ccf5e04bb62b4a012e29f1ad214d08e7897fa73fd7c2c317d8ff7",
+      "Crypto.h": "9fa162c8380948d9e5d5e1b05ccb238119333bb2277ed9568c5484e8b99c26bb",
+      "CTR.cpp": "f81ab997a3d4ca85b00c4417b46746d699c3bde826158916a0e493e7ac0f7f31",
+      "CTR.h": "5ee08127f969ae05ca766f8cf5d66e2837a285eedfb9353fd22eaf5cf32b4437",
+      "Curve25519.cpp": "f68e22f4e3aa4a81c9091abbf03969728b0e3702fe5de8bd63e57099703fbc83",
+      "Curve25519.h": "d6ed0d64501fdf43cac826fa3af687fcc827343caf20ee9f0f0967a10864bac0",
+      "EAX.cpp": "f83e3a89685a4dd0688e45ac9dbad74dde30aae298d3e16feb87fe44dd6c51ed",
+      "EAX.h": "3749c7309c20ee40a69ec79117235ac004cb866792a2c7e0cb4746105bf1f4b1",
+      "Ed25519.cpp": "f7e86fe25962408a623eeb5a92cc16c2e180fec29883738b00ad2006916892be",
+      "Ed25519.h": "d516f3031db80537f84003c7d72ad57313cd4483d152cc9329f8176810d9ca6f",
+      "GCM.cpp": "f414e8b421ce5aa2c4ef1248b35dcc01dbd9e1129b7e75f02163e85a6fd19972",
+      "GCM.h": "3a613b1d3f224a68328911e53ca893ce2a23dfc967a978803a2accad5c824fb1",
+      "GF128.cpp": "05adb37095de40b05d265d4419ef07f2e8ab4664459fd0443e2dee283d4a942c",
+      "GF128.h": "35d05ca5e9691e2e8dae4dc06502f3dc821e7838392f396ddb2274c772eb756d",
+      "GHASH.cpp": "fb98a62c767410b9f5b73be1c540d20d3eb84595b0a6abb26f85dc25ea5aa551",
+      "GHASH.h": "87eab1072d0491573b1dd7454fce9501f529d6b8c8808716cce7b5e3811d03ce",
+      "Hash.cpp": "e194af2180148e815f4852f1ba90ad98aa0cad469fb79b077846d2641c24aaae",
+      "Hash.h": "f15a140cc06ae2b7bead192e5d08c86e6a8c4f6d3fc42147666e7d40cfd2407b",
+      "HKDF.cpp": "4239969e0248aafe2b9d6b7d052daf897196481d9ed38596893b6621b95b2b29",
+      "HKDF.h": "7a5b7fcb102b951d0dc55c966b7523ed55f8768b958a6596f3b1a78f8949f8b2",
+      "KeccakCore.cpp": "a2928b4200413cb83e93aa224067465dcdb59cd8e318278e78a18a80ce6eb50e",
+      "KeccakCore.h": "fe360da996b0727ec3b5e9057824bdbe7f6fb7ee468b6011cf0f8a807be6435b",
+      "NoiseSource.cpp": "b0d0d478751fad22af4f7a38f055cbc378c1606a2c33beb85e3764ff164be50f",
+      "NoiseSource.h": "89b10fad1816af874809fb618b7d91b7a80af820979f51603c70fe877f630690",
+      "OMAC.cpp": "eeac1a44159ee4d02cdc6671f084654e2d08c19c57fea2aba9dad2b681a95473",
+      "OMAC.h": "34e59e58e265833f5ae97210c17dec5a926157ba5e4c38affab09482609e7b86",
+      "P521.cpp": "d1d1629c7da5a5f15ff230bed58fdf52c09737d081710e578dfdf8da640840a6",
+      "P521.h": "b578e9588f1ce26324a045b85de102a0a6de0c2fcb7041e0a00b10289f12ceb2",
+      "Poly1305.cpp": "99a6fe714655a1f5568db585bf86a9de24facf057388392df7686bb8b13969c2",
+      "Poly1305.h": "b54d62c7575cf664bc5a53ad0b41035ac6dd604aed83b71662d80a4bbb18a570",
+      "RNG.cpp": "9cda0b28d5d24dee988d06f02891f4bb88e1ca4b1cdc79f678f50f397c999492",
+      "RNG.h": "85531d911fd7edc5846ba83a5d721b205a36e32b8fd32327f865fd3ff73a2ccd",
+      "SHA224.cpp": "6b38ecae3489c1e61dd1d7d5dd19c4bb40d289434bd8b4446b2ad65f1eef222c",
+      "SHA224.h": "268a1c8b50382baa57680ffaddf5c57eba524571c4f3bd48a98aad4b70bf80c8",
+      "SHA256.cpp": "a53c030e47c60e4638aa22b667907b5f3eefd0c283ad3d8c083ce56cba4c7be3",
+      "SHA256.h": "9a5c177cfc7ea1aff0536a64eee2ee0c6534e9cf752c1349b6d6aec6966cd218",
+      "SHA3.cpp": "2e96496a9b5c020d8c3086cfa7c80d11b59c2a765119081a9d7177d9ee2b385d",
+      "SHA3.h": "8a568284ffe26174a2ce8c519b60008db63275bc230ba3ac35098dd1dcadeda0",
+      "SHA384.cpp": "d872e632cbd1c551085ac044476016a54b7698d458bfde4ff7b9c92e7940402a",
+      "SHA384.h": "3a9e9d400c9888c2d56e02c5949bbe87246f50eb5a4793abe9aecf0328b429c1",
+      "SHA512.cpp": "e519c4be0713efd51fc880b718ec66df4fe42aaead20176ecce9c6f6d0da8691",
+      "SHA512.h": "db2b1c807056cfa0022857dfcded93afcbb779aec8d0ceb78e58bd15e9a22ed8",
+      "SHAKE.cpp": "23d4624973c65e08733115b20e2e74afec76a9da5a37b8664c2f73d282d215c8",
+      "SHAKE.h": "b3778ab565671ed89cc6441b9f5be60486273085742d699e8f89f0d6db749ba9",
+      "utility/EndianUtil.h": "00b98849950847786f2fba9c94c4da3e5a2f1785440455f618c4b775b86fc1d0",
+      "utility/LimbUtil.h": "6360e30ed0168411cd84c58bba71ab918b5541317d51ecbd50eb1ef7e1a50f11",
+      "utility/ProgMemUtil.h": "b540e8494892f13ceafb77d3b982f678510a3f41258d1a7517b7d4ac409c3ec8",
+      "utility/RotateUtil.h": "8c134e9afa92b28793bc65160a38bb013a31eff9155adcc7371ec8c40cfd0a23",
+      "XOF.cpp": "ca5fd2123cb6f85296b22eeadb66d3d6bbd0b0b7af1e88e00c8feff6ca670640",
+      "XOF.h": "229afe8ce7b3569e10667b12c22eecef5d2f75a20d1c27fc3ec804516234df3b",
+      "XTS.cpp": "90c6e2769857a86cc1232ca766858f2172c085b7a0aedb49e7d726bd3fe0dd0a",
+      "XTS.h": "d40f4134477375270cd739f7018ed8e74087118ffcf7c914be6c97df1275ca3f"
+    }
+  },
+  "sensirion/Sensirion Core": {
+    "version": "0.7.3",
+    "registryId": 11744,
+    "files": {
+      "src/SensirionCore.h": "22fc079f54c48bc026ab6a2105cec95587889434e00997bf27847bbe4c52c15d",
+      "src/SensirionCoreArduinoLibrary.h": "ddd8dfaabc7d0a8a1bdfb588a9748ceaf19041b9a901741381034d76e86d58ea",
+      "src/SensirionCrc.cpp": "7390a6a1276295990fa0857633367470d72d9286d4855ecc550918e3d7f6fa3a",
+      "src/SensirionCrc.h": "df395b8753102712573fafc9e2aecc21408d16450b5386f4e03b6e2594f7c609",
+      "src/SensirionErrors.cpp": "01e535c67555181cc5e4df3e674b716a36454063d88e5a73efe6b6280110a0a6",
+      "src/SensirionErrors.h": "715c091e5c5505920b18f0e74986eb747f7b7d2e836f5e0d13a62a8fa6bfc590",
+      "src/SensirionI2CCommunication.cpp": "6594414cd86d6da7ad7db602efeffa7beb45d5b3c38d6d521a65cabbc2e44eb3",
+      "src/SensirionI2CCommunication.h": "e819a16059f704bb19c50572455cb2bb5c5ecb5762616ee9dcfeecc3fe9b3dde",
+      "src/SensirionI2CRxFrame.h": "c1c3d790197097b5a180f3e0569a359e50812551947eed38359cb4624086aebe",
+      "src/SensirionI2CTxFrame.cpp": "a8569f8cc31e2e3b1c5f7db86f6eb235c9bedf1dced2ba5931f274e646093082",
+      "src/SensirionI2CTxFrame.h": "353755c8e3f9d6e36a322e808f02088ace38ac1dfb477a338e014c3867678497",
+      "src/SensirionRxFrame.cpp": "a28fc72445c64fc13a4a214e4f7173795e6bbc6097d9d36041e88f5803d2a43f",
+      "src/SensirionRxFrame.h": "b76524da88d2db4062e81fdc21bd54a6cad8743ab9c3f097652394d593cc13f1",
+      "src/SensirionShdlcCommunication.cpp": "ae8b30e009acef35f18995bb81b9e76e865c0d991bb9ced93838ca55012f26ca",
+      "src/SensirionShdlcCommunication.h": "2adbc710726c04e334f8e99be9f013bf4937ab548c5a2bc1621f84df57050ffd",
+      "src/SensirionShdlcRxFrame.h": "b183707f08b5cadd3f511ff43d2f1010d05777d8177cde55cf2ece38b68f6deb",
+      "src/SensirionShdlcTxFrame.cpp": "6bc1afc57a1620b3df750e5252ccb8950eb3869122ea7f77a8dc03cf0e1315aa",
+      "src/SensirionShdlcTxFrame.h": "b2c7f830f129959435b2708934e6cbbf18d018c62c167c1ab8c97f6c05a07375"
+    }
+  },
+  "sensirion/Sensirion I2C SHT4x": {
+    "version": "1.1.2",
+    "registryId": 12994,
+    "files": {
+      "src/SensirionI2cSht4x.cpp": "04eb44f380003aaa3ff7fea16b31f4c7cd1d56c7a84cb956345fe4f111cba34c",
+      "src/SensirionI2cSht4x.h": "ac5ed85029585a610284988301431d5702d2b65bcc265600cf549dbc9506edd1"
+    }
+  },
+  "stevemarple/MicroNMEA": {
+    "version": "2.0.6",
+    "registryId": 625,
+    "files": {
+      "src/MicroNMEA.cpp": "925da47a9aaa75c43c786ffb5a6530544283dda5138cd7792c4e8f79c8238377",
+      "src/MicroNMEA.h": "d87810b25ff920fe5810b8bf7be17c69eb608853407be9da82214ef5616f1fb2"
+    }
+  }
+}

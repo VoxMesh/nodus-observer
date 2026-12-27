@@ -1,0 +1,674 @@
+--- a/examples/simple_repeater/MyMesh.cpp
++++ b/examples/simple_repeater/MyMesh.cpp
+@@ -1082,7 +1082,11 @@
+   mesh::Mesh::begin();
+   _fs = fs;
+   // load persisted prefs
++#if NODUS_ALPHA
++  const bool prefsValid = _cli.loadPrefs(_fs);
++#else
+   _cli.loadPrefs(_fs);
++#endif
+   acl.load(_fs, self_id);
+   // TODO: key_store.begin();
+   region_map.load(_fs);
+@@ -1114,7 +1118,18 @@
+ #endif
+ 
+   radio_driver.setParams(_prefs.freq, _prefs.bw, _prefs.sf, _prefs.cr);
++#if NODUS_ALPHA
++  if (!prefsValid) {
++    radio_driver.blockTransmit();
++    Serial.println("Nodus TX blocked: invalid saved prefs");
++  } else {
++    if (_prefs.owner_radio_profile != 1) _prefs.tx_power_dbm = -9;
++    const int16_t result = radio_driver.trySetTxPower(_prefs.tx_power_dbm);
++    if (result != RADIOLIB_ERR_NONE) Serial.printf("Nodus TX blocked: radio power error %d\n", int(result));
++  }
++#else
+   radio_driver.setTxPower(_prefs.tx_power_dbm);
++#endif
+ 
+   radio_driver.setRxBoostedGainMode(_prefs.rx_boosted_gain);
+   MESH_DEBUG_PRINTLN("RX Boosted Gain Mode: %s",
+@@ -1443,13 +1458,24 @@
+     updateAdvertTimer(); // schedule next local advert
+   }
+ 
++#if NODUS_ALPHA
++  const bool radioCanRetune = radio_driver.canRetune();
++  const bool revertRadioDue = revert_radio_at && millisHasNowPassed(revert_radio_at);
++  if (radioCanRetune && !revertRadioDue && set_radio_at && millisHasNowPassed(set_radio_at)) {
++#else
+   if (set_radio_at && millisHasNowPassed(set_radio_at)) { // apply pending (temporary) radio params
++#endif
+     set_radio_at = 0;                                     // clear timer
+     radio_driver.setParams(pending_freq, pending_bw, pending_sf, pending_cr);
+     MESH_DEBUG_PRINTLN("Temp radio params");
+   }
+ 
++#if NODUS_ALPHA
++  if (radioCanRetune && revertRadioDue) {
++    set_radio_at = 0; // An expired temporary profile may still be waiting for TX to finish.
++#else
+   if (revert_radio_at && millisHasNowPassed(revert_radio_at)) { // revert radio params to orig
++#endif
+     revert_radio_at = 0;                                        // clear timer
+     radio_driver.setParams(_prefs.freq, _prefs.bw, _prefs.sf, _prefs.cr);
+     MESH_DEBUG_PRINTLN("Radio params restored");
+--- a/src/helpers/CommonCLI.cpp
++++ b/src/helpers/CommonCLI.cpp
+@@ -30,6 +30,27 @@
+   return true;
+ }
+ 
++#if NODUS_ALPHA
++bool CommonCLI::loadPrefs(FILESYSTEM* fs) {
++  const NodePrefs previous = *_prefs;
++  bool success = true;
++  if (fs->exists("/prefs.json")) {
++    File file = fs->open("/prefs.json");
++    success = file && _prefs->loadSerial(file);
++    if (file) file.close();
++  } else if (fs->exists("/com_prefs")) {
++    File file = fs->open("/com_prefs");
++    success = file && loadPrefsInt(file);
++    if (file) file.close();
++    // Leave the legacy file intact. A later explicit prefs change can write JSON.
++  }
++  if (!success) {
++    *_prefs = previous;
++    Serial.println("Error: saved radio prefs rejected");
++  }
++  return success;
++}
++#else
+ void CommonCLI::loadPrefs(FILESYSTEM* fs) {
+   if (fs->exists("/prefs.json")) {
+ #if defined(RP2040_PLATFORM)
+@@ -49,6 +70,37 @@
+   }
+ }
+ 
++#endif
++
++#if NODUS_ALPHA
++namespace {
++struct LegacyPrefsReader {
++  File& source;
++  size_t remaining;
++  bool valid = true;
++
++  LegacyPrefsReader(File& source, size_t length) : source(source), remaining(length) {}
++
++  void read(uint8_t* target, size_t length) {
++    if (!valid || remaining == 0) return;
++    valid = length <= remaining && source.read(target, length) == length;
++    if (valid) remaining -= length;
++  }
++};
++
++template <size_t Size>
++bool terminated(const char (&field)[Size]) {
++  return memchr(field, '\0', Size) != nullptr;
++}
++}  // namespace
++
++bool CommonCLI::loadPrefsInt(File& source) {
++    // Stock Repeater v1.14.1, v1.15.0 and v1.16.0 binary writer lengths.
++    // Partition transition must separately establish the writer and layout.
++    const size_t length = source.size();
++    if (length != 290 && length != 291 && length != 293) return false;
++    LegacyPrefsReader file(source, length);
++#else
+ void CommonCLI::loadPrefsInt(FILESYSTEM* fs, const char* filename) {  // Legacy prefs loader
+ #if defined(RP2040_PLATFORM)
+   File file = fs->open(filename, "r");
+@@ -56,6 +108,7 @@
+   File file = fs->open(filename);
+ #endif
+   if (file) {
++#endif
+     uint8_t pad[8];
+ 
+     file.read((uint8_t *)&_prefs->airtime_factor, sizeof(_prefs->airtime_factor));    // 0
+@@ -106,6 +159,12 @@
+     file.read((uint8_t *)&_prefs->radio_fem_rxgain, sizeof(_prefs->radio_fem_rxgain));             // 293
+     file.read((uint8_t *)&_prefs->cad_enabled, sizeof(_prefs->cad_enabled));                       // 294
+     // next: 295
++#if NODUS_ALPHA
++    if (!file.valid || file.remaining != 0 || !CommonRadioPrefs::validTxPower(_prefs->tx_power_dbm)
++        || !terminated(_prefs->node_name) || !terminated(_prefs->password)
++        || !terminated(_prefs->guest_password) || !terminated(_prefs->owner_info)
++        || !terminated(_prefs->bridge_secret)) return false;
++#endif
+ 
+     // sanitise bad pref values
+     _prefs->rx_delay_base = constrain(_prefs->rx_delay_base, 0, 20.0f);
+@@ -139,8 +198,12 @@
+     _prefs->radio_fem_txgain = constrain(_prefs->radio_fem_txgain, 0, 1); // boolean
+     _prefs->cad_enabled = constrain(_prefs->cad_enabled, 0, 1); // boolean
+ 
++#if NODUS_ALPHA
++    return true;
++#else
+     file.close();
+   }
++#endif
+ }
+ 
+ bool CommonCLI::savePrefs(FILESYSTEM* fs) {
+--- a/src/helpers/CommonCLI.h
++++ b/src/helpers/CommonCLI.h
+@@ -32,6 +32,9 @@
+   char password[16];
+   float freq = 0;
+   int8_t tx_power_dbm = 0;
++#if NODUS_ALPHA
++  uint8_t owner_radio_profile = 0; // Older configurations operated at the alpha TX floor.
++#endif
+   uint8_t disable_fwd = 0;
+   uint8_t advert_interval = 0;       // minutes / 2
+   uint8_t flood_advert_interval = 0; // hours
+@@ -93,7 +96,12 @@
+       def("rxgain", _parent->rx_boosted_gain);
+       def("fem_rxgain", _parent->radio_fem_rxgain);
+       def("fem_txgain", _parent->radio_fem_txgain);
++#if NODUS_ALPHA
++      defTxPower("tx", _parent->tx_power_dbm);
++      def("owner_profile", _parent->owner_radio_profile);
++#else
+       def("tx", _parent->tx_power_dbm);
++#endif
+       def("af", _parent->airtime_factor);
+       def("rxdelay", _parent->rx_delay_base);
+       def("f_txdelay", _parent->tx_delay_factor);
+@@ -348,7 +356,11 @@
+ 
+   mesh::RTCClock* getRTCClock() { return _rtc; }
+   void savePrefs();
++#if NODUS_ALPHA
++  bool loadPrefsInt(File& source);
++#else
+   void loadPrefsInt(FILESYSTEM* _fs, const char* filename);
++#endif
+ 
+   void handleRegionCmd(char* command, char* reply);
+   void handleGetCmd(uint32_t sender_timestamp, char* command, char* reply);
+@@ -358,7 +370,11 @@
+   CommonCLI(mesh::MainBoard& board, mesh::RTCClock& rtc, SensorManager& sensors, RegionMap& region_map, ClientACL& acl, NodePrefs* prefs, CommonCLICallbacks* callbacks)
+       : _board(&board), _rtc(&rtc), _sensors(&sensors), _region_map(&region_map), _acl(&acl), _prefs(prefs), _callbacks(callbacks) { }
+ 
++#if NODUS_ALPHA
++  bool loadPrefs(FILESYSTEM* _fs);
++#else
+   void loadPrefs(FILESYSTEM* _fs);
++#endif
+   bool savePrefs(FILESYSTEM* _fs);
+   void handleCommand(uint32_t sender_timestamp, char* command, char* reply);
+   uint8_t buildAdvertData(uint8_t node_type, uint8_t* app_data);
+--- a/src/helpers/CommonRadioPrefs.cpp
++++ b/src/helpers/CommonRadioPrefs.cpp
+@@ -19,6 +19,35 @@
+ 
+ }  // namespace
+ 
++#if NODUS_ALPHA
++#include <errno.h>
++#include <stdlib.h>
++
++bool CommonRadioPrefs::validTxPower(long dbm) {
++  return dbm >= -9 && dbm <= MAX_LORA_TX_POWER;
++}
++
++static bool parseTxPower(const char* text, int8_t& value) {
++  if (*text != '+' && *text != '-' && (*text < '0' || *text > '9')) return false;
++  errno = 0;
++  char* end = nullptr;
++  const long parsed = strtol(text, &end, 10);
++  if (end == text || *end != 0 || errno == ERANGE || !CommonRadioPrefs::validTxPower(parsed)) return false;
++  value = static_cast<int8_t>(parsed);
++  return true;
++}
++
++void CommonRadioPrefs::defTxPower(const char* key, int8_t& value) {
++  if (_context->op() == OP::WRITE) {
++    def(key, value);
++  } else if (_context->keyMatch(getDepth(), key)) {
++    int8_t parsed;
++    if (parseTxPower(_context->getToken(), parsed)) value = parsed;
++    else _context->success = false;
++  }
++}
++#endif
++
+ bool CommonRadioPrefs::getByKey(const char* key, char* value, size_t max_len) {
+   if (strcmp(key, "fem_rxgain") == 0) {
+     snprintf(value, max_len, "%d", (uint32_t)getFEMRxGain());
+@@ -52,7 +81,7 @@
+     sprintf(reply, "> %s,%s,%d,%d", freq, bw, (uint32_t)getSpreadFactor(), (uint32_t)getCodingRate());
+     return true;
+   }
+-  if (memcmp(command, "set radio ", 10) == 0) {
++  if (strncmp(command, "set radio ", 10) == 0) {
+     char tmp[132];
+     strcpy(tmp, &command[10]);
+     const char *parts[4];
+@@ -82,7 +111,7 @@
+     sprintf(reply, "> %s", StrHelper::ftoa(getAirtimeFactor()));
+     return true;
+   }
+-  if (memcmp(command, "set af ", 7) == 0) {
++  if (strncmp(command, "set af ", 7) == 0) {
+     char* end;
+     float af = strtof(&command[7], &end);
+     if (end == &command[7] || !looksLikeANumber(&command[7]) || af < 0 || af > 9) {
+@@ -101,7 +130,7 @@
+     sprintf(reply, "> %d.%d%%", dc_int, dc_frac);
+     return true;
+   }
+-  if (memcmp(command, "set dutycycle ", 14) == 0) {
++  if (strncmp(command, "set dutycycle ", 14) == 0) {
+     float dc = atof(&command[14]);
+     if (!looksLikeANumber(&command[14]) || dc < 1 || dc > 100) {
+       strcpy(reply, "ERROR: dutycycle must be 1-100");
+@@ -119,7 +148,7 @@
+     sprintf(reply, "> %d", (uint32_t) getIntThresh());
+     return true;
+   }
+-  if (memcmp(command, "set int.thresh ", 15) == 0) {
++  if (strncmp(command, "set int.thresh ", 15) == 0) {
+     setIntThresh(atoi(&command[15]));
+     strcpy(reply, "OK");
+     return true;
+@@ -129,8 +158,8 @@
+     sprintf(reply, "> %s", isCadEnabled() ? "on" : "off");
+     return true;
+   }
+-  if (memcmp(command, "set cad ", 8) == 0) {
+-    setCadEnabled(memcmp(&command[8], "on", 2) == 0);
++  if (strncmp(command, "set cad ", 8) == 0) {
++    setCadEnabled(strncmp(&command[8], "on", 2) == 0);
+     strcpy(reply, "OK");
+     return true;
+   }
+@@ -139,8 +168,8 @@
+     sprintf(reply, "> %s", getRxGain() != 0 ? "on" : "off");
+     return true;
+   }
+-  if (memcmp(command, "set radio.rxgain ", 17) == 0) {
+-    bool enabled = memcmp(&command[17], "on", 2) == 0;
++  if (strncmp(command, "set radio.rxgain ", 17) == 0) {
++    bool enabled = strncmp(&command[17], "on", 2) == 0;
+     setRxGain(enabled);
+     if (radio_driver.setRxBoostedGainMode(enabled)) {
+       strcpy(reply, "OK");
+@@ -150,13 +179,27 @@
+     return true;
+   }
+ 
+-  if (memcmp(command, "get tx", 6) == 0 && (command[6] == 0 || command[6] == ' ')) {
++  if (strncmp(command, "get tx", 6) == 0 && (command[6] == 0 || command[6] == ' ')) {
+     sprintf(reply, "> %d", (int32_t) getTxPower());
+     return true;
+   }
+-  if (memcmp(command, "set tx ", 7) == 0) {
++  if (strncmp(command, "set tx ", 7) == 0) {
++#if NODUS_ALPHA
++    int8_t dbm;
++    if (!parseTxPower(&command[7], dbm)) {
++      snprintf(reply, 48, "Error: TX range -9..%d", int(MAX_LORA_TX_POWER));
++      return true;
++    }
++    const int16_t result = radio_driver.trySetTxPower(dbm);
++    if (result != 0) {
++      snprintf(reply, 48, "Error: radio %d", int(result));
++      return true;
++    }
++    setTxPower(dbm);
++#else
+     setTxPower(atoi(&command[7]));
+     radio_driver.setTxPower(getTxPower());
++#endif
+     strcpy(reply, "OK");
+     return true;
+   }
+@@ -165,7 +208,7 @@
+     sprintf(reply, "> %s", StrHelper::ftoa(getRxDelay()));
+     return true;
+   }
+-  if (memcmp(command, "set rxdelay ", 12) == 0) {
++  if (strncmp(command, "set rxdelay ", 12) == 0) {
+     float db = atof(&command[12]);
+     if (db >= 0 && db <= 20.0f) {
+       setRxDelay(db);
+@@ -180,7 +223,7 @@
+     sprintf(reply, "> %d", (uint32_t) getAgcResetInt());
+     return true;
+   }
+-  if (memcmp(command, "set agc.reset.interval ", 23) == 0) {
++  if (strncmp(command, "set agc.reset.interval ", 23) == 0) {
+     int secs = atoi(&command[23]);
+     secs = constrain(secs, 0, 255 * 4);
+     setAgcResetInt((uint16_t) secs);
+@@ -192,7 +235,7 @@
+     sprintf(reply, "> %d", (uint32_t)getHashMode());
+     return true;
+   }
+-  if (memcmp(command, "set path.hash.mode ", 19) == 0) {
++  if (strncmp(command, "set path.hash.mode ", 19) == 0) {
+     const char* config = command + 19;
+     uint8_t mode = atoi(config);
+     if (mode < 3) {
+@@ -208,7 +251,7 @@
+     sprintf(reply, "> %d", (uint32_t) getMultiAcks());
+     return true;
+   }
+-  if (memcmp(command, "set multi.acks ", 15) == 0) {
++  if (strncmp(command, "set multi.acks ", 15) == 0) {
+     setMultiAcks(atoi(&command[15]));
+     strcpy(reply, "OK");
+     return true;
+@@ -218,7 +261,7 @@
+     sprintf(reply, "> %s", StrHelper::ftoa(getFloodTxDelay()));
+     return true;
+   }
+-  if (memcmp(command, "set txdelay ", 12) == 0) {
++  if (strncmp(command, "set txdelay ", 12) == 0) {
+     float f = atof(&command[12]);
+     if (f >= 0 && f <= 2.0f) {
+       setFloodTxDelay(f);
+@@ -233,7 +276,7 @@
+     sprintf(reply, "> %s", StrHelper::ftoa(getDirectTxDelay()));
+     return true;
+   }
+-  if (memcmp(command, "set direct.txdelay ", 19) == 0) {
++  if (strncmp(command, "set direct.txdelay ", 19) == 0) {
+     float f = atof(&command[19]);
+     if (f >= 0 && f <= 2.0f) {
+       setDirectTxDelay(f);
+--- a/src/helpers/CommonRadioPrefs.h
++++ b/src/helpers/CommonRadioPrefs.h
+@@ -5,6 +5,9 @@
+ class CommonRadioPrefs : public ConfigSerializer, public KeyValueStore {
+ protected:
+   CommonRadioPrefs() { }
++#if NODUS_ALPHA
++  void defTxPower(const char* key, int8_t& value);
++#endif
+ public:
+   virtual float getFreq() const = 0;
+   virtual void setFreq(float f) = 0;
+@@ -32,6 +35,9 @@
+ 
+   virtual int8_t getTxPower() const = 0;
+   virtual void setTxPower(int8_t dbm) = 0;
++#if NODUS_ALPHA
++  static bool validTxPower(long dbm);
++#endif
+ 
+   virtual float getRxDelay() const = 0;
+   virtual void setRxDelay(float d) = 0;
+--- a/src/helpers/CompanionNodePrefs.h
++++ b/src/helpers/CompanionNodePrefs.h
+@@ -113,7 +113,11 @@
+       def("rxgain", _parent->rx_boosted_gain);
+       def("fem_rxgain", _parent->radio_fem_rxgain);   // fem_rxgain WAS mapped to wrong JSON property previously
+       def("fem_txgain", _parent->radio_fem_txgain);
++#if NODUS_ALPHA
++      defTxPower("tx", _parent->tx_power_dbm);
++#else
+       def("tx", _parent->tx_power_dbm);
++#endif
+       def("af", _parent->airtime_factor);
+       def("rxdelay", _parent->rx_delay_base);
+       def("f_txdelay", _parent->tx_delay_factor);
+--- a/src/helpers/radiolib/CustomSX1262.h
++++ b/src/helpers/radiolib/CustomSX1262.h
+@@ -14,6 +14,16 @@
+ 
+   public:
+     CustomSX1262(Module *mod) : SX1262(mod) { }
++
++  #if NODUS_ALPHA
++    bool readTxDoneIrq(bool& done) {
++      uint8_t irq[2]{};
++      const int16_t result = getMod()->SPIreadStream(RADIOLIB_SX126X_CMD_GET_IRQ_STATUS, irq, sizeof(irq));
++      const uint16_t flags = (static_cast<uint16_t>(irq[0]) << 8) | irq[1];
++      done = result == RADIOLIB_ERR_NONE && (flags & RADIOLIB_SX126X_IRQ_TX_DONE) != 0;
++      return result == RADIOLIB_ERR_NONE;
++    }
++  #endif
+ 
+   #if NODUS_P03
+     nodus::SignalReading readLastRSSI() { return nodus::readSx1262Rssi(*getMod()); }
+--- a/src/helpers/radiolib/CustomSX1262Wrapper.h
++++ b/src/helpers/radiolib/CustomSX1262Wrapper.h
+@@ -3,16 +3,90 @@
+ #include "CustomSX1262.h"
+ #include "RadioLibWrappers.h"
+ #include "SX126xReset.h"
++#if NODUS_ALPHA
++#include <cmath>
++#endif
+ 
+ #ifndef USE_SX1262
+ #define USE_SX1262
+ #endif
+ 
+ class CustomSX1262Wrapper : public RadioLibWrapper {
++#if NODUS_ALPHA
++  bool readTxDoneIrq(bool& done) override { return static_cast<CustomSX1262*>(_radio)->readTxDoneIrq(done); }
++
++  struct Modulation {
++    float freq, bw;
++    uint8_t sf, cr;
++  };
++  // radio_init() starts the chip with these defaults before the first setParams.
++  Modulation _last_modulation{static_cast<float>(LORA_FREQ), static_cast<float>(LORA_BW), LORA_SF, LORA_CR};
++
++  static bool sameModulation(const Modulation& left, const Modulation& right) {
++    return left.freq == right.freq && left.bw == right.bw && left.sf == right.sf && left.cr == right.cr;
++  }
++
++  int16_t applyModulation(const Modulation& modulation) {
++    // RadioLib compares floating point ranges before converting to integers.
++    if (!std::isfinite(modulation.freq)) return RADIOLIB_ERR_INVALID_FREQUENCY;
++    if (!std::isfinite(modulation.bw) || modulation.bw <= 0) return RADIOLIB_ERR_INVALID_BANDWIDTH;
++
++    auto* radio = static_cast<CustomSX1262*>(_radio);
++    int16_t result = radio->setFrequency(modulation.freq);
++    if (result == RADIOLIB_ERR_NONE) result = radio->setSpreadingFactor(modulation.sf);
++    if (result == RADIOLIB_ERR_NONE) result = radio->setBandwidth(modulation.bw);
++    if (result == RADIOLIB_ERR_NONE) result = radio->setCodingRate(modulation.cr);
++    const uint8_t preamble = preambleLengthForSF(modulation.sf);
++    if (result == RADIOLIB_ERR_NONE) result = radio->setPreambleLength(preamble);
++    if (result != RADIOLIB_ERR_NONE) return result;
++
++    _preamble_sf = modulation.sf;
++    const auto timing = calcMaxPacketMillis(modulation.sf, modulation.bw, modulation.cr, preamble);
++    radio->setPreambleMillis(timing.preambleMillis);
++    radio->setMaxPayloadMillis(timing.payloadMillis);
++    return RADIOLIB_ERR_NONE;
++  }
++#endif
++
+ public:
+   CustomSX1262Wrapper(CustomSX1262& radio, mesh::MainBoard& board) : RadioLibWrapper(radio, board) { }
++#if NODUS_ALPHA
++
++  // Only report a modulation that the existing checked path applied.
++  bool readAppliedModulation(float& freq, float& bw, uint8_t& sf, uint8_t& cr) const {
++    if (!_nodus_params_ready) return false;
++    freq = _last_modulation.freq;
++    bw = _last_modulation.bw;
++    sf = _last_modulation.sf;
++    cr = _last_modulation.cr;
++    return true;
++  }
++  bool prepareOperatingTx(float freq = LORA_FREQ, float bw = LORA_BW, uint8_t sf = LORA_SF,
++                          uint8_t cr = LORA_CR, int8_t dbm = -9) {
++    if (!txPowerReady() || !radioParamsReady() || !canRetune() || freq < 863 || freq > 928 ||
++        !sameModulation({freq, bw, sf, cr}, _last_modulation)) return false;
++    idle(); // Program the RF switch and PA in standby; the next poll restores RX.
++    auto* sx = static_cast<CustomSX1262*>(_radio);
++    if (sx->setDio2AsRfSwitch(SX126X_DIO2_AS_RF_SWITCH) != RADIOLIB_ERR_NONE) return false;
++    return trySetTxPower(dbm) == RADIOLIB_ERR_NONE;
++  }
++#endif
+ 
+   void setParams(float freq, float bw, uint8_t sf, uint8_t cr) override {
++#if NODUS_ALPHA
++    idle(); // The next radio poll starts RX again with the applied or restored profile.
++    const Modulation requested{freq, bw, sf, cr};
++    if (!sameModulation(requested, _last_modulation)) _nodus_tx_armed = false;
++    const int16_t result = applyModulation(requested);
++    _nodus_params_ready = result == RADIOLIB_ERR_NONE;
++    if (_nodus_params_ready) {
++      _last_modulation = requested;
++    } else {
++      _nodus_tx_armed = false;
++      const int16_t restore = applyModulation(_last_modulation);
++      Serial.printf("Nodus TX blocked: radio modulation error %d; RX restore %d\n", int(result), int(restore));
++    }
++#else
+     ((CustomSX1262 *)_radio)->setFrequency(freq);
+     ((CustomSX1262 *)_radio)->setSpreadingFactor(sf);
+     ((CustomSX1262 *)_radio)->setBandwidth(bw);
+@@ -21,6 +95,7 @@
+     PacketMillis pm = calcMaxPacketMillis(sf, bw, cr, preambleLengthForSF(sf));
+     ((CustomSX1262 *)_radio)->setPreambleMillis(pm.preambleMillis);
+     ((CustomSX1262 *)_radio)->setMaxPayloadMillis(pm.payloadMillis);
++#endif
+   }
+ 
+   bool lastRxHadCRC() override {
+--- a/src/helpers/radiolib/RadioLibWrappers.cpp
++++ b/src/helpers/radiolib/RadioLibWrappers.cpp
+@@ -51,11 +51,39 @@
+ }
+ 
+ void RadioLibWrapper::setTxPower(int8_t dbm) {
++#if NODUS_ALPHA
++  (void)trySetTxPower(dbm);
++#else
+ #if defined(USE_LR2021)
+   idle();
+ #endif
+   _radio->setOutputPower(dbm);
+-}
++#endif
++}
++
++#if NODUS_ALPHA
++bool RadioLibWrapper::canRetune() const {
++  return (state & ~STATE_INT_READY) != STATE_TX_WAIT;
++}
++
++int16_t RadioLibWrapper::trySetTxPower(int8_t dbm) {
++  _tx_power_ready = false;
++  if (dbm != _applied_tx_power) _nodus_tx_armed = false;
++  if (dbm < -9 || dbm > MAX_LORA_TX_POWER) {
++    _nodus_tx_armed = false;
++    _tx_power_result = RADIOLIB_ERR_INVALID_OUTPUT_POWER;
++    return _tx_power_result;
++  }
++#if defined(USE_LR2021)
++  idle();
++#endif
++  _tx_power_result = _radio->setOutputPower(dbm);
++  _tx_power_ready = _tx_power_result == RADIOLIB_ERR_NONE;
++  if (!_tx_power_ready) _nodus_tx_armed = false;
++  else _applied_tx_power = dbm;
++  return _tx_power_result;
++}
++#endif
+ 
+ void RadioLibWrapper::idle() {
+   _radio->standby();
+@@ -182,10 +210,20 @@
+ #if NODUS_RX_ONLY
+   return false;
+ #else
++#if NODUS_ALPHA
++  if (!_tx_power_ready || !_nodus_params_ready || !_nodus_tx_armed) return false;
++#endif
+   _board->onBeforeTransmit();
++#if NODUS_ALPHA && defined(USE_SX1262)
++  // DIO1 can report TX_DONE before startTransmit returns.
++  _retry_tx_irq = false;
++  state = STATE_TX_WAIT;
++#endif
+   int err = _radio->startTransmit((uint8_t *) bytes, len);
+   if (err == RADIOLIB_ERR_NONE) {
++#if !NODUS_ALPHA || !defined(USE_SX1262)
+     state = STATE_TX_WAIT;
++#endif
+     return true;
+   }
+   MESH_DEBUG_PRINTLN("RadioLibWrapper: error: startTransmit(%d)", err);
+@@ -196,7 +234,25 @@
+ }
+ 
+ bool RadioLibWrapper::isSendComplete() {
+-  if (state & STATE_INT_READY) {
++#if NODUS_ALPHA && defined(USE_SX1262)
++  const uint8_t current = state;
++  const bool signalled = (current & STATE_INT_READY) != 0;
++  const bool check = (current & ~STATE_INT_READY) == STATE_TX_WAIT && (signalled || _retry_tx_irq);
++#else
++  const bool check = (state & STATE_INT_READY) != 0;
++#endif
++  if (check) {
++#if NODUS_ALPHA && defined(USE_SX1262)
++    // Consume the DIO1 hint before reading. TX_DONE stays latched across an SPI error.
++    state = STATE_TX_WAIT;
++    bool done = false;
++    if (!readTxDoneIrq(done)) {
++      _retry_tx_irq = signalled;  // One more poll per edge.
++      return false;
++    }
++    _retry_tx_irq = false;
++    if (!done) return false;
++#endif
+     state = STATE_IDLE;
+     n_sent++;
+     return true;
+--- a/src/helpers/radiolib/RadioLibWrappers.h
++++ b/src/helpers/radiolib/RadioLibWrappers.h
+@@ -21,6 +21,17 @@
+   uint16_t _num_floor_samples;
+   int32_t _floor_sample_sum;
+   uint8_t _preamble_sf;
++#if NODUS_ALPHA
++  bool _tx_power_ready = false;
++  int8_t _applied_tx_power = -9;
++  bool _nodus_params_ready = false;
++  bool _nodus_tx_armed = false;
++  int16_t _tx_power_result = RADIOLIB_ERR_INVALID_OUTPUT_POWER;
++#if defined(USE_SX1262)
++  bool _retry_tx_irq = false;
++  virtual bool readTxDoneIrq(bool& done) { return false; }
++#endif
++#endif
+ 
+   void idle();
+   void startRecv();
+@@ -54,6 +65,17 @@
+   virtual void setParams(float freq, float bw, uint8_t sf, uint8_t cr) = 0;
+   uint32_t getRngSeed();
+   void setTxPower(int8_t dbm);
++#if NODUS_ALPHA
++  int16_t trySetTxPower(int8_t dbm);
++  void blockTransmit() { _tx_power_ready = false; _nodus_tx_armed = false; }
++  void setNodusTxArmed(bool armed) { _nodus_tx_armed = armed && _tx_power_ready && _nodus_params_ready; }
++  bool radioParamsReady() const { return _nodus_params_ready; }
++  bool canRetune() const;
++  bool nodusTxArmed() const { return _nodus_tx_armed; }
++  bool txPowerReady() const { return _tx_power_ready; }
++  int8_t appliedTxPower() const { return _applied_tx_power; }
++  int16_t txPowerResult() const { return _tx_power_result; }
++#endif
+ 
+   virtual float getCurrentRSSI() =0;
+   virtual uint8_t getSpreadingFactor() const { return LORA_SF; }

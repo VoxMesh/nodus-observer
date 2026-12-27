@@ -1,0 +1,3949 @@
+{
+  "packages": {
+    "framework-arduinoespressif32": "3.20017.241212+sha.dcc1105b",
+    "toolchain-xtensa-esp32s3": "8.4.0+2021r2-patch5",
+    "tool-esptoolpy": "1.40501.0"
+  },
+  "defines": [
+    "-DPLATFORMIO=60200",
+    "-DBOARD_HAS_PSRAM",
+    "-DARDUINO_USB_CDC_ON_BOOT=1",
+    "-DARDUINO_USB_MODE=1",
+    "-DARDUINO_RUNNING_CORE=1",
+    "-DARDUINO_EVENT_RUNNING_CORE=1",
+    "-DNDEBUG",
+    "-DRADIOLIB_STATIC_ONLY=1",
+    "-DRADIOLIB_GODMODE=1",
+    "-DLORA_BW=62.5",
+    "-DLORA_SF=8",
+    "-DENABLE_ADVERT_ON_BOOT=1",
+    "-DENABLE_PRIVATE_KEY_IMPORT=1",
+    "-DENABLE_PRIVATE_KEY_EXPORT=1",
+    "-DRADIOLIB_EXCLUDE_CC1101=1",
+    "-DRADIOLIB_EXCLUDE_RF69=1",
+    "-DRADIOLIB_EXCLUDE_SX1231=1",
+    "-DRADIOLIB_EXCLUDE_SI443X=1",
+    "-DRADIOLIB_EXCLUDE_RFM2X=1",
+    "-DRADIOLIB_EXCLUDE_SX128X=1",
+    "-DRADIOLIB_EXCLUDE_AFSK=1",
+    "-DRADIOLIB_EXCLUDE_AX25=1",
+    "-DRADIOLIB_EXCLUDE_HELLSCHREIBER=1",
+    "-DRADIOLIB_EXCLUDE_MORSE=1",
+    "-DRADIOLIB_EXCLUDE_APRS=1",
+    "-DRADIOLIB_EXCLUDE_BELL=1",
+    "-DRADIOLIB_EXCLUDE_RTTY=1",
+    "-DRADIOLIB_EXCLUDE_SSTV=1",
+    "-DESP32_PLATFORM",
+    "-DENV_INCLUDE_GPS=1",
+    "-DENV_INCLUDE_AHTX0=1",
+    "-DENV_INCLUDE_BME280=1",
+    "-DENV_INCLUDE_BMP280=1",
+    "-DENV_INCLUDE_SHTC3=1",
+    "-DENV_INCLUDE_SHT4X=1",
+    "-DENV_INCLUDE_LPS22HB=1",
+    "-DENV_INCLUDE_INA3221=1",
+    "-DENV_INCLUDE_INA219=1",
+    "-DENV_INCLUDE_INA226=1",
+    "-DENV_INCLUDE_INA260=1",
+    "-DENV_INCLUDE_MLX90614=1",
+    "-DENV_INCLUDE_VL53L0X=1",
+    "-DENV_INCLUDE_BME680=1",
+    "-DENV_INCLUDE_BMP085=1",
+    "-DHELTEC_LORA_V4",
+    "-DUSE_SX1262",
+    "-DRADIO_CLASS=CustomSX1262",
+    "-DWRAPPER_CLASS=CustomSX1262Wrapper",
+    "-DP_LORA_TX_LED=35",
+    "-DP_LORA_DIO_1=14",
+    "-DP_LORA_NSS=8",
+    "-DP_LORA_RESET=12",
+    "-DP_LORA_BUSY=13",
+    "-DP_LORA_SCLK=9",
+    "-DP_LORA_MISO=11",
+    "-DP_LORA_MOSI=10",
+    "-DP_LORA_PA_POWER=7",
+    "-DP_LORA_GC1109_PA_EN=2",
+    "-DP_LORA_GC1109_PA_TX_EN=46",
+    "-DP_LORA_KCT8103L_PA_CSD=2",
+    "-DP_LORA_KCT8103L_PA_CTX=5",
+    "-DPIN_USER_BTN=0",
+    "-DPIN_VEXT_EN=36",
+    "-DPIN_VEXT_EN_ACTIVE=HIGH",
+    "-DLORA_TX_POWER=10",
+    "-DMAX_LORA_TX_POWER=22",
+    "-DSX126X_REGISTER_PATCH=1",
+    "-DSX126X_DIO2_AS_RF_SWITCH=true",
+    "-DSX126X_DIO3_TCXO_VOLTAGE=1.8",
+    "-DSX126X_CURRENT_LIMIT=140",
+    "-DSX126X_RX_BOOSTED_GAIN=1",
+    "-DPIN_GPS_RX=38",
+    "-DPIN_GPS_TX=39",
+    "-DPIN_GPS_RESET=42",
+    "-DPIN_GPS_RESET_ACTIVE=LOW",
+    "-DPIN_GPS_EN=34",
+    "-DPIN_GPS_EN_ACTIVE=LOW",
+    "-DENV_INCLUDE_GPS=1",
+    "-DPIN_ADC_CTRL=37",
+    "-DPIN_VBAT_READ=1",
+    "-DHELTEC_LORA_V4_OLED",
+    "-DPIN_BOARD_SDA=17",
+    "-DPIN_BOARD_SCL=18",
+    "-DPIN_OLED_RESET=21",
+    "-DDISPLAY_CLASS=SSD1306Display",
+    "-DADVERT_NAME=\"Heltec Repeater\"",
+    "-DADVERT_LAT=0.0",
+    "-DADVERT_LON=0.0",
+    "-DADMIN_PASSWORD={upstream_default}",
+    "-DMAX_NEIGHBOURS=50",
+    "-DNODUS_P03=1",
+    "-DNODUS_RX_ONLY=0",
+    "-DNODUS_ALPHA=1",
+    "-DNODUS_ALPHA_OLED=1",
+    "-DNODUS_ALPHA_HTTPS_BOUNDED=1",
+    "-DESP32_CPU_FREQ=160",
+    "-DLORA_FREQ=868.731",
+    "-DLORA_CR=6",
+    "-DDISABLE_WIFI_OTA",
+    "-DHAVE_CONFIG_H",
+    "-DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\"",
+    "-DUNITY_INCLUDE_CONFIG_H",
+    "-DWITH_POSIX",
+    "-D_GNU_SOURCE",
+    "-DIDF_VER=\"v4.4.7-dirty\"",
+    "-DESP_PLATFORM",
+    "-D_POSIX_READER_WRITER_LOCKS",
+    "-DARDUINO_ARCH_ESP32",
+    "-DESP32",
+    "-DF_CPU=240000000L",
+    "-DARDUINO=10812",
+    "-DARDUINO_VARIANT=\"heltec_v4\"",
+    "-DARDUINO_BOARD=\"heltec_wifi_lora_32 v4 (16 MB FLASH, 2 MB PSRAM)\"",
+    "-DARDUINO_PARTITION_alpha_partitions"
+  ],
+  "sdkIncludes": [
+    "-I{arduino}/tools/sdk/esp32s3/include/newlib/platform_include",
+    "-I{arduino}/tools/sdk/esp32s3/include/freertos/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/freertos/include/esp_additions/freertos",
+    "-I{arduino}/tools/sdk/esp32s3/include/freertos/port/xtensa/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/freertos/include/esp_additions",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_hw_support/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_hw_support/include/soc",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_hw_support/include/soc/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_hw_support/port/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_hw_support/port/esp32s3/private_include",
+    "-I{arduino}/tools/sdk/esp32s3/include/heap/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/log/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/lwip/include/apps",
+    "-I{arduino}/tools/sdk/esp32s3/include/lwip/include/apps/sntp",
+    "-I{arduino}/tools/sdk/esp32s3/include/lwip/lwip/src/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/lwip/port/esp32/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/lwip/port/esp32/include/arch",
+    "-I{arduino}/tools/sdk/esp32s3/include/soc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/soc/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/soc/esp32s3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/hal/esp32s3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/hal/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/hal/platform_port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_rom/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_rom/include/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_rom/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_common/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_system/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_system/port/soc",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_system/port/public_compat",
+    "-I{arduino}/tools/sdk/esp32s3/include/xtensa/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/xtensa/esp32s3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/driver/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/driver/esp32s3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_pm/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_ringbuf/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/efuse/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/efuse/esp32s3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/vfs/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_wifi/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_event/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_netif/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_eth/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/tcpip_adapter/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_phy/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_phy/esp32s3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_ipc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/app_trace/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_timer/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/mbedtls/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/mbedtls/mbedtls/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/mbedtls/esp_crt_bundle/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/app_update/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/spi_flash/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bootloader_support/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/nvs_flash/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/pthread/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_gdbstub/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_gdbstub/xtensa",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_gdbstub/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/espcoredump/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espcoredump/include/port/xtensa",
+    "-I{arduino}/tools/sdk/esp32s3/include/wpa_supplicant/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/wpa_supplicant/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/wpa_supplicant/esp_supplicant/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/ieee802154/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/console",
+    "-I{arduino}/tools/sdk/esp32s3/include/asio/asio/asio/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/asio/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/common/osi/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/include/esp32c3/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/common/api/include/api",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/common/btc/profile/esp/blufi/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/common/btc/profile/esp/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/host/bluedroid/api/include/api",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_common/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_common/tinycrypt/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_core",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_core/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_core/storage",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/btc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_models/common/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_models/client/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/mesh_models/server/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/api/core/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/api/models/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/bt/esp_ble_mesh/api",
+    "-I{arduino}/tools/sdk/esp32s3/include/cbor/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/unity/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/unity/unity/src",
+    "-I{arduino}/tools/sdk/esp32s3/include/cmock/CMock/src",
+    "-I{arduino}/tools/sdk/esp32s3/include/coap/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/coap/libcoap/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/nghttp/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/nghttp/nghttp2/lib/includes",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-tls",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-tls/esp-tls-crypto",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_adc_cal/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_hid/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/tcp_transport/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_http_client/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_http_server/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_https_ota/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_https_server/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_lcd/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_lcd/interface",
+    "-I{arduino}/tools/sdk/esp32s3/include/protobuf-c/protobuf-c",
+    "-I{arduino}/tools/sdk/esp32s3/include/protocomm/include/common",
+    "-I{arduino}/tools/sdk/esp32s3/include/protocomm/include/security",
+    "-I{arduino}/tools/sdk/esp32s3/include/protocomm/include/transports",
+    "-I{arduino}/tools/sdk/esp32s3/include/mdns/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_local_ctrl/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/sdmmc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_serial_slave_link/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_websocket_client/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/expat/expat/expat/lib",
+    "-I{arduino}/tools/sdk/esp32s3/include/expat/port/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/wear_levelling/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/fatfs/diskio",
+    "-I{arduino}/tools/sdk/esp32s3/include/fatfs/vfs",
+    "-I{arduino}/tools/sdk/esp32s3/include/fatfs/src",
+    "-I{arduino}/tools/sdk/esp32s3/include/freemodbus/freemodbus/common/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/idf_test/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/idf_test/include/esp32s3",
+    "-I{arduino}/tools/sdk/esp32s3/include/jsmn/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/json/cJSON",
+    "-I{arduino}/tools/sdk/esp32s3/include/libsodium/libsodium/src/libsodium/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/libsodium/port_include",
+    "-I{arduino}/tools/sdk/esp32s3/include/mqtt/esp-mqtt/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/openssl/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/perfmon/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/spiffs/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/usb/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/ulp/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/wifi_provisioning/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/rmaker_common/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_diagnostics/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/rtc_store/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_insights/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/json_parser/upstream/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/json_parser/upstream",
+    "-I{arduino}/tools/sdk/esp32s3/include/json_generator/upstream",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_schedule/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp_secure_cert_mgr/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_rainmaker/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/gpio_button/button/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/qrcode/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/ws2812_led",
+    "-I{arduino}/tools/sdk/esp32s3/include/freertos/include/freertos",
+    "-I{arduino}/tools/sdk/esp32s3/include/arduino_tinyusb/tinyusb/src",
+    "-I{arduino}/tools/sdk/esp32s3/include/arduino_tinyusb/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp_littlefs/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/tool",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/typedef",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/image",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/math",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/nn",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/layer",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/detect",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp-dl/include/model_zoo",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp32-camera/driver/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/esp32-camera/conversions/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/dotprod/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/support/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/support/mem/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/hann/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/blackman/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/blackman_harris/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/blackman_nuttall/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/nuttall/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/windows/flat_top/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/iir/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/fir/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/add/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/sub/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/mul/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/addc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/mulc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/math/sqrt/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/mul/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/add/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/addc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/mulc/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/sub/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/fft/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/dct/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/conv/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/common/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/matrix/mul/test/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/kalman/ekf/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/espressif__esp-dsp/modules/kalman/ekf_imu13states/include",
+    "-I{arduino}/tools/sdk/esp32s3/include/fb_gfx/include",
+    "-I{arduino}/tools/sdk/esp32s3/qio_qspi/include"
+  ],
+  "flags": [
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-DARDUINO_CORE_BUILD",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu99",
+      "-Wno-old-style-declaration",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-DARDUINO_CORE_BUILD",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/SPI/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/RadioLib/src",
+      "-I{arduino}/libraries/SPI/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Crypto",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/RTClib/src",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Melopero RV3028/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/CayenneLPP/src",
+      "-I{lib}/ArduinoJson/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit INA3221 Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit INA219",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/INA226",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit INA260 Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit AHTX0",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit BME280 Library",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit BMP280 Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit SHTC3 Library",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Sensirion Core/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Sensirion I2C SHT4x/src",
+      "-I{lib}/Sensirion Core/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Arduino_LPS22HB/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit MLX90614 Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit_VL53L0X/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/MicroNMEA/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit BME680 Library",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu99",
+      "-Wno-old-style-declaration",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit BME680 Library",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit BMP085 Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/AsyncTCP/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/FS/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/WiFi/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/ESPAsyncWebServer/src",
+      "-I{lib}/AsyncElegantOTA/src",
+      "-I{arduino}/libraries/WiFi/src",
+      "-I{arduino}/libraries/FS/src",
+      "-I{lib}/AsyncTCP/src",
+      "-I{lib}/ArduinoJson/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/Update/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/Update/src",
+      "-I{lib}/ESPAsyncWebServer/src",
+      "-I{lib}/AsyncElegantOTA/src",
+      "-I{arduino}/libraries/WiFi/src",
+      "-I{arduino}/libraries/FS/src",
+      "-I{lib}/ArduinoJson/src",
+      "-I{lib}/AsyncTCP/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/CRC32/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu99",
+      "-Wno-old-style-declaration",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-Ilib/ed25519",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{arduino}/libraries/SPIFFS/src",
+      "-I{arduino}/libraries/FS/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit GFX Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu99",
+      "-Wno-old-style-declaration",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit GFX Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-I{lib}/Adafruit SSD1306",
+      "-I{lib}/Adafruit GFX Library",
+      "-I{lib}/Adafruit BusIO",
+      "-I{arduino}/libraries/SPI/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu++11",
+      "-fexceptions",
+      "-fno-rtti",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-DUNITY_INCLUDE_CONFIG_H",
+      "-Iinclude",
+      "-Isrc",
+      "-I{lib}/Adafruit SSD1306",
+      "-I{lib}/Adafruit GFX Library",
+      "-Ilib/nrf52/include",
+      "-Ilib/nrf52",
+      "-I{arduino}/libraries/SPIFFS/src",
+      "-Ilib/ed25519",
+      "-I{lib}/CRC32/src",
+      "-I{arduino}/libraries/Update/src",
+      "-I{lib}/ESPAsyncWebServer/src",
+      "-I{lib}/AsyncElegantOTA/src",
+      "-I{arduino}/libraries/WiFi/src",
+      "-I{arduino}/libraries/FS/src",
+      "-I{lib}/AsyncTCP/src",
+      "-I{lib}/Adafruit BMP085 Library",
+      "-I{lib}/Adafruit BME680 Library",
+      "-I{lib}/MicroNMEA/src",
+      "-I{lib}/Adafruit_VL53L0X/src",
+      "-I{lib}/Adafruit MLX90614 Library",
+      "-I{lib}/Arduino_LPS22HB/src",
+      "-I{lib}/Sensirion I2C SHT4x/src",
+      "-I{lib}/Sensirion Core/src",
+      "-I{lib}/Adafruit SHTC3 Library",
+      "-I{lib}/Adafruit BMP280 Library",
+      "-I{lib}/Adafruit BME280 Library",
+      "-I{lib}/Adafruit AHTX0",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit INA260 Library",
+      "-I{lib}/INA226",
+      "-I{lib}/Adafruit INA219",
+      "-I{lib}/Adafruit INA3221 Library",
+      "-I{lib}/CayenneLPP/src",
+      "-I{lib}/ArduinoJson/src",
+      "-I{lib}/Melopero RV3028/src",
+      "-I{lib}/RTClib/src",
+      "-I{lib}/Adafruit BusIO",
+      "-I{lib}/Crypto",
+      "-I{lib}/RadioLib/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-I{arduino}/libraries/SPI/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ],
+    [
+      "-c",
+      "-std=gnu99",
+      "-Wno-old-style-declaration",
+      "-w",
+      "-fmacro-prefix-map={arduino}/=Arduino/",
+      "-Os",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wno-error=unused-function",
+      "-Wno-error=unused-variable",
+      "-Wno-error=deprecated-declarations",
+      "-Wno-unused-parameter",
+      "-Wno-sign-compare",
+      "-ggdb",
+      "-freorder-blocks",
+      "-Wwrite-strings",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-Wno-error=unused-but-set-variable",
+      "-fno-jump-tables",
+      "-fno-tree-switch-conversion",
+      "{defines}",
+      "-DUNITY_INCLUDE_CONFIG_H",
+      "-Iinclude",
+      "-Isrc",
+      "-I{lib}/Adafruit SSD1306",
+      "-I{lib}/Adafruit GFX Library",
+      "-Ilib/nrf52/include",
+      "-Ilib/nrf52",
+      "-I{arduino}/libraries/SPIFFS/src",
+      "-Ilib/ed25519",
+      "-I{lib}/CRC32/src",
+      "-I{arduino}/libraries/Update/src",
+      "-I{lib}/ESPAsyncWebServer/src",
+      "-I{lib}/AsyncElegantOTA/src",
+      "-I{arduino}/libraries/WiFi/src",
+      "-I{arduino}/libraries/FS/src",
+      "-I{lib}/AsyncTCP/src",
+      "-I{lib}/Adafruit BMP085 Library",
+      "-I{lib}/Adafruit BME680 Library",
+      "-I{lib}/MicroNMEA/src",
+      "-I{lib}/Adafruit_VL53L0X/src",
+      "-I{lib}/Adafruit MLX90614 Library",
+      "-I{lib}/Arduino_LPS22HB/src",
+      "-I{lib}/Sensirion I2C SHT4x/src",
+      "-I{lib}/Sensirion Core/src",
+      "-I{lib}/Adafruit SHTC3 Library",
+      "-I{lib}/Adafruit BMP280 Library",
+      "-I{lib}/Adafruit BME280 Library",
+      "-I{lib}/Adafruit AHTX0",
+      "-I{lib}/Adafruit Unified Sensor",
+      "-I{lib}/Adafruit INA260 Library",
+      "-I{lib}/INA226",
+      "-I{lib}/Adafruit INA219",
+      "-I{lib}/Adafruit INA3221 Library",
+      "-I{lib}/CayenneLPP/src",
+      "-I{lib}/ArduinoJson/src",
+      "-I{lib}/Melopero RV3028/src",
+      "-I{lib}/RTClib/src",
+      "-I{lib}/Adafruit BusIO",
+      "-I{lib}/Crypto",
+      "-I{lib}/RadioLib/src",
+      "-I{arduino}/libraries/Wire/src",
+      "-I{arduino}/libraries/SPI/src",
+      "-Ivariants/heltec_v4",
+      "-Isrc/helpers/ui/server",
+      "-Isrc/alpha/https-sdk",
+      "-Isrc/nodus",
+      "{sdk_includes}",
+      "-I{arduino}/cores/esp32",
+      "-I{arduino}/variants/heltec_v4"
+    ]
+  ],
+  "application": [
+    {
+      "file": "examples/simple_repeater/MyMesh.cpp",
+      "flags": 40
+    },
+    {
+      "file": "examples/simple_repeater/main.cpp",
+      "flags": 40
+    },
+    {
+      "file": "variants/heltec_v4/HeltecV4Board.cpp",
+      "flags": 40
+    },
+    {
+      "file": "variants/heltec_v4/LoRaFEMControl.cpp",
+      "flags": 40
+    },
+    {
+      "file": "variants/heltec_v4/target.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/Dispatcher.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/Identity.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/Mesh.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/Packet.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/Utils.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/alpha.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/first_access.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/httpd_sess_open.c",
+      "flags": 41
+    },
+    {
+      "file": "src/alpha/https_settings.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/manual_ota.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/mesh_settings.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/oled_navigation.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/oled_pages.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/ota_catalog.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/ota_journal.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/ota_transport.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/roughtime.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/roughtime_net.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/settings.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/thermal_probe.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/tls_clock.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/tls_server_deadline.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/alpha/web_access.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/armstubs.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/AdvertDataHelpers.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ArduinoSerialInterface.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/AutoDiscoverRTCClock.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/BaseChatMesh.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ClientACL.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/CommonCLI.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/CommonGpsPrefs.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/CommonRadioPrefs.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ConfigSerializer.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/DynamicConfigSerializer.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ESP32Board.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/IdentityStore.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/NRF52Board.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/RTC_RX8130CE.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/RegionMap.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/StaticPoolPacketManager.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/TransportKeyStore.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/TxtDataHelpers.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/bridges/BridgeBase.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/radiolib/RadioLibWrappers.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/sensors/EnvironmentSensorManager.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/sensors/RAK12035_SoilMoisture.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ui/BaseUITask.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ui/MomentaryButton.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ui/SSD1306Display.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/helpers/ui/server/UITask.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/network/broker_presets.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/network/meshcoretel_frames.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/network/mqtt_uplink.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/network/observer_mqtt.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/network/wifi_station.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/nodus/diagnostics.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/nodus/observer.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/storage/esp_partition_flash.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/storage/network_config_codec.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/storage/record.cpp",
+      "flags": 40
+    },
+    {
+      "file": "src/storage/storage.cpp",
+      "flags": 40
+    }
+  ],
+  "archives": {
+    "libSPI.a": [
+      {
+        "file": "{arduino}/libraries/SPI/src/SPI.cpp",
+        "flags": 2
+      }
+    ],
+    "libWire.a": [
+      {
+        "file": "{arduino}/libraries/Wire/src/Wire.cpp",
+        "flags": 3
+      }
+    ],
+    "libRadioLib.a": [
+      {
+        "file": "{lib}/RadioLib/src/Hal.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/Module.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/hal/Arduino/ArduinoHal.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/hal/ESP-IDF/EspHal.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/hal/RPiPico/PicoHal.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/hal/Stm32duino/Stm32wlHal.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/CC1101/CC1101.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LLCC68/LLCC68.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR1110.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR1120.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR1121.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR11x0.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR11x0_commands.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR11x0_crypto.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR11x0_gnss.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR11x0_wifi.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR11x0/LR_common.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_chip_control.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_flrc.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_gfsk.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_lora.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_misc.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_ook.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_oqpsk.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_radio.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_cmds_ranging.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/LR2021/LR2021_config.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/RF69/RF69.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX123x/SX1231.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX123x/SX1233.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/STM32WLx.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX1261.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX1262.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX1268.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX126x.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX126x_LR_FHSS.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX126x_commands.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX126x/SX126x_config.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX1272.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX1273.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX1276.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX1277.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX1278.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX1279.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX127x/SX127x.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX128x/SX1280.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX128x/SX1281.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX128x/SX1282.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/SX128x/SX128x.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/Si443x/Si4430.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/Si443x/Si4431.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/Si443x/Si4432.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/Si443x/Si443x.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/modules/nRF24/nRF24.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/ADSB/ADSB.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/AFSK/AFSK.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/APRS/APRS.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/AX25/AX25.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/BellModem/BellModem.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/ExternalRadio/ExternalRadio.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/FSK4/FSK4.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/Hellschreiber/Hellschreiber.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/LoRaWAN/LoRaWAN.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/LoRaWAN/LoRaWANBands.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/LoRaWAN/LoRaWANPacMan.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/LoRaWAN/LoRaWANPackageTS003.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/LoRaWAN/LoRaWANPackageTS009.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/Morse/Morse.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/Pager/Pager.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/PhysicalLayer/PhysicalLayer.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/Print/ITA2String.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/Print/Print.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/RTTY/RTTY.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/protocols/SSTV/SSTV.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/utils/BCH.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/utils/CRC.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/utils/ConvCode.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/utils/Cryptography.cpp",
+        "flags": 4
+      },
+      {
+        "file": "{lib}/RadioLib/src/utils/Utils.cpp",
+        "flags": 4
+      }
+    ],
+    "libCrypto.a": [
+      {
+        "file": "{lib}/Crypto/AES128.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/AES192.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/AES256.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/AESCommon.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/AESEsp32.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/AuthenticatedCipher.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/BLAKE2b.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/BLAKE2s.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/BigNumberUtil.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/BlockCipher.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/CTR.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/ChaCha.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/ChaChaPoly.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/Cipher.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/Crypto.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/Curve25519.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/EAX.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/Ed25519.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/GCM.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/GF128.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/GHASH.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/HKDF.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/Hash.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/KeccakCore.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/NoiseSource.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/OMAC.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/P521.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/Poly1305.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/RNG.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/SHA224.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/SHA256.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/SHA3.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/SHA384.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/SHA512.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/SHAKE.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/XOF.cpp",
+        "flags": 5
+      },
+      {
+        "file": "{lib}/Crypto/XTS.cpp",
+        "flags": 5
+      }
+    ],
+    "libAdafruit BusIO.a": [
+      {
+        "file": "{lib}/Adafruit BusIO/Adafruit_BusIO_Register.cpp",
+        "flags": 6
+      },
+      {
+        "file": "{lib}/Adafruit BusIO/Adafruit_GenericDevice.cpp",
+        "flags": 6
+      },
+      {
+        "file": "{lib}/Adafruit BusIO/Adafruit_I2CDevice.cpp",
+        "flags": 6
+      },
+      {
+        "file": "{lib}/Adafruit BusIO/Adafruit_SPIDevice.cpp",
+        "flags": 6
+      }
+    ],
+    "libRTClib.a": [
+      {
+        "file": "{lib}/RTClib/src/RTC_DS1307.cpp",
+        "flags": 7
+      },
+      {
+        "file": "{lib}/RTClib/src/RTC_DS3231.cpp",
+        "flags": 7
+      },
+      {
+        "file": "{lib}/RTClib/src/RTC_Micros.cpp",
+        "flags": 7
+      },
+      {
+        "file": "{lib}/RTClib/src/RTC_Millis.cpp",
+        "flags": 7
+      },
+      {
+        "file": "{lib}/RTClib/src/RTC_PCF8523.cpp",
+        "flags": 7
+      },
+      {
+        "file": "{lib}/RTClib/src/RTC_PCF8563.cpp",
+        "flags": 7
+      },
+      {
+        "file": "{lib}/RTClib/src/RTClib.cpp",
+        "flags": 7
+      }
+    ],
+    "libMelopero RV3028.a": [
+      {
+        "file": "{lib}/Melopero RV3028/src/Melopero_RV3028.cpp",
+        "flags": 8
+      }
+    ],
+    "libCayenneLPP.a": [
+      {
+        "file": "{lib}/CayenneLPP/src/CayenneLPP.cpp",
+        "flags": 9
+      },
+      {
+        "file": "{lib}/CayenneLPP/src/CayenneLPPPolyline.cpp",
+        "flags": 9
+      }
+    ],
+    "libAdafruit INA3221 Library.a": [
+      {
+        "file": "{lib}/Adafruit INA3221 Library/Adafruit_INA3221.cpp",
+        "flags": 10
+      }
+    ],
+    "libAdafruit INA219.a": [
+      {
+        "file": "{lib}/Adafruit INA219/Adafruit_INA219.cpp",
+        "flags": 11
+      }
+    ],
+    "libINA226.a": [
+      {
+        "file": "{lib}/INA226/INA226.cpp",
+        "flags": 12
+      }
+    ],
+    "libAdafruit INA260 Library.a": [
+      {
+        "file": "{lib}/Adafruit INA260 Library/Adafruit_INA260.cpp",
+        "flags": 13
+      }
+    ],
+    "libAdafruit Unified Sensor.a": [
+      {
+        "file": "{lib}/Adafruit Unified Sensor/Adafruit_Sensor.cpp",
+        "flags": 14
+      }
+    ],
+    "libAdafruit AHTX0.a": [
+      {
+        "file": "{lib}/Adafruit AHTX0/Adafruit_AHTX0.cpp",
+        "flags": 15
+      }
+    ],
+    "libAdafruit BME280 Library.a": [
+      {
+        "file": "{lib}/Adafruit BME280 Library/Adafruit_BME280.cpp",
+        "flags": 16
+      }
+    ],
+    "libAdafruit BMP280 Library.a": [
+      {
+        "file": "{lib}/Adafruit BMP280 Library/Adafruit_BMP280.cpp",
+        "flags": 17
+      }
+    ],
+    "libAdafruit SHTC3 Library.a": [
+      {
+        "file": "{lib}/Adafruit SHTC3 Library/Adafruit_SHTC3.cpp",
+        "flags": 18
+      }
+    ],
+    "libSensirion Core.a": [
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionCrc.cpp",
+        "flags": 19
+      },
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionErrors.cpp",
+        "flags": 19
+      },
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionI2CCommunication.cpp",
+        "flags": 19
+      },
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionI2CTxFrame.cpp",
+        "flags": 19
+      },
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionRxFrame.cpp",
+        "flags": 19
+      },
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionShdlcCommunication.cpp",
+        "flags": 19
+      },
+      {
+        "file": "{lib}/Sensirion Core/src/SensirionShdlcTxFrame.cpp",
+        "flags": 19
+      }
+    ],
+    "libSensirion I2C SHT4x.a": [
+      {
+        "file": "{lib}/Sensirion I2C SHT4x/src/SensirionI2cSht4x.cpp",
+        "flags": 20
+      }
+    ],
+    "libArduino_LPS22HB.a": [
+      {
+        "file": "{lib}/Arduino_LPS22HB/src/BARO.cpp",
+        "flags": 21
+      }
+    ],
+    "libAdafruit MLX90614 Library.a": [
+      {
+        "file": "{lib}/Adafruit MLX90614 Library/Adafruit_MLX90614.cpp",
+        "flags": 22
+      }
+    ],
+    "libAdafruit_VL53L0X.a": [
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/Adafruit_VL53L0X.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/core/src/vl53l0x_api.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/core/src/vl53l0x_api_calibration.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/core/src/vl53l0x_api_core.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/core/src/vl53l0x_api_ranging.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/core/src/vl53l0x_api_strings.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/platform/src/vl53l0x_i2c_comms.cpp",
+        "flags": 23
+      },
+      {
+        "file": "{lib}/Adafruit_VL53L0X/src/platform/src/vl53l0x_platform.cpp",
+        "flags": 23
+      }
+    ],
+    "libMicroNMEA.a": [
+      {
+        "file": "{lib}/MicroNMEA/src/MicroNMEA.cpp",
+        "flags": 24
+      }
+    ],
+    "libAdafruit BME680 Library.a": [
+      {
+        "file": "{lib}/Adafruit BME680 Library/Adafruit_BME680.cpp",
+        "flags": 25
+      },
+      {
+        "file": "{lib}/Adafruit BME680 Library/bme68x.c",
+        "flags": 26
+      }
+    ],
+    "libAdafruit BMP085 Library.a": [
+      {
+        "file": "{lib}/Adafruit BMP085 Library/Adafruit_BMP085.cpp",
+        "flags": 27
+      }
+    ],
+    "libAsyncTCP.a": [
+      {
+        "file": "{lib}/AsyncTCP/src/AsyncTCP.cpp",
+        "flags": 28
+      }
+    ],
+    "libFS.a": [
+      {
+        "file": "{arduino}/libraries/FS/src/FS.cpp",
+        "flags": 29
+      },
+      {
+        "file": "{arduino}/libraries/FS/src/vfs_api.cpp",
+        "flags": 29
+      }
+    ],
+    "libWiFi.a": [
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFi.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiAP.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiClient.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiGeneric.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiMulti.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiSTA.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiScan.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiServer.cpp",
+        "flags": 30
+      },
+      {
+        "file": "{arduino}/libraries/WiFi/src/WiFiUdp.cpp",
+        "flags": 30
+      }
+    ],
+    "libESPAsyncWebServer.a": [
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/AsyncEventSource.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/AsyncJson.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/AsyncWebHeader.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/AsyncWebServerRequest.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/AsyncWebSocket.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/BackPort_SHA1Builder.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/ChunkPrint.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/Middleware.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/WebAuthentication.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/WebHandlers.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/WebRequest.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/WebResponses.cpp",
+        "flags": 31
+      },
+      {
+        "file": "{lib}/ESPAsyncWebServer/src/WebServer.cpp",
+        "flags": 31
+      }
+    ],
+    "libUpdate.a": [
+      {
+        "file": "{arduino}/libraries/Update/src/HttpsOTAUpdate.cpp",
+        "flags": 32
+      },
+      {
+        "file": "{arduino}/libraries/Update/src/Updater.cpp",
+        "flags": 32
+      }
+    ],
+    "libAsyncElegantOTA.a": [
+      {
+        "file": "{lib}/AsyncElegantOTA/src/AsyncElegantOTA.cpp",
+        "flags": 33
+      }
+    ],
+    "libCRC32.a": [
+      {
+        "file": "{lib}/CRC32/src/CRC32.cpp",
+        "flags": 34
+      }
+    ],
+    "libed25519.a": [
+      {
+        "file": "lib/ed25519/add_scalar.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/fe.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/ge.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/key_exchange.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/keypair.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/sc.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/seed.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/sha512.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/sign.c",
+        "flags": 35
+      },
+      {
+        "file": "lib/ed25519/verify.c",
+        "flags": 35
+      }
+    ],
+    "libSPIFFS.a": [
+      {
+        "file": "{arduino}/libraries/SPIFFS/src/SPIFFS.cpp",
+        "flags": 36
+      }
+    ],
+    "libAdafruit GFX Library.a": [
+      {
+        "file": "{lib}/Adafruit GFX Library/Adafruit_GFX.cpp",
+        "flags": 37
+      },
+      {
+        "file": "{lib}/Adafruit GFX Library/Adafruit_GrayOLED.cpp",
+        "flags": 37
+      },
+      {
+        "file": "{lib}/Adafruit GFX Library/Adafruit_SPITFT.cpp",
+        "flags": 37
+      },
+      {
+        "file": "{lib}/Adafruit GFX Library/glcdfont.c",
+        "flags": 38
+      }
+    ],
+    "libAdafruit SSD1306.a": [
+      {
+        "file": "{lib}/Adafruit SSD1306/Adafruit_SSD1306.cpp",
+        "flags": 39
+      }
+    ],
+    "libFrameworkArduino.a": [
+      {
+        "file": "{arduino}/cores/esp32/Esp.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/FirmwareMSC.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/FunctionalInterrupt.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/HWCDC.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/HardwareSerial.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/IPAddress.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/IPv6Address.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/MD5Builder.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/Print.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/Stream.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/StreamString.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/Tone.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/USB.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/USBCDC.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/USBMSC.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/WMath.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/WString.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/base64.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/cbuf.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-adc.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-bt.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-cpu.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-dac.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-gpio.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-i2c-slave.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-i2c.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-ledc.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-matrix.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-misc.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-psram.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-rgb-led.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-rmt.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-sigmadelta.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-spi.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-time.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-timer.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-tinyusb.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-touch.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/esp32-hal-uart.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/firmware_msc_fat.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/libb64/cdecode.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/libb64/cencode.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/main.cpp",
+        "flags": 0
+      },
+      {
+        "file": "{arduino}/cores/esp32/stdlib_noniso.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/wiring_pulse.c",
+        "flags": 1
+      },
+      {
+        "file": "{arduino}/cores/esp32/wiring_shift.c",
+        "flags": 1
+      }
+    ]
+  },
+  "link": [
+    "-mlongcalls",
+    "-Wl,--cref",
+    "-Wl,--gc-sections",
+    "-fno-rtti",
+    "-fno-lto",
+    "-Wl,--wrap=esp_log_write",
+    "-Wl,--wrap=esp_log_writev",
+    "-Wl,--wrap=log_printf",
+    "-Wl,--wrap=longjmp",
+    "-Wl,--undefined=uxTopUsedPriority",
+    "-T",
+    "memory.ld",
+    "-T",
+    "sections.ld",
+    "-T",
+    "esp32s3.rom.ld",
+    "-T",
+    "esp32s3.rom.api.ld",
+    "-T",
+    "esp32s3.rom.libgcc.ld",
+    "-T",
+    "esp32s3.rom.newlib.ld",
+    "-T",
+    "esp32s3.rom.version.ld",
+    "-T",
+    "esp32s3.rom.newlib-time.ld",
+    "-T",
+    "esp32s3.peripherals.ld",
+    "-u",
+    "_Z5setupv",
+    "-u",
+    "_Z4loopv",
+    "-u",
+    "esp_app_desc",
+    "-u",
+    "pthread_include_pthread_impl",
+    "-u",
+    "pthread_include_pthread_cond_var_impl",
+    "-u",
+    "pthread_include_pthread_local_storage_impl",
+    "-u",
+    "pthread_include_pthread_rwlock_impl",
+    "-u",
+    "include_esp_phy_override",
+    "-u",
+    "ld_include_highint_hdl",
+    "-u",
+    "start_app",
+    "-u",
+    "start_app_other_cores",
+    "-u",
+    "__ubsan_include",
+    "-u",
+    "__assert_func",
+    "-u",
+    "vfs_include_syscalls_impl",
+    "-u",
+    "app_main",
+    "-u",
+    "newlib_include_heap_impl",
+    "-u",
+    "newlib_include_syscalls_impl",
+    "-u",
+    "newlib_include_pthread_impl",
+    "-u",
+    "newlib_include_assert_impl",
+    "-u",
+    "__cxa_guard_dummy",
+    "-Wl,--wrap=mbedtls_x509_time_is_past",
+    "-Wl,--wrap=mbedtls_x509_time_is_future",
+    "-Wl,--wrap=esp_tls_server_session_create",
+    "-Wl,--wrap=mbedtls_ssl_handshake",
+    "-Wl,--wrap=httpd_sess_new",
+    "-Wl,--wrap=lwip_getaddrinfo",
+    "-Wl,--wrap=lwip_connect",
+    "-Wl,--wrap=esp_transport_connect"
+  ],
+  "sdkLink": [
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libasio.a",
+    "lib/libbt.a",
+    "lib/libcbor.a",
+    "lib/libunity.a",
+    "lib/libcmock.a",
+    "lib/libcoap.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libesp_adc_cal.a",
+    "lib/libesp_hid.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libesp_https_server.a",
+    "lib/libesp_lcd.a",
+    "lib/libprotobuf-c.a",
+    "lib/libprotocomm.a",
+    "lib/libmdns.a",
+    "lib/libesp_local_ctrl.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libesp_websocket_client.a",
+    "lib/libexpat.a",
+    "lib/libwear_levelling.a",
+    "lib/libfatfs.a",
+    "lib/libfreemodbus.a",
+    "lib/libjsmn.a",
+    "lib/libjson.a",
+    "lib/liblibsodium.a",
+    "lib/libmqtt.a",
+    "lib/libopenssl.a",
+    "lib/libperfmon.a",
+    "lib/libspiffs.a",
+    "lib/libusb.a",
+    "lib/libulp.a",
+    "lib/libwifi_provisioning.a",
+    "lib/librmaker_common.a",
+    "lib/libesp_diagnostics.a",
+    "lib/librtc_store.a",
+    "lib/libesp_insights.a",
+    "lib/libjson_parser.a",
+    "lib/libjson_generator.a",
+    "lib/libesp_schedule.a",
+    "lib/libespressif__esp_secure_cert_mgr.a",
+    "lib/libesp_rainmaker.a",
+    "lib/libgpio_button.a",
+    "lib/libqrcode.a",
+    "lib/libws2812_led.a",
+    "lib/libesp32-camera.a",
+    "lib/libesp_littlefs.a",
+    "lib/libespressif__esp-dsp.a",
+    "lib/libfb_gfx.a",
+    "lib/libasio.a",
+    "lib/libcmock.a",
+    "lib/libunity.a",
+    "lib/libcoap.a",
+    "lib/libesp_lcd.a",
+    "lib/libesp_websocket_client.a",
+    "lib/libexpat.a",
+    "lib/libfreemodbus.a",
+    "lib/libjsmn.a",
+    "lib/liblibsodium.a",
+    "lib/libperfmon.a",
+    "lib/libusb.a",
+    "lib/libesp_adc_cal.a",
+    "lib/libesp_hid.a",
+    "lib/libfatfs.a",
+    "lib/libwear_levelling.a",
+    "lib/libopenssl.a",
+    "lib/libspiffs.a",
+    "lib/libesp_insights.a",
+    "lib/libcbor.a",
+    "lib/libesp_diagnostics.a",
+    "lib/librtc_store.a",
+    "lib/libesp_rainmaker.a",
+    "lib/libesp_local_ctrl.a",
+    "lib/libesp_https_server.a",
+    "lib/libwifi_provisioning.a",
+    "lib/libprotocomm.a",
+    "lib/libbt.a",
+    "ld/libbtdm_app.a",
+    "lib/libprotobuf-c.a",
+    "lib/libmdns.a",
+    "lib/libjson.a",
+    "lib/libjson_parser.a",
+    "lib/libjson_generator.a",
+    "lib/libesp_schedule.a",
+    "lib/libespressif__esp_secure_cert_mgr.a",
+    "lib/libqrcode.a",
+    "lib/librmaker_common.a",
+    "lib/libmqtt.a",
+    "lib/libarduino_tinyusb.a",
+    "ld/libcat_face_detect.a",
+    "ld/libhuman_face_detect.a",
+    "ld/libcolor_detect.a",
+    "ld/libmfn.a",
+    "ld/libdl.a",
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libulp.a",
+    "lib/libmbedtls_2.a",
+    "lib/libmbedcrypto.a",
+    "lib/libmbedx509.a",
+    "lib/libcoexist.a",
+    "lib/libcore.a",
+    "lib/libespnow.a",
+    "lib/libmesh.a",
+    "lib/libnet80211.a",
+    "lib/libpp.a",
+    "lib/libsmartconfig.a",
+    "lib/libwapi.a",
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libulp.a",
+    "lib/libmbedtls_2.a",
+    "lib/libmbedcrypto.a",
+    "lib/libmbedx509.a",
+    "lib/libcoexist.a",
+    "lib/libcore.a",
+    "lib/libespnow.a",
+    "lib/libmesh.a",
+    "lib/libnet80211.a",
+    "lib/libpp.a",
+    "lib/libsmartconfig.a",
+    "lib/libwapi.a",
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libulp.a",
+    "lib/libmbedtls_2.a",
+    "lib/libmbedcrypto.a",
+    "lib/libmbedx509.a",
+    "lib/libcoexist.a",
+    "lib/libcore.a",
+    "lib/libespnow.a",
+    "lib/libmesh.a",
+    "lib/libnet80211.a",
+    "lib/libpp.a",
+    "lib/libsmartconfig.a",
+    "lib/libwapi.a",
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libulp.a",
+    "lib/libmbedtls_2.a",
+    "lib/libmbedcrypto.a",
+    "lib/libmbedx509.a",
+    "lib/libcoexist.a",
+    "lib/libcore.a",
+    "lib/libespnow.a",
+    "lib/libmesh.a",
+    "lib/libnet80211.a",
+    "lib/libpp.a",
+    "lib/libsmartconfig.a",
+    "lib/libwapi.a",
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libulp.a",
+    "lib/libmbedtls_2.a",
+    "lib/libmbedcrypto.a",
+    "lib/libmbedx509.a",
+    "lib/libcoexist.a",
+    "lib/libcore.a",
+    "lib/libespnow.a",
+    "lib/libmesh.a",
+    "lib/libnet80211.a",
+    "lib/libpp.a",
+    "lib/libsmartconfig.a",
+    "lib/libwapi.a",
+    "lib/libesp_ringbuf.a",
+    "lib/libefuse.a",
+    "lib/libesp_ipc.a",
+    "lib/libdriver.a",
+    "lib/libesp_pm.a",
+    "lib/libmbedtls.a",
+    "lib/libapp_update.a",
+    "qio_qspi/libbootloader_support.a",
+    "qio_qspi/libspi_flash.a",
+    "lib/libnvs_flash.a",
+    "lib/libpthread.a",
+    "lib/libesp_gdbstub.a",
+    "lib/libespcoredump.a",
+    "lib/libesp_phy.a",
+    "qio_qspi/libesp_system.a",
+    "lib/libesp_rom.a",
+    "lib/libhal.a",
+    "lib/libvfs.a",
+    "lib/libesp_eth.a",
+    "lib/libtcpip_adapter.a",
+    "lib/libesp_netif.a",
+    "lib/libesp_event.a",
+    "lib/libwpa_supplicant.a",
+    "lib/libesp_wifi.a",
+    "lib/libconsole.a",
+    "lib/liblwip.a",
+    "lib/liblog.a",
+    "lib/libheap.a",
+    "lib/libsoc.a",
+    "qio_qspi/libesp_hw_support.a",
+    "lib/libxtensa.a",
+    "lib/libesp_common.a",
+    "lib/libesp_timer.a",
+    "qio_qspi/libfreertos.a",
+    "lib/libnewlib.a",
+    "lib/libcxx.a",
+    "lib/libapp_trace.a",
+    "lib/libnghttp.a",
+    "lib/libesp-tls.a",
+    "lib/libtcp_transport.a",
+    "lib/libesp_http_client.a",
+    "lib/libesp_http_server.a",
+    "lib/libesp_https_ota.a",
+    "lib/libsdmmc.a",
+    "lib/libesp_serial_slave_link.a",
+    "lib/libulp.a",
+    "lib/libmbedtls_2.a",
+    "lib/libmbedcrypto.a",
+    "lib/libmbedx509.a",
+    "lib/libcoexist.a",
+    "lib/libcore.a",
+    "lib/libespnow.a",
+    "lib/libmesh.a",
+    "lib/libnet80211.a",
+    "lib/libpp.a",
+    "lib/libsmartconfig.a",
+    "lib/libwapi.a",
+    "ld/libphy.a",
+    "ld/libbtbb.a",
+    "lib/libesp_phy.a",
+    "ld/libphy.a",
+    "ld/libbtbb.a",
+    "lib/libesp_phy.a",
+    "ld/libphy.a",
+    "ld/libbtbb.a",
+    "lib/libxt_hal.a",
+    "lib/libnewlib.a",
+    "lib/libpthread.a",
+    "lib/libcxx.a"
+  ],
+  "sdkSHA256": {
+    "include/mbedtls/esp_crt_bundle/include/esp_crt_bundle.h": "4fc1dfe054ab36c2e0a99b9fb4353746449bdc56caddda715b14faaedeeb7b60",
+    "ld/libbtbb.a": "9ce018fb5d7753318ccf1e8386ced5d45a0b0d90f07352946a03c8689539073f",
+    "ld/libbtdm_app.a": "3a766cbdf78cde3d2d0eee40bf601c09be88c6589a629815e8d59b91b271d1dc",
+    "ld/libcat_face_detect.a": "2f6bbb5a4663e245085c1f7ba9730c32fbcb139b32e9f273e6f4da4eee210115",
+    "ld/libcolor_detect.a": "ab31465ed19b7c777df2ba0e0b1ea7003f8d2fc76798c0b6c7162f19bceff9c7",
+    "ld/libdl.a": "1740f50d06bb8dd81458182610a0f39734f31a4d0bc361f6b1accf8aaa0be1f1",
+    "ld/libhuman_face_detect.a": "7e39dc53e408accf972abb924209cd5dd389f378b68348bfe0fda930236ff1e0",
+    "ld/libmfn.a": "282ae0b5762e64749d757a0ab76ef9efd8fd0b4119580b4ade1326e6c5e3b3b7",
+    "ld/libphy.a": "c8f6c6821c7e8e28c97f3a797e322d9987a0f3fd5f5da5e971ab0111ba513160",
+    "lib/libapp_trace.a": "c1e33edb42a33bf9b8951c6de2e47863648c4674748ccf8ec18913b5caf765c9",
+    "lib/libapp_update.a": "63b0e765f044b9c4f58e8b4c5643daa902bb243210747e8b1df88c67c4520f9d",
+    "lib/libarduino_tinyusb.a": "45aea2035b431e8278920806f6a4fdd59893f93a012de75c076ee3b7c7ebdb51",
+    "lib/libasio.a": "f53018deffaefe4c7023896dd0cae4f7345f7b270bad478b93acc0f91e694a30",
+    "lib/libbt.a": "48fe8a1427a6476e2a8671bc893bd0e346d1658f3714b97d25ca091487748365",
+    "lib/libcbor.a": "4189c645c727e82447e03a2a2ae0733f11f78710fffb306df3fd29cd343454eb",
+    "lib/libcmock.a": "5a605f2560e004eb6734df4ce01abfbec2eeca4cb7a5a923f3719a845537da9f",
+    "lib/libcoap.a": "d89cfead76434cea9bf9861aed8cc169dbddfd1fdc27de149673d723ae18068a",
+    "lib/libcoexist.a": "0c61713a461511973e0d4270bcf6c75587fb5da361f0636c8346c960516ef05a",
+    "lib/libconsole.a": "e3382f9489c8f926e112edd12e945d50e0b25d3279dbe9dd41cdcd4b9d72868e",
+    "lib/libcore.a": "193092d7be420934e1a865fccfa50f223e6829cd0f47ebbc6b0d4940c7bfb981",
+    "lib/libcxx.a": "295951e87b7152a7364d45f5435ac24408a80dbe32fedf326e97edda8fc60412",
+    "lib/libdriver.a": "b8ab992d477263dba3306c057af7cb08f2808a22bc6aeec668c3a0d20e189773",
+    "lib/libefuse.a": "c65c8266bfa4170e534f9e3a9c744566f09f1f8e71da6bdf60ce9488be5a1ff2",
+    "lib/libesp-tls.a": "6d2dd94cc146ab8a1ac69dfbda847ab18d016c02dd68ae705aa9dbf40ed656cb",
+    "lib/libesp32-camera.a": "3d33f69109171788fcec92148499bb5766e348dbdbe79aa50bfb19180cbde716",
+    "lib/libesp_adc_cal.a": "36de51bcb789367a734fc0bec4ffc1fc375efeb94382a6c420bf239654d6128e",
+    "lib/libesp_common.a": "aa3b7a5f964bc7c7bfae623e64b15b695db268dd704b1fa7f967dad519f67b5f",
+    "lib/libesp_diagnostics.a": "69f28fb584e5a44cab0739d53679e78304e45d42ebd76f3e12eb8cf5d973007a",
+    "lib/libesp_eth.a": "ae4966a227553730bd9ab1bf19bfc5179aa1c13ae09374670c2b831215d9b3d1",
+    "lib/libesp_event.a": "32b0bdae4f59c6f09fab85c221cd459b4a44567ca4ad753807f9f7172eac70b2",
+    "lib/libesp_gdbstub.a": "fa1ebc107e6cbd645e8c0af361cbc2c023f2bacf431eaec50baad5fe5ca23329",
+    "lib/libesp_hid.a": "4951da0347c7252644ae882425b8349d81856b5a66fa53f54040f3fc771047ab",
+    "lib/libesp_http_client.a": "c7d745a8e184d49744e691f77e23915b401285f901a9db0f7abfe84867e151e1",
+    "lib/libesp_http_server.a": "863d6ce6aaac626c15dfcdac61a3e49edd972c869a67dd87267b26b0827ca1ef",
+    "lib/libesp_https_ota.a": "7fe8a6201f48e8b1cc65ce7e619e9bce2b060194169d199ec61640e8a260c9cc",
+    "lib/libesp_https_server.a": "3a4c175188c0e1b83fdd5cf118ca6bac9e4eca8c023f4bbf3b34cad60cbf819a",
+    "lib/libesp_insights.a": "6b6fbb89f5ef66e4182c71a1d84c21a2c6cbad1b494059531a8d7d815ddeb8a0",
+    "lib/libesp_ipc.a": "2bdbbe5e2669143738b2bbd89203eda25476960b5d4f6ce15c512513ae36fcc5",
+    "lib/libesp_lcd.a": "941461c7062cdd9eedcf018563a8b3009867c8241bb55659265b6a58804b96aa",
+    "lib/libesp_littlefs.a": "74c97ecd4b9f2763d7a888b1947638b9188c7310b3815641fcf16fd548342199",
+    "lib/libesp_local_ctrl.a": "81d5158f2bc66ef9bc94f76c891b9585a7a8425029913632e554c843a672eecf",
+    "lib/libesp_netif.a": "0d67fa2f45582ae11364fce8237146c9db9ead20cf5bf19cb15cd47d93a9c4de",
+    "lib/libesp_phy.a": "b63a6ce02ad6490c3351964f2d901c2d468f3865a7d64187a287ae66eba7b3e1",
+    "lib/libesp_pm.a": "60529aeaf1cd94b41983383ceec240d1f43256f86faf8d9357f9e7d6050d9191",
+    "lib/libesp_rainmaker.a": "16d53cc7a1bdaff19c2ca72240c01be9d48ddf53bd1b4bfe4d690891a8d25f4b",
+    "lib/libesp_ringbuf.a": "71dedf0f14aa64031c973b73279a88f9c4ec83ccfef331fe01e3532183cafc8c",
+    "lib/libesp_rom.a": "fd3ad8b4552687a2722288fdf8069e43ab01440196dbf3cd6c77cb994be2fbd6",
+    "lib/libesp_schedule.a": "07b119af04c80ee1a81eea532f50655bda507fb13a31283913e68bbdb76bbad9",
+    "lib/libesp_serial_slave_link.a": "17d103316eea8833ee54ed165918a93059b3b846010089a8e1a0dde1d9f221fc",
+    "lib/libesp_timer.a": "b09bd4231f011c0dc6f09900aa05f6df48f237d34b78965c746f777f5e9fc7bc",
+    "lib/libesp_websocket_client.a": "0abb0437fb76d047769108f0c2de48c75271b3f33e439e3f82ee003a0c6ff927",
+    "lib/libesp_wifi.a": "cb06edb694b149bed9b9691be7942281549868e5e59624036da4ccaeb7d72175",
+    "lib/libespcoredump.a": "8f8b9e9d1e7853232b113cff78c0e62f8939fc4026abd190512134d985695392",
+    "lib/libespnow.a": "777d201cccc11571dee48956ed74efe70593d1e6f7024b2c3411f967d82da99c",
+    "lib/libespressif__esp-dsp.a": "19200248fc9ba4037f372db461874bec410960ebef60346b81070bc7382fd879",
+    "lib/libespressif__esp_secure_cert_mgr.a": "eb2a83d1ce100bcc1f06c31cfdb14c0414f634ad575fb3855ee55253adb9342e",
+    "lib/libexpat.a": "8a7e04a3aebb639ad7297948fd1de2de1db9c89708739e014ffcceeb8ef2b651",
+    "lib/libfatfs.a": "b92f42246e5b802e498866f9748fcfda47309cf8757062b60d9fbfd76f3fff2a",
+    "lib/libfb_gfx.a": "a1974c26383533b9c8a3eb0881254307f6b186bdad59553e8f6bc4eaaadbad00",
+    "lib/libfreemodbus.a": "0ff02a3a3d10461786abaa9b9a9f5bd9c0b48ae2214a029d7732bb66431c3d0b",
+    "lib/libgpio_button.a": "17958cb7cdbc2b7f73754d801a7de99efef58bd9afdc644abb5e32182018f1d6",
+    "lib/libhal.a": "ba8f1f141062b0b567029d0bf21ed4981426870f8ae2d33ba1bfd91d32bf5fc7",
+    "lib/libheap.a": "8108f23266178230dc27c03ac62b538a990a2a90d638503e3a1f3c482ea41513",
+    "lib/libjsmn.a": "bf5d5416894ef295caafcb5a790961ca2053240e79925bf7de1e8b6d631bdcc1",
+    "lib/libjson.a": "04a1df04bb1e0dce3326f511ed68f317081e08caf4f094d6cb4eab172119e2f6",
+    "lib/libjson_generator.a": "45b2c10ba1212b7f6fdae768cacc973e12274aea23400e98dbabc7ec38d674db",
+    "lib/libjson_parser.a": "e97c356c71751b88a0f940c425427e88b78201377644e488b37283d9ba1b8d61",
+    "lib/liblibsodium.a": "4066d3e07b4c4e9c481c01ba1bf64c52a373e019fe315a58cf88717842289513",
+    "lib/liblog.a": "6ebbc908c98f6dca8a03533e95877d217b21a8a7777bfe0cded98dc228f4a2fc",
+    "lib/liblwip.a": "8d9f1c6ef5abcf086759e3032938ef8df2c06125c0735242a0a079d277ef593d",
+    "lib/libmbedcrypto.a": "abdaf759ee17aa697468427b55a86c6c0082ac4cdeb643a63d8b3ac2df324633",
+    "lib/libmbedtls.a": "a0f331245feb5cf4fe8d9f99b03d34d64f10e38d8a8d680e35b34ec82aa3cf9e",
+    "lib/libmbedtls_2.a": "9a580d2ff7c885e1bf59479a14422e3d10a485ae9083acb5db943df714c0ac35",
+    "lib/libmbedx509.a": "3d56277224b066118b6c48a973ae18fdf8078448bf54b482ac5557699e52f223",
+    "lib/libmdns.a": "a4055b24d4a2cd4571d3e53b3051e884fc06bb1b22f85fb43935688f246fe1d7",
+    "lib/libmesh.a": "48a17163c2234af955f7d93f21ad219baf11c1353ecb41ca36323db34e3164a6",
+    "lib/libmqtt.a": "c94df728c80f5ed6f80866751bdf83eea929533bc9bcc86e959cf251b1113e44",
+    "lib/libnet80211.a": "6aae206c85e9009a24cd1f28ce535e2a2d578d9687fe2dc77d4697d45ebc8d0f",
+    "lib/libnewlib.a": "dbac7546c93c387a82f3a83cf6985468ad0c26177c391251bde37dac7725511f",
+    "lib/libnghttp.a": "36d44ae847089dbe4d34c65c03c716339c21a6f4ea1bda92453e4d14abeb6553",
+    "lib/libnvs_flash.a": "f4163a6e3bb66867d06c5e7f33226f1941f123b77f358cc02e30021b1a2bf983",
+    "lib/libopenssl.a": "5d81c29a4356ed9723db5381bfa350d4031ec9303a1412f16a9b79910bd59caa",
+    "lib/libperfmon.a": "5b60444ea1f2d5a628f236a99910c99a92d91dc65f9628dd6446ea1653460d7a",
+    "lib/libpp.a": "369fa64aefd5d147062fd11288f3933b192dc5d9adfbefcafdd94ae9ac9de32e",
+    "lib/libprotobuf-c.a": "572cd13dc4da5164bd18f1591e3c94731148566ddc0de98aa6c90132f493bacd",
+    "lib/libprotocomm.a": "3858c1b234129522a6bbbbdb07537fa0d6b619ef44725d290beedef238b79eb3",
+    "lib/libpthread.a": "c99c47275fdf44c290e154b83b16cc0a62427a82d2875409e0eafe2945088ab1",
+    "lib/libqrcode.a": "b699ebaff79cb92b0ea1351f57c9d692103928bf608d378a0800ec7f64783179",
+    "lib/librmaker_common.a": "f54270c00edbcfb23c9160b90d40630fe49d41e0591968d427daaf27e69ac5c5",
+    "lib/librtc_store.a": "e3f8c0db59afcc133053d5e6e3165dd7a3d762628552a86380c7325005bf554d",
+    "lib/libsdmmc.a": "3d931638849913b5db617128bd8f8c3b48f938bb17e7ddea7802670065111099",
+    "lib/libsmartconfig.a": "abd9da8b00c3440452c0386f3cee1a16886d9ece3bbecc7cf7e8eea2b94a355c",
+    "lib/libsoc.a": "a484ab659effaaecbd5fe75d20d4ef293e1a54de5034f10add071d597c7fae45",
+    "lib/libspiffs.a": "1df938532105275f2a9e90984e1d8d6b22a3914a8112d78750722b1e0255c904",
+    "lib/libtcp_transport.a": "6fa6838f8970314726ae00f3b03502a6a20c0233c0c0a50358585e6d420fe27f",
+    "lib/libtcpip_adapter.a": "624b198973b01d0df08d758fd1911ab221f006650f40e46c955c8e394fa2c09a",
+    "lib/libulp.a": "38dccce6d6002008cc5f7bc40399a470f2f0a9f5a0e8eb9699b5f92e616262f8",
+    "lib/libunity.a": "3b31b33f1281e2e9b820fb8d8ff598ac8154c10a4c625c7b7b0f5178e282edeb",
+    "lib/libusb.a": "0582c91a210f232957defa94c4f6f8f8a3d087b36f9e03a0d054f728a38c4ebc",
+    "lib/libvfs.a": "b70865ab418f4f4cc516e234e0011e975164f70b3282df197fd325b061308ed9",
+    "lib/libwapi.a": "a4503f69700c00d17303334ec3ea786dc289f3c3f0bd5af707f4952728e56af7",
+    "lib/libwear_levelling.a": "e724935311df79b6cc5f07596f4097c032a8a65daa50544f68b891da05b19ea9",
+    "lib/libwifi_provisioning.a": "ee55767957e3bb116f670f1ba0a46f0ceadc4c5292884dcc6f7c5ab63c08f7e9",
+    "lib/libwpa_supplicant.a": "fdef973bbfa85c926c5a8266c34cfe0f4aab83d6a835522b24356afe31f52b31",
+    "lib/libws2812_led.a": "3a03d79dcefd869f095d104f456f13e8884d74ba8f17d942b3a5425883682e2f",
+    "lib/libxt_hal.a": "4823e6c657199a6726f3163f15e1222edb85a8a33eeaafd2aad0cc06150cc4ec",
+    "lib/libxtensa.a": "42eda0b774a63e71e4b3b4ea983aa2a45374779eae270786272d93cfc30f1293",
+    "qio_qspi/libbootloader_support.a": "569a073995d954de64877037de9f211c9f711d3bbe4755b316f8bcf6aab3fc6d",
+    "qio_qspi/libesp_hw_support.a": "b9b412df462a8eed8a4bd5e4ed6bf13c0c0271cec5fed97ff08bf9a0bf922308",
+    "qio_qspi/libesp_system.a": "2a58caf364f9417c0c81ed0509fc21b3db4a23b6bd75940937de8d10dc8d048a",
+    "qio_qspi/libfreertos.a": "258c4cc7c1d878cfb2a0a5a76344e4b4e8db326da95b4471f99430c8557c82f8",
+    "qio_qspi/libspi_flash.a": "82287e5db87de68cd2fac77d144607cf0af5a871f3c4a9c80865b7a1c98d5666"
+  }
+}

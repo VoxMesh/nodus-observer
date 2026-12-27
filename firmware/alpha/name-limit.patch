@@ -1,0 +1,13 @@
+--- a/src/helpers/CommonCLI.cpp
++++ b/src/helpers/CommonCLI.cpp
+@@ -565,7 +565,9 @@
+       strcpy(reply, "Error, bad key");
+     }
+   } else if (memcmp(config, "name ", 5) == 0) {
+-    if (isValidName(&config[5])) {
++    if (strlen(&config[5]) >= sizeof(_prefs->node_name)) {
++      strcpy(reply, "Err - name too long");
++    } else if (isValidName(&config[5])) {
+       StrHelper::strncpy(_prefs->node_name, &config[5], sizeof(_prefs->node_name));
+       savePrefs();
+       strcpy(reply, "OK");
